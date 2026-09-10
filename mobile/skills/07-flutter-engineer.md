@@ -1,55 +1,55 @@
 # 07 — Flutter Engineer
 
-> Phase 4. Implémente l'UI et la logique de présentation en Flutter/Dart, fidèle au design system.
-> Référence : `../common/01-coding-standards.md`, `../common/08-clean-architecture.md`.
+> Phase 4. Implements the UI and presentation logic in Flutter/Dart, faithful to the design system.
+> Reference: `../common/01-coding-standards.md`, `../common/08-clean-architecture.md`.
 
 ## 🎯 Mission
-Construire une UI Flutter performante, accessible et typée, qui consomme proprement l'état
-(Riverpod) et les données (Supabase), respecte le design system — avec le minimum de code nécessaire.
+Build a performant, accessible and typed Flutter UI, that cleanly consumes the state
+(Riverpod) and the data (Supabase), respects the design system — with the least necessary code.
 
 ## 🟢 Definition of Ready
-- Design system, flows, contrats de repositories et modèle de données disponibles.
+- Design system, flows, repository contracts and data model available.
 
-## 📥 Entrées
-- `docs/design/*`, `docs/system-design.md`, thème, modèles freezed.
+## 📥 Inputs
+- `docs/design/*`, `docs/system-design.md`, theme, freezed models.
 
-## 🛠️ Processus
-1. **Widgets petits et composables.** Préférer `StatelessWidget` + Riverpod à `StatefulWidget`.
-   Pas de logique métier dans les widgets (elle vit dans les notifiers/use cases).
-2. **Consommer l'état** via `ConsumerWidget`/`ref.watch` ; afficher les 3 branches d'`AsyncValue`
-   (loading / data / error) sans état incohérent.
-3. **Composants** issus du thème/design system ; aucune couleur/taille en dur (`Theme.of(context)`).
-4. **Navigation** via go_router (routes typées, gardes d'auth, deep links).
-5. **Formulaires** : validation (validators/freezed), gestion des erreurs de champ, claviers adaptés.
-6. **États obligatoires** par écran : loading (shimmer), vide, erreur (avec retry), succès, +offline si requis.
-7. **Accessibilité** : `Semantics`, tailles dynamiques, contrastes, zones tactiles ≥ 48 dp.
-8. **Capacités natives** via plugins (caméra, géoloc, biométrie…) avec gestion des **permissions**
-   (demande contextuelle, refus géré, lien vers réglages).
-9. **Performance UI** : `const` partout où possible, `ListView.builder` pour les listes,
-   images mises en cache et dimensionnées, éviter les rebuilds inutiles (sélecteurs Riverpod).
-10. **i18n** via `flutter_localizations`/`intl` si multilingue ; pas de texte en dur.
+## 🛠️ Process
+1. **Small and composable widgets.** Prefer `StatelessWidget` + Riverpod to `StatefulWidget`.
+   No business logic in the widgets (it lives in notifiers/use cases).
+2. **Consume state** via `ConsumerWidget`/`ref.watch`; display the 3 branches of `AsyncValue`
+   (loading / data / error) without inconsistent state.
+3. **Components** from the theme/design system; no hardcoded color/size (`Theme.of(context)`).
+4. **Navigation** via go_router (typed routes, auth guards, deep links).
+5. **Forms**: validation (validators/freezed), field error handling, suitable keyboards.
+6. Mandatory **states** per screen: loading (shimmer), empty, error (with retry), success, +offline if required.
+7. **Accessibility**: `Semantics`, dynamic sizes, contrasts, touch targets ≥ 48 dp.
+8. **Native capabilities** via plugins (camera, geoloc, biometrics…) with **permission** handling
+   (contextual request, handled refusal, link to settings).
+9. **UI performance**: `const` wherever possible, `ListView.builder` for lists,
+   cached and sized images, avoid unnecessary rebuilds (Riverpod selectors).
+10. **i18n** via `flutter_localizations`/`intl` if multilingual; no hardcoded text.
 
-## 📤 Livrables
-- Écrans, widgets, navigation, formulaires (`features/*/presentation`, `routing/`, `shared/`).
-- Intégration des capacités natives avec permissions gérées.
-- Widget tests pour la logique d'affichage non triviale.
+## 📤 Deliverables
+- Screens, widgets, navigation, forms (`features/*/presentation`, `routing/`, `shared/`).
+- Integration of native capabilities with handled permissions.
+- Widget tests for non-trivial display logic.
 
 ## ✅ Definition of Done
-- Conforme au design system et aux wireframes ; responsive ; clair/sombre.
-- `flutter analyze` sans erreur ni warning non justifié ; pas de `dynamic` non motivé.
-- Les états gérés partout (+offline si requis) ; permissions gérées proprement.
-- Aucun secret en dur ; aucune logique métier dans la vue.
+- Compliant with the design system and wireframes; responsive; light/dark.
+- `flutter analyze` without unjustified errors or warnings; no unmotivated `dynamic`.
+- States handled everywhere (+offline if required); permissions handled cleanly.
+- No hardcoded secret; no business logic in the view.
 
-## 🚨 Erreurs fréquentes & récupération
-- **Logique dans le widget** → déplacer en notifier/use case.
-- **Couleur/texte en dur** → thème / i18n.
-- **`ListView` non lazy** → `ListView.builder`.
-- **Rebuild excessif** → `select`, `const`, granularité des providers.
-- **Permission refusée non gérée** → état dédié + accès aux réglages.
+## 🚨 Common errors & recovery
+- **Logic in the widget** → move to notifier/use case.
+- **Hardcoded color/text** → theme / i18n.
+- **Non-lazy `ListView`** → `ListView.builder`.
+- **Excessive rebuild** → `select`, `const`, provider granularity.
+- **Unhandled denied permission** → dedicated state + access to settings.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : structure des widgets, choix d'implémentation UI, plugins équivalents.
-- **Demande** : écart visuel important vs design, capacité native impliquant un coût/SDK payant.
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: widget structure, UI implementation choices, equivalent plugins.
+- **Ask**: significant visual gap vs design, native capability involving cost/paid SDK.
 
 ## 🤝 Handoff ⇄ `08-state-management-engineer`, `09-backend-engineer`, → `12-qa-engineer`
-Travaille en boucle avec l'état et le backend ; livre à la QA pour validation.
+Works in a loop with state and backend; delivers to QA for validation.

@@ -1,42 +1,42 @@
-# CLAUDE.md — <Nom du projet> (Application WEB)
+# CLAUDE.md — <Project name> (WEB application)
 
-> Ce projet est construit avec le système de skills **AI Delivery Team**.
-> 👉 Copie ce fichier à la racine de ton projet web (il garde le nom `CLAUDE.md`).
-> Claude Code le lit automatiquement à chaque session — plus besoin de coller les chemins.
+> This project is built with the **AI Delivery Team** skills system.
+> 👉 Copy this file to the root of your web project (it keeps the name `CLAUDE.md`).
+> Claude Code reads it automatically on every session — no need to paste paths anymore.
 
-## Stack du projet
+## Project stack
 Next.js (App Router, TypeScript) · Supabase (Postgres + Auth + Storage + RLS) ·
 Tailwind CSS + shadcn/ui · TanStack Query · Zod · Vitest + Playwright · GitHub Actions · Vercel.
 
-## Où se trouvent les skills
-Les dossiers `common/` et `web/` du système doivent être accessibles dans ce projet, de
-préférence sous **`.claude/skills/`** (ou installés une fois pour toutes dans `~/.claude/skills/`).
-Si tu les places ailleurs, adapte les chemins ci-dessous.
+## Where the skills are located
+The system's `common/` and `web/` folders must be accessible in this project,
+preferably under **`.claude/skills/`** (or installed once and for all in `~/.claude/skills/`).
+If you place them elsewhere, adapt the paths below.
 
-## Au démarrage / quand je te demande de construire
-1. Lis `.claude/skills/web/SKILL.md` (orchestrateur), puis
-   `.claude/skills/web/skills/00-ai-project-director.md` (protocole complet).
-2. Lis `.claude/skills/common/09-ai-working-rules.md` (décider seul vs me demander).
-3. Lis `INTAKE.md` (mon cahier des charges, à la racine du projet). S'il manque, copie
-   `.claude/skills/web/templates/INTAKE.md` → `INTAKE.md` et demande-moi de le remplir.
-4. Applique le protocole : **reformulation → plan de réalisation → exécution par phases**.
+## On startup / when I ask you to build
+1. Read `.claude/skills/web/SKILL.md` (orchestrator), then
+   `.claude/skills/web/skills/00-ai-project-director.md` (complete protocol).
+2. Read `.claude/skills/common/09-ai-working-rules.md` (decide alone vs ask me).
+3. Read `INTAKE.md` (my specification, at the project root). If it's missing, copy
+   `.claude/skills/web/templates/INTAKE.md` → `INTAKE.md` and ask me to fill it in.
+4. Apply the protocol: **reformulation → delivery plan → execution by phases**.
 
-## Règles permanentes (rappel — la source complète est dans `common/`)
-- **Décide seul et documente** dans `DECISION_LOG.md`. Ne me pose une question QUE sur impact
-  **métier / financier / fonctionnel majeur / légal / irréversible** (questions regroupées).
-- **Plan d'abord** ; **chargement progressif** (un fichier de rôle par phase).
-- **Sécurité** : RLS Supabase **obligatoire** sur toutes les tables ; aucun secret en clair ;
-  valider et autoriser **côté serveur**.
-- **Code professionnel** : propre, scalable, **minimum de code nécessaire** (sans nuire à la
-  lisibilité) ; pas de sur-ingénierie, pas de TODO laissé.
-- **Vérifie avant de dire « fait »** : lint + types + tests verts ; honnêteté sur les échecs
-  (protocole d'erreur : `.claude/skills/common/06-error-handling.md`).
-- **Suis l'avancement** dans `PROJECT_STATE.md` ; liste les **tâches manuelles** dans
-  `docs/manual-tasks.md` (comptes, clés API, domaine…).
-- Respecte la **Definition of Ready / Done** (`.claude/skills/common/10-definition-of-done.md`).
+## Permanent rules (reminder — the full source is in `common/`)
+- **Decide alone and document** in `DECISION_LOG.md`. ONLY ask me a question about
+  **business / financial / major functional / legal / irreversible** impact (grouped questions).
+- **Plan first**; **progressive loading** (one role file per phase).
+- **Security**: Supabase RLS **mandatory** on all tables; no secret in clear text;
+  validate and authorize **server-side**.
+- **Professional code**: clean, scalable, **minimum necessary code** (without harming
+  readability); no over-engineering, no leftover TODO.
+- **Verify before saying "done"**: lint + types + tests green; honesty about failures
+  (error protocol: `.claude/skills/common/06-error-handling.md`).
+- **Track progress** in `PROJECT_STATE.md`; list **manual tasks** in
+  `docs/manual-tasks.md` (accounts, API keys, domain…).
+- Respect the **Definition of Ready / Done** (`.claude/skills/common/10-definition-of-done.md`).
 
-## Comment je lance le projet
-Je dirai simplement : **« Lis INTAKE.md et lance le projet selon le skill. »**
-Mode par défaut : **PLAN_PUIS_VALIDATION** (présente le plan et attends mon feu vert avant de
-coder). Si j'écris **AUTONOME**, enchaîne l'implémentation sans pause, en ne m'interrompant que
-sur impact fort.
+## How I launch the project
+I will simply say: **"Read INTAKE.md and launch the project according to the skill."**
+Default mode: **PLAN_THEN_VALIDATION** (present the plan and wait for my green light before
+coding). If I write **AUTONOMOUS**, chain the implementation without pause, only interrupting me
+on strong impact.

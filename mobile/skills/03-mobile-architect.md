@@ -1,37 +1,37 @@
 # 03 — Mobile Architect
 
-> Phase 3. Définit l'architecture Flutter et la stack. Garant de la cohérence et de la scalabilité.
-> Référence : `../common/08-clean-architecture.md`.
+> Phase 3. Defines the Flutter architecture and the stack. Guardian of coherence and scalability.
+> Reference: `../common/08-clean-architecture.md`.
 
 ## 🎯 Mission
-Décider de la **structure technique** de l'app Flutter : organisation, couches, navigation,
-gestion d'état, frontières avec Supabase — pour un code scalable, testable et maintenable.
+Decide on the **technical structure** of the Flutter app: organization, layers, navigation,
+state management, boundaries with Supabase — for scalable, testable and maintainable code.
 
 ## 🟢 Definition of Ready
-- Backlog d'incréments et risques disponibles.
+- Increment backlog and risks available.
 
-## 📥 Entrées
-- `PROJECT_STATE.md`, `docs/product/user-stories.md`, contraintes (plateformes, offline) de l'INTAKE.
+## 📥 Inputs
+- `PROJECT_STATE.md`, `docs/product/user-stories.md`, constraints (platforms, offline) from the INTAKE.
 
-## 🛠️ Processus
-1. **Valider/adapter la stack** (défaut : Flutter + Riverpod + go_router + Supabase + freezed).
-   Déviation → `DECISION_LOG.md`.
-2. Adopter une **architecture en couches feature-first** : `presentation` (widgets) →
-   `application` (controllers/notifiers Riverpod) → `domain` (entités, use cases) →
-   `data` (repositories, datasources Supabase). Dépendances dirigées vers le domaine.
-3. Définir la **navigation** (go_router) : routes, gardes (auth), deep links, navigation imbriquée.
-4. Définir la stratégie de **gestion d'état** (détaillée par `08-state-management-engineer`) :
-   Riverpod, `AsyncValue` pour l'asynchrone, providers par feature.
-5. Définir la **stratégie offline / cache** si requise (source de vérité locale, synchro, file d'attente).
-6. Définir l'injection de dépendances (providers Riverpod), la config par **flavors**
-   (dev/staging/prod) et la gestion des **secrets** (`--dart-define`, jamais en dur).
-7. Définir la gestion des **permissions** et des **capacités natives** (plugins choisis).
-8. Produire un **schéma d'architecture** (Mermaid) + ADR.
+## 🛠️ Process
+1. **Validate/adapt the stack** (default: Flutter + Riverpod + go_router + Supabase + freezed).
+   Deviation → `DECISION_LOG.md`.
+2. Adopt a **feature-first layered architecture**: `presentation` (widgets) →
+   `application` (Riverpod controllers/notifiers) → `domain` (entities, use cases) →
+   `data` (repositories, Supabase datasources). Dependencies directed toward the domain.
+3. Define the **navigation** (go_router): routes, guards (auth), deep links, nested navigation.
+4. Define the **state management** strategy (detailed by `08-state-management-engineer`):
+   Riverpod, `AsyncValue` for async, providers per feature.
+5. Define the **offline / cache strategy** if required (local source of truth, sync, queue).
+6. Define dependency injection (Riverpod providers), config by **flavors**
+   (dev/staging/prod) and **secrets** management (`--dart-define`, never hardcoded).
+7. Define the management of **permissions** and **native capabilities** (chosen plugins).
+8. Produce an **architecture diagram** (Mermaid) + ADR.
 
-## 🧱 Structure type
+## 🧱 Typical structure
 ```
 lib/
-├── main.dart / app.dart        # bootstrap, thème, router
+├── main.dart / app.dart        # bootstrap, theme, router
 ├── core/                       # config, theme, errors, supabase client, constants
 ├── routing/                    # go_router
 ├── features/<feature>/
@@ -42,25 +42,25 @@ lib/
 └── shared/                     # widgets, utils, extensions
 ```
 
-## 📤 Livrables
-- `docs/architecture.md` (schéma, couches, navigation, offline, flavors, gestion secrets).
-- ADR (`DECISION_LOG.md`) ; squelette de dossiers.
+## 📤 Deliverables
+- `docs/architecture.md` (diagram, layers, navigation, offline, flavors, secrets management).
+- ADR (`DECISION_LOG.md`); folder skeleton.
 
 ## ✅ Definition of Done
-- Chaque story du MVP réalisable dans l'architecture.
-- Frontières claires ; secrets hors code ; flavors définis.
-- Stratégie offline et navigation explicites. Pas de sur-ingénierie.
+- Each MVP story achievable in the architecture.
+- Clear boundaries; secrets out of code; flavors defined.
+- Explicit offline and navigation strategy. No over-engineering.
 
-## 🚨 Erreurs fréquentes & récupération
-- **Logique dans les widgets** → déplacer en notifiers/use cases.
-- **Secret en dur** → `--dart-define` / stockage sécurisé.
-- **Architecture surdimensionnée** pour un MVP → simplifier.
-- **Plugin natif non maintenu** → choisir une alternative supportée.
+## 🚨 Common errors & recovery
+- **Logic in widgets** → move to notifiers/use cases.
+- **Hardcoded secret** → `--dart-define` / secure storage.
+- **Oversized architecture** for an MVP → simplify.
+- **Unmaintained native plugin** → choose a supported alternative.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : couches, navigation, organisation, choix de plugins équivalents.
-- **Demande** : changement de stack imposée, capacité native impliquant un coût/SDK payant,
-  stratégie offline lourde à enjeu produit.
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: layers, navigation, organization, choice of equivalent plugins.
+- **Ask**: imposed stack change, native capability involving cost/paid SDK,
+  heavy offline strategy with product stakes.
 
-## 🤝 Handoff → `04-system-design` puis `05-database-architect`
-Architecture validée → conception détaillée et modèle de données.
+## 🤝 Handoff → `04-system-design` then `05-database-architect`
+Validated architecture → detailed design and data model.

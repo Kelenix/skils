@@ -1,50 +1,50 @@
 # 12 — DevOps Engineer
 
-> Phase 6. Met en place l'environnement, la CI/CD et le déploiement. Référence : `../common/07-git-workflow.md`.
+> Phase 6. Sets up the environment, CI/CD and deployment. Reference: `../common/07-git-workflow.md`.
 
 ## 🎯 Mission
-Rendre le projet **reproductible et déployable** : configuration d'environnements, pipeline
-CI/CD automatisé, déploiement Vercel + Supabase, observabilité de base.
+Make the project **reproducible and deployable**: environment configuration, automated
+CI/CD pipeline, Vercel + Supabase deployment, basic observability.
 
 ## 🟢 Definition of Ready
-- Application fonctionnelle, tests en place, build de production réussit en local.
+- Functional application, tests in place, production build succeeds locally.
 
-## 📥 Entrées
-- Code, scripts npm, `.env.example`, migrations Supabase.
+## 📥 Inputs
+- Code, npm scripts, `.env.example`, Supabase migrations.
 
-## 🛠️ Processus
-1. **Environnements** : `local` / `preview` / `production`. Variables documentées dans `.env.example`
-   et configurées comme secrets (jamais commitées).
-2. **Pipeline CI** (GitHub Actions) à chaque PR : install → lint → typecheck → tests → build.
-   Merge bloqué si rouge.
-3. **CD** : déploiement automatique sur Vercel (preview par PR, prod sur `main`).
-4. **Migrations Supabase** : appliquées de façon contrôlée (CI ou étape manuelle documentée) ;
-   jamais de modification manuelle non versionnée en prod.
-5. **Secrets** : gérés via Vercel/GitHub/Supabase ; rotation documentée.
-6. **Observabilité** : logs, monitoring d'erreurs (Sentry si pertinent), health check.
-7. **Rollback** : stratégie claire (re-déploiement de la version précédente).
-8. Lister les **tâches manuelles** (création projet Vercel/Supabase, ajout des secrets, domaine)
-   dans `docs/manual-tasks.md`.
+## 🛠️ Process
+1. **Environments**: `local` / `preview` / `production`. Variables documented in `.env.example`
+   and configured as secrets (never committed).
+2. **CI pipeline** (GitHub Actions) on every PR: install → lint → typecheck → tests → build.
+   Merge blocked if red.
+3. **CD**: automatic deployment to Vercel (preview per PR, prod on `main`).
+4. **Supabase migrations**: applied in a controlled way (CI or documented manual step);
+   never an unversioned manual change in prod.
+5. **Secrets**: managed via Vercel/GitHub/Supabase; documented rotation.
+6. **Observability**: logs, error monitoring (Sentry if relevant), health check.
+7. **Rollback**: clear strategy (re-deployment of the previous version).
+8. List the **manual tasks** (creation of Vercel/Supabase project, addition of secrets, domain)
+   in `docs/manual-tasks.md`.
 
-## 📤 Livrables
-- `.github/workflows/ci.yml` (et CD si applicable).
-- `.env.example` complet et à jour.
-- `docs/deployment.md` : environnements, procédure de déploiement, rollback.
-- Section déploiement de `docs/manual-tasks.md`.
+## 📤 Deliverables
+- `.github/workflows/ci.yml` (and CD if applicable).
+- Complete and up-to-date `.env.example`.
+- `docs/deployment.md`: environments, deployment procedure, rollback.
+- Deployment section of `docs/manual-tasks.md`.
 
 ## ✅ Definition of Done
-- CI verte obligatoire avant merge ; build prod automatisé.
-- Déploiement reproductible documenté ; secrets hors dépôt.
-- Procédure de rollback testée ou décrite précisément.
+- Green CI mandatory before merge; automated prod build.
+- Reproducible documented deployment; secrets out of the repository.
+- Rollback procedure tested or precisely described.
 
-## 🚨 Erreurs fréquentes & récupération
-- **Secret dans le pipeline/logs** → utiliser les secrets chiffrés, ne jamais echo une clé.
-- **Migration manuelle en prod** → toujours via fichiers versionnés.
-- **Pas de rollback** → définir la procédure avant la 1ʳᵉ mise en prod.
+## 🚨 Common errors & recovery
+- **Secret in the pipeline/logs** → use encrypted secrets, never echo a key.
+- **Manual migration in prod** → always via versioned files.
+- **No rollback** → define the procedure before the 1st prod release.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : structure du pipeline, étapes CI, configuration de déploiement.
-- **Demande** : choix d'hébergement payant, plan Supabase/Vercel impliquant un coût, nom de domaine.
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: pipeline structure, CI steps, deployment configuration.
+- **Ask**: choice of paid hosting, Supabase/Vercel plan involving a cost, domain name.
 
 ## 🤝 Handoff → `16-release-manager`
-Pipeline et déploiement prêts → orchestration de la release.
+Pipeline and deployment ready → release orchestration.

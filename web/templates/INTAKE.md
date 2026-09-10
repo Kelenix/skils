@@ -1,55 +1,55 @@
-# Cahier des charges (INTAKE) — Application Web
+# Specification (INTAKE) — Web Application
 
-> Remplis ce fichier le plus complètement possible. Les champs vides seront comblés par des
-> **hypothèses raisonnables** que Claude documentera. Plus c'est précis, moins il y aura de
-> questions et d'allers-retours.
+> Fill in this file as completely as possible. Empty fields will be filled with
+> **reasonable assumptions** that Claude will document. The more precise it is, the fewer
+> questions and round-trips there will be.
 
-## 1. Vision & objectif
-- **Nom du projet** :
-- **En une phrase, le produit sert à** :
-- **Problème résolu** :
-- **Indicateur de succès** (comment saura-t-on que c'est réussi ?) :
+## 1. Vision & goal
+- **Project name**:
+- **In one sentence, the product serves to**:
+- **Problem solved**:
+- **Success indicator** (how will we know it's a success?):
 
-## 2. Utilisateurs
-- **Cible principale** :
-- **Cibles secondaires** :
-- **Rôles/types de comptes** (ex. visiteur, membre, admin) :
+## 2. Users
+- **Main target**:
+- **Secondary targets**:
+- **Roles/account types** (e.g. visitor, member, admin):
 
-## 3. Fonctionnalités
-- **Indispensables (MVP)** :
+## 3. Features
+- **Essential (MVP)**:
   1.
   2.
-- **Souhaitables (plus tard)** :
-- **Hors périmètre (à NE PAS faire)** :
+- **Desirable (later)**:
+- **Out of scope (DO NOT do)**:
 
-## 4. Contenu & données
-- **Principales entités** (ex. utilisateur, article, commande) :
-- **Données sensibles / personnelles manipulées** :
-- **Sources de données externes / API tierces** :
+## 4. Content & data
+- **Main entities** (e.g. user, article, order):
+- **Sensitive / personal data handled**:
+- **External data sources / third-party APIs**:
 
-## 5. Design & marque
-- **Charte existante ?** (couleurs, logo, police) :
-- **Références / sites que tu aimes** :
-- **Ton** (sobre, ludique, corporate...) :
-- **Langues** :
-- **Accessibilité requise** (niveau) :
+## 5. Design & brand
+- **Existing branding?** (colors, logo, font):
+- **References / sites you like**:
+- **Tone** (sober, playful, corporate...):
+- **Languages**:
+- **Accessibility required** (level):
 
-## 6. Contraintes techniques
-- **Stack imposée ?** (sinon : Next.js + Supabase par défaut) :
-- **Hébergement imposé ?** (sinon : Vercel + Supabase) :
-- **Intégrations obligatoires** (paiement, email, analytics...) :
-- **Navigateurs / appareils cibles** :
+## 6. Technical constraints
+- **Imposed stack?** (otherwise: Next.js + Supabase by default):
+- **Imposed hosting?** (otherwise: Vercel + Supabase):
+- **Mandatory integrations** (payment, email, analytics...):
+- **Target browsers / devices**:
 
-## 7. Contraintes métier
-- **Budget mensuel max (services tiers)** :
-- **Échéance / délai** :
-- **Réglementations applicables** (RGPD, etc.) :
-- **Volumétrie attendue** (utilisateurs, données) :
+## 7. Business constraints
+- **Max monthly budget (third-party services)**:
+- **Deadline / delay**:
+- **Applicable regulations** (GDPR, etc.):
+- **Expected volume** (users, data):
 
-## 8. Préférences de décision
-- Sur les choix sans impact fort, Claude décide seul : **OUI / NON** (défaut : OUI).
-- Sujets sur lesquels tu veux **absolument** être consulté :
+## 8. Decision preferences
+- For choices without strong impact, Claude decides alone: **YES / NO** (default: YES).
+- Topics on which you **absolutely** want to be consulted:
 
-## 9. Existant
-- **Dépôt / code existant ?** :
-- **Maquettes / documents fournis** :
+## 9. Existing
+- **Existing repository / code?**:
+- **Mockups / documents provided**:

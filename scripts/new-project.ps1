@@ -1,26 +1,26 @@
 <#
 .SYNOPSIS
-    Initialise un nouveau projet avec le systeme de skills AI Delivery Team.
+    Initializes a new project with the AI Delivery Team skills system.
 
 .DESCRIPTION
-    Copie le dossier common/ + la plateforme choisie (web ou mobile) dans
-    <projet>\.claude\skills\, puis depose CLAUDE.md et INTAKE.md a la racine du projet.
-    PROJECT_STATE.md et DECISION_LOG.md ne sont PAS copies : Claude les cree au demarrage.
+    Copies the common/ folder + the chosen platform (web or mobile) into
+    <project>\.claude\skills\, then places CLAUDE.md and INTAKE.md at the project root.
+    PROJECT_STATE.md and DECISION_LOG.md are NOT copied: Claude creates them at startup.
 
 .PARAMETER Platform
     web | mobile
 
 .PARAMETER Path
-    Dossier du projet cible (cree s'il n'existe pas).
+    Target project folder (created if it doesn't exist).
 
 .PARAMETER Force
-    Ecrase CLAUDE.md / INTAKE.md s'ils existent deja dans le projet.
+    Overwrites CLAUDE.md / INTAKE.md if they already exist in the project.
 
 .EXAMPLE
-    .\scripts\new-project.ps1 -Platform web -Path "C:\Users\LionelDJOUAKA\Documents\SVILUPPO\mon-app"
+    .\scripts\new-project.ps1 -Platform web -Path "C:\Users\LionelDJOUAKA\Documents\SVILUPPO\my-app"
 
 .EXAMPLE
-    .\scripts\new-project.ps1 -Platform mobile -Path "..\ma-super-app" -Force
+    .\scripts\new-project.ps1 -Platform mobile -Path "..\my-super-app" -Force
 #>
 [CmdletBinding()]
 param(
@@ -36,7 +36,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-# Racine du depot skils = dossier parent de scripts/
+# Root of the skils repo = parent folder of scripts/
 $SkilsRoot = Split-Path $PSScriptRoot -Parent
 
 $commonSrc   = Join-Path $SkilsRoot 'common'
@@ -44,17 +44,17 @@ $platformSrc = Join-Path $SkilsRoot $Platform
 $claudeSrc   = Join-Path $platformSrc 'templates\CLAUDE.md'
 $intakeSrc   = Join-Path $platformSrc 'templates\INTAKE.md'
 
-# Verifications de la source
+# Source checks
 foreach ($p in @($commonSrc, $platformSrc, $claudeSrc, $intakeSrc)) {
     if (-not (Test-Path $p)) {
-        throw "Introuvable dans la source skils : $p"
+        throw "Not found in skils source: $p"
     }
 }
 
-# Creation du projet cible
+# Target project creation
 if (-not (Test-Path $Path)) {
     New-Item -ItemType Directory -Force -Path $Path | Out-Null
-    Write-Host "Dossier projet cree : $Path" -ForegroundColor Green
+    Write-Host "Project folder created: $Path" -ForegroundColor Green
 }
 $Path = (Resolve-Path $Path).Path
 
@@ -62,31 +62,31 @@ $Path = (Resolve-Path $Path).Path
 $skillsDest = Join-Path $Path '.claude\skills'
 New-Item -ItemType Directory -Force -Path $skillsDest | Out-Null
 
-# Copie de common/ + plateforme
+# Copy common/ + platform
 Copy-Item $commonSrc   -Destination $skillsDest -Recurse -Force
 Copy-Item $platformSrc -Destination $skillsDest -Recurse -Force
-Write-Host "Skills copies    : .claude\skills\common + .claude\skills\$Platform" -ForegroundColor Green
+Write-Host "Skills copied    : .claude\skills\common + .claude\skills\$Platform" -ForegroundColor Green
 
-# Depot de CLAUDE.md et INTAKE.md a la racine (sans ecraser sauf -Force)
+# Place CLAUDE.md and INTAKE.md at the root (without overwriting unless -Force)
 function Copy-IfAbsent {
     param([string]$Src, [string]$DestFile)
     $name = [System.IO.Path]::GetFileName($DestFile)
     if ((Test-Path $DestFile) -and (-not $Force)) {
-        Write-Host "Conserve (existe deja) : $name -- utilise -Force pour ecraser" -ForegroundColor Yellow
+        Write-Host "Kept (already exists): $name -- use -Force to overwrite" -ForegroundColor Yellow
     }
     else {
         Copy-Item $Src -Destination $DestFile -Force
-        Write-Host "Depose           : $name" -ForegroundColor Green
+        Write-Host "Placed           : $name" -ForegroundColor Green
     }
 }
 Copy-IfAbsent -Src $claudeSrc -DestFile (Join-Path $Path 'CLAUDE.md')
 Copy-IfAbsent -Src $intakeSrc -DestFile (Join-Path $Path 'INTAKE.md')
 
-# Recapitulatif + etapes suivantes
+# Summary + next steps
 Write-Host ""
-Write-Host "[OK] Projet '$Platform' initialise : $Path" -ForegroundColor Cyan
+Write-Host "[OK] Project '$Platform' initialized: $Path" -ForegroundColor Cyan
 Write-Host ""
-Write-Host "Prochaines etapes :" -ForegroundColor Cyan
-Write-Host "  1. Ouvre le dossier du projet dans Claude Code."
-Write-Host "  2. Remplis INTAKE.md avec ton cahier des charges (et le nom du projet dans CLAUDE.md)."
-Write-Host "  3. Dis a Claude : Lis INTAKE.md et lance le projet selon le skill."
+Write-Host "Next steps:" -ForegroundColor Cyan
+Write-Host "  1. Open the project folder in Claude Code."
+Write-Host "  2. Fill in INTAKE.md with your specification (and the project name in CLAUDE.md)."
+Write-Host "  3. Tell Claude: Read INTAKE.md and launch the project according to the skill."

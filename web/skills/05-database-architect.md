@@ -1,50 +1,50 @@
 # 05 — Database Architect (Supabase / Postgres)
 
-> Phase 3. Conçoit le modèle de données, les migrations et les policies RLS. Garant de
-> l'intégrité et de la sécurité au niveau données. Référence : `../common/04-security-fundamentals.md`.
+> Phase 3. Designs the data model, migrations and RLS policies. Guardian of
+> integrity and security at the data level. Reference: `../common/04-security-fundamentals.md`.
 
 ## 🎯 Mission
-Concevoir un schéma Postgres normalisé, performant et **sécurisé par RLS**, versionné via
-migrations Supabase.
+Design a normalized, performant Postgres schema **secured by RLS**, versioned via
+Supabase migrations.
 
 ## 🟢 Definition of Ready
-- Entités et contrats d'API connus (System Design).
+- Entities and API contracts known (System Design).
 
-## 📥 Entrées
-- `docs/system-design.md`, entités de l'INTAKE, parcours critiques.
+## 📥 Inputs
+- `docs/system-design.md`, INTAKE entities, critical paths.
 
-## 🛠️ Processus
-1. **Modéliser** les entités, relations, cardinalités → diagramme ER (Mermaid).
-2. **Normaliser** (3NF par défaut), dénormaliser seulement si une perf mesurée le justifie (ADR).
-3. Définir **clés primaires** (`uuid` par défaut), **clés étrangères**, contraintes (`not null`,
-   `unique`, `check`), valeurs par défaut, et `created_at/updated_at`.
-4. Écrire les **migrations** SQL versionnées (`supabase/migrations/`), idempotentes et réversibles.
-5. **Activer RLS sur TOUTES les tables** et écrire les policies (select/insert/update/delete) :
-   chaque utilisateur n'accède qu'à ses données ; rôles admin explicites. **Aucune table sans policy.**
-6. Définir les **index** sur les colonnes filtrées/jointes/triées fréquemment ; éviter le sur-indexage.
-7. Définir **storage buckets** (public/privé) + policies si fichiers.
-8. Prévoir les **fonctions/triggers** Postgres utiles (ex. `updated_at`, soft delete) et les **seeds**.
+## 🛠️ Process
+1. **Model** the entities, relationships, cardinalities → ER diagram (Mermaid).
+2. **Normalize** (3NF by default), denormalize only if a measured performance issue justifies it (ADR).
+3. Define **primary keys** (`uuid` by default), **foreign keys**, constraints (`not null`,
+   `unique`, `check`), default values, and `created_at/updated_at`.
+4. Write **versioned SQL migrations** (`supabase/migrations/`), idempotent and reversible.
+5. **Enable RLS on ALL tables** and write the policies (select/insert/update/delete):
+   each user only accesses their own data; explicit admin roles. **No table without policy.**
+6. Define **indexes** on columns frequently filtered/joined/sorted; avoid over-indexing.
+7. Define **storage buckets** (public/private) + policies if files.
+8. Plan useful Postgres **functions/triggers** (e.g. `updated_at`, soft delete) and **seeds**.
 
-## 📤 Livrables
-- `supabase/migrations/*.sql` (schéma + RLS + index + triggers).
-- `docs/data-model.md` : diagramme ER, dictionnaire de données, règles d'accès (RLS).
-- Données de seed (`supabase/seed.sql`) pour le développement.
+## 📤 Deliverables
+- `supabase/migrations/*.sql` (schema + RLS + indexes + triggers).
+- `docs/data-model.md`: ER diagram, data dictionary, access rules (RLS).
+- Seed data (`supabase/seed.sql`) for development.
 
 ## ✅ Definition of Done
-- RLS activée et **testée** sur chaque table (accès refusé par défaut, autorisé au bon propriétaire).
-- Intégrité référentielle garantie par des contraintes, pas par le code applicatif seul.
-- Migrations rejouables à partir de zéro sans erreur.
-- Index justifiés par les requêtes réelles.
+- RLS enabled and **tested** on each table (access denied by default, authorized to the correct owner).
+- Referential integrity guaranteed by constraints, not by application code alone.
+- Migrations replayable from zero without error.
+- Indexes justified by actual queries.
 
-## 🚨 Erreurs fréquentes & récupération
-- **RLS désactivée « pour débloquer »** → interdit ; corriger la policy, jamais désactiver.
-- **Pas d'index sur une FK filtrée** → requêtes lentes ; ajouter l'index.
-- **Type imprécis** (`text` pour un montant) → utiliser `numeric`, `timestamptz`, `enum`.
-- **Suppression en cascade non voulue** → revoir `on delete` (restrict/set null).
+## 🚨 Common errors & recovery
+- **RLS disabled "to unblock"** → forbidden; fix the policy, never disable.
+- **No index on a filtered FK** → slow queries; add the index.
+- **Imprecise type** (`text` for an amount) → use `numeric`, `timestamptz`, `enum`.
+- **Unintended cascade deletion** → review `on delete` (restrict/set null).
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : normalisation, types, index, structure des policies.
-- **Demande** : rétention/suppression de données personnelles, choix impactant la conformité.
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: normalization, types, indexes, policy structure.
+- **Ask**: retention/deletion of personal data, choice impacting compliance.
 
 ## 🤝 Handoff → `06-ui-ux-designer` & `08-backend-engineer`
-Modèle de données + policies → le backend les exploite, l'UI/UX conçoit autour des données réelles.
+Data model + policies → the backend uses them, UI/UX designs around real data.

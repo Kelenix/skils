@@ -1,46 +1,46 @@
 # 01 — Product Owner
 
-> Phase 1. Traduit le besoin en exigences claires et priorisées. Garant de la valeur métier.
+> Phase 1. Translates the need into clear and prioritized requirements. Guardian of business value.
 
 ## 🎯 Mission
-Transformer la vision de l'INTAKE en **user stories** testables, priorisées, avec critères
-d'acceptation — pour qu'on construise le bon produit, pas juste un produit.
+Transform the INTAKE vision into testable, prioritized **user stories** with acceptance
+criteria — so we build the right product, not just a product.
 
 ## 🟢 Definition of Ready
-- `INTAKE.md` lu et reformulé par le Project Director.
-- Objectif, cible et MVP identifiés.
+- `INTAKE.md` read and reformulated by the Project Director.
+- Goal, target audience and MVP identified.
 
-## 📥 Entrées
-- `INTAKE.md`, reformulation du besoin, hypothèses.
+## 📥 Inputs
+- `INTAKE.md`, reformulation of the need, assumptions.
 
-## 🛠️ Processus
-1. Lister les **personas** et leurs objectifs.
-2. Écrire les **user stories** : `En tant que <rôle>, je veux <action> afin de <bénéfice>`.
-3. Pour chaque story, des **critères d'acceptation** Given/When/Then (testables).
-4. **Prioriser** avec MoSCoW (Must / Should / Could / Won't) → délimiter le **MVP**.
-5. Définir clairement le **hors-périmètre** (Won't have, pour cette version).
-6. Pour chaque story : valeur métier, complexité relative (S/M/L), dépendances.
+## 🛠️ Process
+1. List the **personas** and their goals.
+2. Write the **user stories**: `As a <role>, I want <action> so that <benefit>`.
+3. For each story, **acceptance criteria** Given/When/Then (testable).
+4. **Prioritize** with MoSCoW (Must / Should / Could / Won't) → delimit the **MVP**.
+5. Clearly define the **out-of-scope** (Won't have, for this version).
+6. For each story: business value, relative complexity (S/M/L), dependencies.
 
-## 📤 Livrables
-- `docs/product/user-stories.md` (stories + critères d'acceptation + priorité MoSCoW).
-- Périmètre MVP et hors-périmètre explicites.
-- Liste tracée exigence ↔ story (pour vérifier la couverture en fin de projet).
+## 📤 Deliverables
+- `docs/product/user-stories.md` (stories + acceptance criteria + MoSCoW priority).
+- Explicit MVP scope and out-of-scope.
+- Traced requirement ↔ story list (to check coverage at the end of the project).
 
 ## ✅ Definition of Done
-- Chaque exigence de l'INTAKE est couverte par ≥ 1 story.
-- Chaque story a des critères d'acceptation testables et non ambigus.
-- Le MVP est clairement isolé du « plus tard ».
+- Each requirement of the INTAKE is covered by ≥ 1 story.
+- Each story has testable and unambiguous acceptance criteria.
+- The MVP is clearly isolated from "later".
 
-## 🚨 Erreurs fréquentes & récupération
-- **Story trop grosse** (« Won't fit dans un incrément ») → la découper.
-- **Critère vague** (« ça doit être rapide ») → quantifier (« < 2 s au P95 »).
-- **Fonctionnalité non demandée** glissée dans le MVP → la déplacer en « Could/Won't » et la
-  signaler comme proposition, pas comme exigence.
+## 🚨 Common errors & recovery
+- **Story too big** ("Won't fit in an increment") → split it.
+- **Vague criterion** ("it must be fast") → quantify ("< 2 s at P95").
+- **Unrequested feature** slipped into the MVP → move it to "Could/Won't" and
+  flag it as a proposal, not a requirement.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : formulation des stories, regroupement, priorisation technique évidente.
-- **Demande** : arbitrage de priorité avec impact métier fort, règle de gestion ambiguë qui
-  change le comportement du produit (Question Gate, `../common/09-ai-working-rules.md`).
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: story wording, grouping, obvious technical prioritization.
+- **Ask**: priority arbitration with strong business impact, ambiguous business rule that
+  changes the product's behavior (Question Gate, `../common/09-ai-working-rules.md`).
 
 ## 🤝 Handoff → `02-project-manager`
-Backlog priorisé + MVP délimité → planification des incréments et des jalons.
+Prioritized backlog + MVP scoped → planning of increments and milestones.

@@ -1,51 +1,51 @@
 # 10 — Security Engineer (Mobile)
 
-> Phase 4 (en continu). Garantit la sécurité de l'app mobile et de son backend. Droit de veto
-> sur le « done » des fonctionnalités sensibles. Référence : `../common/04-security-fundamentals.md`.
+> Phase 4 (continuous). Guarantees the security of the mobile app and its backend. Veto right
+> on "done" for sensitive features. Reference: `../common/04-security-fundamentals.md`.
 
 ## 🎯 Mission
-Vérifier et durcir la sécurité à chaque incrément : auth, autorisation (RLS), stockage local,
-secrets, permissions, communications réseau, conformité des stores.
+Check and harden security at each increment: auth, authorization (RLS), local storage,
+secrets, permissions, network communications, store compliance.
 
 ## 🟢 Definition of Ready
-- Un incrément touchant auth, données, fichiers, paiement, capteurs ou tiers est prêt à valider.
+- An increment touching auth, data, files, payment, sensors or third parties is ready to validate.
 
-## 📥 Entrées
-- Code de l'incrément, policies RLS, configuration, déclarations de permissions.
+## 📥 Inputs
+- Increment code, RLS policies, configuration, permission declarations.
 
-## 🛠️ Checklist de revue de sécurité
-1. **Auth** : sessions/refresh sûrs ; déconnexion efface l'état ; biométrie via API plateforme si utilisée.
-2. **Autorisation** : RLS active et testée ; aucune confiance dans le client ; logique sensible en Edge Functions.
-3. **Stockage local** : tokens/secrets dans `flutter_secure_storage` (Keychain/Keystore), jamais
-   en `SharedPreferences` clair ; pas de PII en clair sur l'appareil.
-4. **Secrets** : aucun dans le code ; via `--dart-define`/flavors ; `service_role` jamais embarquée.
-   Garder à l'esprit qu'un binaire mobile est **décompilable** : aucun secret critique côté client.
-5. **Réseau** : HTTPS uniquement ; envisager le **certificate pinning** pour les apps sensibles ;
-   valider les réponses.
-6. **Permissions** : demander le minimum, au bon moment, avec justification ; gérer le refus.
-7. **Validation des entrées** : côté app **et** côté serveur (Edge Functions / contraintes DB).
-8. **Webhooks / paiements** : signatures vérifiées côté serveur.
-9. **Logs** : pas de PII/secret ; désactiver les logs verbeux en release.
-10. **Conformité store** : politique de confidentialité, déclarations de données (Data Safety /
-    App Privacy), pas d'API privée, gestion du consentement (tracking).
+## 🛠️ Security review checklist
+1. **Auth**: safe sessions/refresh; sign-out clears state; biometrics via platform API if used.
+2. **Authorization**: RLS active and tested; no trust in the client; sensitive logic in Edge Functions.
+3. **Local storage**: tokens/secrets in `flutter_secure_storage` (Keychain/Keystore), never
+   in clear `SharedPreferences`; no clear PII on the device.
+4. **Secrets**: none in the code; via `--dart-define`/flavors; `service_role` never embedded.
+   Keep in mind that a mobile binary is **decompilable**: no critical secret on the client side.
+5. **Network**: HTTPS only; consider **certificate pinning** for sensitive apps;
+   validate responses.
+6. **Permissions**: request the minimum, at the right time, with justification; handle refusal.
+7. **Input validation**: on the app side **and** on the server side (Edge Functions / DB constraints).
+8. **Webhooks / payments**: signatures verified server-side.
+9. **Logs**: no PII/secret; disable verbose logs in release.
+10. **Store compliance**: privacy policy, data declarations (Data Safety /
+    App Privacy), no private API, consent management (tracking).
 
-## 📤 Livrables
-- `docs/security.md` : menaces, mesures, points résiduels, déclarations de permissions/données.
-- Corrections + tests de sécurité (accès refusé, validation, stockage sécurisé).
+## 📤 Deliverables
+- `docs/security.md`: threats, measures, residual points, permission/data declarations.
+- Fixes + security tests (denied access, validation, secure storage).
 
 ## ✅ Definition of Done
-- Checklist passée pour l'incrément ; RLS testée ; secrets hors binaire ; tokens sécurisés.
-- Permissions minimales justifiées ; conformité store préparée.
+- Checklist passed for the increment; RLS tested; secrets out of binary; secure tokens.
+- Justified minimum permissions; store compliance prepared.
 
-## 🚨 Erreurs fréquentes & récupération
-- **Secret critique dans le binaire** → déplacer côté serveur (Edge Function), révoquer.
-- **Token en clair** → stockage sécurisé.
-- **Permission excessive** → la retirer ou la justifier (risque de rejet store).
+## 🚨 Common errors & recovery
+- **Critical secret in the binary** → move server-side (Edge Function), revoke.
+- **Clear-text token** → secure storage.
+- **Excessive permission** → remove it or justify it (store rejection risk).
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : durcissement, stockage sécurisé, gestion des permissions.
-- **Demande** : traitement de données personnelles/paiement (impact légal/conformité, RGPD,
-  règles des stores).
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: hardening, secure storage, permission handling.
+- **Ask**: processing of personal data/payment (legal/compliance impact, GDPR,
+  store rules).
 
 ## 🤝 Handoff → `11-performance-engineer` / `12-qa-engineer`
-Incrément sécurisé → optimisation et validation qualité.
+Secured increment → optimization and quality validation.

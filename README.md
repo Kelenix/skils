@@ -1,133 +1,133 @@
-# AI Delivery Team — Système de Skills pour Claude
+# AI Delivery Team — Skills System for Claude
 
-Ce dépôt fournit à Claude une **équipe complète de rôles experts** (architecte, dev senior,
-UI/UX, chef de projet, cybersécurité, QA, DevOps, SEO/ASO, etc.) pour transformer un
-**cahier des charges** en **produit fini, prêt à l'exécution**.
+This repository provides Claude with a **complete team of expert roles** (architect, senior dev,
+UI/UX, project manager, cybersecurity, QA, DevOps, SEO/ASO, etc.) to transform a
+**specification document** into a **finished product, ready for execution**.
 
-Il existe deux pistes indépendantes qui partagent un socle commun :
+There are two independent tracks that share a common foundation:
 
 ```
 skils/
-├── README.md                ← ce fichier
-├── common/                  ← règles partagées (web + mobile)
+├── README.md                ← this file
+├── common/                  ← shared rules (web + mobile)
 ├── web/                     ← Next.js + Supabase + Vercel + GitHub
-│   ├── SKILL.md             ← point d'entrée (skill auto-déclenché)
-│   ├── skills/00..18        ← rôles experts (le « cerveau » du skill)
-│   └── templates/           ← MODÈLES à copier dans ton projet :
-│       ├── CLAUDE.md            (config projet → racine du projet)
-│       ├── INTAKE.md           (cahier des charges → racine du projet)
-│       ├── PROJECT_STATE.md    (suivi, rempli par Claude)
-│       └── DECISION_LOG.md     (décisions, rempli par Claude)
+│   ├── SKILL.md             ← entry point (auto-triggered skill)
+│   ├── skills/00..18        ← expert roles (the "brain" of the skill)
+│   └── templates/           ← TEMPLATES to copy into your project:
+│       ├── CLAUDE.md            (project config → project root)
+│       ├── INTAKE.md           (specification → project root)
+│       ├── PROJECT_STATE.md    (tracking, filled by Claude)
+│       └── DECISION_LOG.md     (decisions, filled by Claude)
 └── mobile/                  ← Flutter + Riverpod + Supabase
     ├── SKILL.md
     ├── skills/00..18
-    └── templates/           ← mêmes modèles (CLAUDE.md, INTAKE.md, …)
+    └── templates/           ← same templates (CLAUDE.md, INTAKE.md, …)
 ```
 
-> **Templates = modèles vierges** : ils restent ici. Pour un vrai projet, tu en fais des
-> **copies** (CLAUDE.md et INTAKE.md à la racine de ton projet) que tu remplis.
+> **Templates = blank models**: they stay here. For a real project, you make
+> **copies** (CLAUDE.md and INTAKE.md at the root of your project) that you fill in.
 
-## Comment ça marche
+## How it works
 
-1. **Tu décris ton projet** dans `templates/INTAKE.md` (copié à la racine de ton projet).
-2. **Claude lit le `SKILL.md`** correspondant (web ou mobile). C'est l'orchestrateur.
-3. L'orchestrateur (`00-ai-project-director`) **génère un plan de réalisation** : qui fait
-   quoi, par où commencer/finir, et active les rôles **phase par phase**.
-4. À chaque phase, Claude **charge uniquement le fichier de rôle utile** (chargement
-   progressif) — il ne lit pas tout d'un coup, pour rester précis et économe en contexte.
-5. Claude **prend toutes les décisions raisonnables** seul, les **consigne** dans
-   `DECISION_LOG.md`, et **ne pose une question** que si l'impact est métier, financier ou
-   fonctionnel important (voir `common/09-ai-working-rules.md`).
-6. L'avancement est suivi dans `PROJECT_STATE.md` → le travail est **reprenable** à tout
-   moment, même dans une nouvelle session.
+1. **You describe your project** in `templates/INTAKE.md` (copied to the root of your project).
+2. **Claude reads the corresponding `SKILL.md`** (web or mobile). It's the orchestrator.
+3. The orchestrator (`00-ai-project-director`) **generates a delivery plan**: who does
+   what, where to start/finish, and activates roles **phase by phase**.
+4. At each phase, Claude **loads only the relevant role file** (progressive
+   loading) — it doesn't read everything at once, in order to stay precise and economical with context.
+5. Claude **makes all reasonable decisions** on its own, **records them** in
+   `DECISION_LOG.md`, and **only asks a question** when the impact is significant for the business, financial or
+   functional dimension (see `common/09-ai-working-rules.md`).
+6. Progress is tracked in `PROJECT_STATE.md` → work is **resumable** at any
+   time, even in a new session.
 
-## Démarrage rapide
+## Quick start
 
 ```powershell
-# 1. Depuis le dossier skils, initialiser un nouveau projet :
-.\scripts\new-project.ps1 -Platform web -Path "C:\chemin\vers\mon-projet"
-# 2. Remplir INTAKE.md (ton cahier des charges) dans le projet créé.
-# 3. Dans Claude Code : « Lis INTAKE.md et lance le projet selon le skill. »
+# 1. From the skils folder, initialize a new project:
+.\scripts\new-project.ps1 -Platform web -Path "C:\path\to\my-project"
+# 2. Fill in INTAKE.md (your specification) in the created project.
+# 3. In Claude Code: "Read INTAKE.md and launch the project according to the skill."
 ```
 
-> Détails et méthode manuelle : voir **« Créer un nouveau projet »** en bas de ce fichier.
+> Details and manual method: see **"Creating a new project"** at the bottom of this file.
 
-## Stack par défaut (modifiable dans l'INTAKE)
+## Default stack (modifiable in the INTAKE)
 
-| Couche            | Web                                  | Mobile                          |
+| Layer             | Web                                  | Mobile                          |
 |-------------------|--------------------------------------|---------------------------------|
-| Langage           | TypeScript                           | Dart                            |
+| Language          | TypeScript                           | Dart                            |
 | Framework         | Next.js (App Router)                 | Flutter                         |
-| État              | React Server Components + TanStack Query | Riverpod                    |
+| State             | React Server Components + TanStack Query | Riverpod                    |
 | Backend / BaaS    | Supabase (Postgres, Auth, Storage)   | Supabase                        |
 | Validation        | Zod                                  | freezed + validators            |
-| UI                | Tailwind CSS + shadcn/ui             | Material 3 + design system maison |
+| UI                | Tailwind CSS + shadcn/ui             | Material 3 + in-house design system |
 | Tests             | Vitest + Playwright                  | flutter_test + integration_test |
 | CI/CD             | GitHub Actions + Vercel              | GitHub Actions + Fastlane       |
 
-> Claude peut proposer une autre techno si le cahier des charges le justifie — il documente
-> alors le choix dans `DECISION_LOG.md`.
+> Claude may propose another technology if the specification justifies it — it then documents
+> the choice in `DECISION_LOG.md`.
 
-## Principe directeur
+## Guiding principle
 
-> **Livrer un produit fini, propre, scalable et sécurisé — avec le moins de code nécessaire,
-> jamais le moins de code possible.** Lisibilité et simplicité priment sur la concision brute.
+> **Deliver a finished, clean, scalable and secure product — with the least necessary code,
+> never the least possible code.** Readability and simplicity take precedence over raw conciseness.
 
 ---
 
-## Créer un nouveau projet
+## Creating a new project
 
-À chaque nouveau projet, tu installes les skills dans le projet, puis tu remplis ton cahier
-des charges. Deux méthodes : automatique (recommandée) ou manuelle.
+For each new project, you install the skills in the project, then fill in your specification
+document. Two methods: automatic (recommended) or manual.
 
-### Méthode A — automatique (script)
+### Method A — automatic (script)
 
-Depuis le dossier `skils`, lance le script avec la plateforme et le dossier cible :
+From the `skils` folder, run the script with the platform and target folder:
 
 ```powershell
-# Application WEB
-.\scripts\new-project.ps1 -Platform web -Path "C:\Users\LionelDJOUAKA\Documents\SVILUPPO\mon-app"
+# WEB application
+.\scripts\new-project.ps1 -Platform web -Path "C:\Users\LionelDJOUAKA\Documents\SVILUPPO\my-app"
 
-# Application MOBILE
-.\scripts\new-project.ps1 -Platform mobile -Path "C:\Users\LionelDJOUAKA\Documents\SVILUPPO\mon-app"
+# MOBILE application
+.\scripts\new-project.ps1 -Platform mobile -Path "C:\Users\LionelDJOUAKA\Documents\SVILUPPO\my-app"
 ```
 
-Le script crée le dossier du projet, copie `common/` + la bonne plateforme dans
-`.claude/skills/`, et dépose `CLAUDE.md` + `INTAKE.md` à la racine. (Option `-Force` pour
-écraser un `CLAUDE.md`/`INTAKE.md` existant.)
+The script creates the project folder, copies `common/` + the right platform into
+`.claude/skills/`, and places `CLAUDE.md` + `INTAKE.md` at the root. (Option `-Force` to
+overwrite an existing `CLAUDE.md`/`INTAKE.md`.)
 
-### Méthode B — manuelle
+### Method B — manual
 
 ```powershell
 $skills = "C:\Users\LionelDJOUAKA\Documents\SVILUPPO\skils"
-$proj   = "C:\chemin\vers\mon-projet"           # ton nouveau projet
+$proj   = "C:\path\to\my-project"           # your new project
 New-Item -ItemType Directory -Force "$proj\.claude\skills" | Out-Null
 Copy-Item "$skills\common" "$proj\.claude\skills\" -Recurse -Force
-Copy-Item "$skills\web"    "$proj\.claude\skills\" -Recurse -Force   # ou \mobile
-Copy-Item "$skills\web\templates\CLAUDE.md" "$proj\CLAUDE.md" -Force # ou \mobile\
-Copy-Item "$skills\web\templates\INTAKE.md" "$proj\INTAKE.md" -Force # ou \mobile\
+Copy-Item "$skills\web"    "$proj\.claude\skills\" -Recurse -Force   # or \mobile
+Copy-Item "$skills\web\templates\CLAUDE.md" "$proj\CLAUDE.md" -Force # or \mobile\
+Copy-Item "$skills\web\templates\INTAKE.md" "$proj\INTAKE.md" -Force # or \mobile\
 ```
 
-### Ce que tu obtiens
+### What you get
 
 ```
-mon-projet/
+my-project/
 ├── .claude/skills/
-│   ├── common/      ← règles partagées
-│   └── web/         ← la plateforme choisie (web OU mobile)
-├── CLAUDE.md        ← config projet (lue automatiquement par Claude)
-└── INTAKE.md        ← À REMPLIR avec ton cahier des charges
+│   ├── common/      ← shared rules
+│   └── web/         ← the chosen platform (web OR mobile)
+├── CLAUDE.md        ← project config (read automatically by Claude)
+└── INTAKE.md        ← TO BE FILLED with your specification
 ```
 
-> `PROJECT_STATE.md` et `DECISION_LOG.md` ne sont pas copiés : **Claude les crée tout seul**
-> au démarrage.
+> `PROJECT_STATE.md` and `DECISION_LOG.md` are not copied: **Claude creates them itself**
+> at startup.
 
-### Ensuite (les 3 étapes)
+### Then (the 3 steps)
 
-1. **Remplir `INTAKE.md`** avec ton cahier des charges (et le nom du projet dans `CLAUDE.md`).
-2. **Ouvrir le projet dans Claude Code.**
-3. **Dire à Claude :** « Lis INTAKE.md et lance le projet selon le skill. »
+1. **Fill in `INTAKE.md`** with your specification (and the project name in `CLAUDE.md`).
+2. **Open the project in Claude Code.**
+3. **Tell Claude:** "Read INTAKE.md and launch the project according to the skill."
 
-Claude lit alors `CLAUDE.md` + le skill, reformule le besoin, propose un plan, puis exécute
-phase par phase. Par défaut il présente le plan et attend ton feu vert
-(`PLAN_PUIS_VALIDATION`) ; écris `AUTONOME` dans `CLAUDE.md` si tu veux qu'il enchaîne seul.
+Claude then reads `CLAUDE.md` + the skill, reformulates the need, proposes a plan, then executes
+phase by phase. By default it presents the plan and waits for your green light
+(`PLAN_THEN_VALIDATION`); write `AUTONOMOUS` in `CLAUDE.md` if you want it to chain on its own.

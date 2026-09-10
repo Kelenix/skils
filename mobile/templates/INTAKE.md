@@ -1,66 +1,66 @@
-# Cahier des charges (INTAKE) — Application Mobile
+# Specification (INTAKE) — Mobile Application
 
-> Remplis ce fichier le plus complètement possible. Les champs vides seront comblés par des
-> **hypothèses raisonnables** que Claude documentera. Plus c'est précis, moins il y aura de
-> questions et d'allers-retours.
+> Fill in this file as completely as possible. Empty fields will be filled with
+> **reasonable assumptions** that Claude will document. The more precise it is, the fewer
+> questions and round-trips there will be.
 
-## 1. Vision & objectif
-- **Nom de l'app** :
-- **En une phrase, l'app sert à** :
-- **Problème résolu** :
-- **Indicateur de succès** :
+## 1. Vision & goal
+- **App name**:
+- **In one sentence, the app serves to**:
+- **Problem solved**:
+- **Success indicator**:
 
-## 2. Plateformes & appareils
-- **Cibles** : Android / iOS / les deux :
-- **Versions OS minimales** (sinon : Android 8+, iOS 14+) :
-- **Tablettes / responsive** : oui / non :
-- **Mode hors-ligne (offline) requis ?** :
+## 2. Platforms & devices
+- **Targets**: Android / iOS / both:
+- **Minimum OS versions** (otherwise: Android 8+, iOS 14+):
+- **Tablets / responsive**: yes / no:
+- **Offline mode required?**:
 
-## 3. Utilisateurs
-- **Cible principale** :
-- **Rôles / types de comptes** :
+## 3. Users
+- **Main target**:
+- **Roles / account types**:
 
-## 4. Fonctionnalités
-- **Indispensables (MVP)** :
+## 4. Features
+- **Essential (MVP)**:
   1.
   2.
-- **Souhaitables (plus tard)** :
-- **Hors périmètre** :
+- **Desirable (later)**:
+- **Out of scope**:
 
-## 5. Capacités natives
-- **Notifications push ?** :
-- **Caméra / photos / galerie ?** :
-- **Géolocalisation / cartes ?** :
-- **Biométrie (Face/Touch ID) ?** :
-- **Paiements in-app / abonnements ?** :
-- **Partage, deep links, mode sombre ?** :
+## 5. Native capabilities
+- **Push notifications?**:
+- **Camera / photos / gallery?**:
+- **Geolocation / maps?**:
+- **Biometrics (Face/Touch ID)?**:
+- **In-app payments / subscriptions?**:
+- **Sharing, deep links, dark mode?**:
 
-## 6. Contenu & données
-- **Principales entités** :
-- **Données sensibles / personnelles** :
-- **API / services tiers** :
+## 6. Content & data
+- **Main entities**:
+- **Sensitive / personal data**:
+- **APIs / third-party services**:
 
-## 7. Design & marque
-- **Charte existante ?** (couleurs, logo, police) :
-- **Style** : Material / Cupertino / sur-mesure :
-- **Références / apps que tu aimes** :
-- **Langues** :
+## 7. Design & brand
+- **Existing branding?** (colors, logo, font):
+- **Style**: Material / Cupertino / custom:
+- **References / apps you like**:
+- **Languages**:
 
-## 8. Contraintes techniques
-- **Stack imposée ?** (sinon : Flutter + Riverpod + Supabase par défaut) :
-- **Backend imposé ?** (sinon : Supabase) :
-- **Intégrations obligatoires** :
+## 8. Technical constraints
+- **Imposed stack?** (otherwise: Flutter + Riverpod + Supabase by default):
+- **Imposed backend?** (otherwise: Supabase):
+- **Mandatory integrations**:
 
-## 9. Publication & contraintes métier
-- **Comptes développeur déjà créés ?** (Google Play 25 $ unique, Apple 99 $/an) :
-- **Budget mensuel max (services tiers)** :
-- **Échéance / délai** :
-- **Réglementations applicables** (RGPD, etc.) :
+## 9. Publication & business constraints
+- **Developer accounts already created?** (Google Play $25 one-time, Apple $99/year):
+- **Max monthly budget (third-party services)**:
+- **Deadline / delay**:
+- **Applicable regulations** (GDPR, etc.):
 
-## 10. Préférences de décision
-- Sur les choix sans impact fort, Claude décide seul : **OUI / NON** (défaut : OUI).
-- Sujets sur lesquels tu veux **absolument** être consulté :
+## 10. Decision preferences
+- For choices without strong impact, Claude decides alone: **YES / NO** (default: YES).
+- Topics on which you **absolutely** want to be consulted:
 
-## 11. Existant
-- **Dépôt / code existant ?** :
-- **Maquettes / documents fournis** :
+## 11. Existing
+- **Existing repository / code?**:
+- **Mockups / documents provided**:

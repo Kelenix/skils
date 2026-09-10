@@ -1,47 +1,47 @@
-# 04 — Fondamentaux de sécurité
+# 04 — Security Fundamentals
 
-> Security by design. Approfondi dans `security-engineer`. À appliquer par TOUS les rôles.
+> Security by design. Deepened in `security-engineer`. To be applied by ALL roles.
 
-## Les règles de base (toujours)
+## Basic rules (always)
 
-1. **Ne jamais faire confiance aux entrées.** Valider et assainir côté serveur **et** client.
-   Validation au plus près de la frontière (schémas Zod / validators Dart).
-2. **Aucun secret dans le code ou le dépôt.** Tout passe par variables d'environnement.
-   `.env` est dans `.gitignore` ; seul `.env.example` est versionné.
-3. **Principe du moindre privilège.** Chaque clé, rôle, table n'a que les droits strictement
-   nécessaires.
-4. **Authentification ≠ Autorisation.** Vérifier l'identité *et* le droit d'accès à chaque
-   ressource sensible, côté serveur.
-5. **Chiffrement en transit (HTTPS/TLS) obligatoire.** Données sensibles chiffrées au repos.
-6. **Messages d'erreur muets.** Jamais de stack trace, requête SQL ou détail interne exposé
-   à l'utilisateur final (voir `[[06-error-handling]]`).
+1. **Never trust inputs.** Validate and sanitize on the server **and** client.
+   Validation as close as possible to the boundary (Zod schemas / Dart validators).
+2. **No secret in the code or repository.** Everything goes through environment variables.
+   `.env` is in `.gitignore`; only `.env.example` is versioned.
+3. **Principle of least privilege.** Each key, role, table has only the strictly
+   necessary rights.
+4. **Authentication ≠ Authorization.** Check identity *and* access rights for every
+   sensitive resource, server-side.
+5. **Encryption in transit (HTTPS/TLS) mandatory.** Sensitive data encrypted at rest.
+6. **Silent error messages.** Never expose stack trace, SQL query or internal detail
+   to the end user (see `[[06-error-handling]]`).
 
-## OWASP — vérifications minimales
+## OWASP — minimum checks
 
-- **Injection** (SQL, NoSQL, commandes) → requêtes paramétrées / ORM, jamais de concaténation.
-- **XSS** → échappement par défaut, pas de `dangerouslySetInnerHTML` / HTML brut non assaini.
-- **Broken access control** → contrôle d'accès au niveau données (RLS Supabase), pas seulement UI.
-- **CSRF** → tokens / SameSite cookies sur les mutations.
-- **Auth faible** → mots de passe hashés (bcrypt/argon2 via le provider), MFA si pertinent,
-  sessions expirables.
-- **Dépendances vulnérables** → audit régulier (`npm audit`, `dart pub outdated`).
-- **Mauvaise config** → en-têtes de sécurité (CSP, HSTS), pas de mode debug en prod.
+- **Injection** (SQL, NoSQL, commands) → parameterized queries / ORM, never concatenation.
+- **XSS** → escaping by default, no `dangerouslySetInnerHTML` / unsanitized raw HTML.
+- **Broken access control** → access control at the data level (Supabase RLS), not just UI.
+- **CSRF** → tokens / SameSite cookies on mutations.
+- **Weak auth** → hashed passwords (bcrypt/argon2 via the provider), MFA if relevant,
+  expirable sessions.
+- **Vulnerable dependencies** → regular audit (`npm audit`, `dart pub outdated`).
+- **Misconfiguration** → security headers (CSP, HSTS), no debug mode in prod.
 
-## Spécifique Supabase (web + mobile)
+## Supabase-specific (web + mobile)
 
-- **Row Level Security (RLS) ACTIVÉE sur TOUTES les tables**, sans exception. Une table sans
-  policy = accès refusé par défaut. C'est le point de sécurité n°1 du projet.
-- La clé `service_role` ne quitte **jamais** le serveur / les fonctions edge. Le client n'a
-  que la clé `anon`.
-- Policies écrites et **testées** (un utilisateur ne lit/modifie que ses données).
+- **Row Level Security (RLS) ENABLED on ALL tables**, without exception. A table without
+  a policy = access denied by default. This is the project's #1 security point.
+- The `service_role` key **never** leaves the server / edge functions. The client only has
+  the `anon` key.
+- Policies written and **tested** (a user only reads/modifies their own data).
 
-## Données personnelles (RGPD / vie privée)
+## Personal data (GDPR / privacy)
 
-- Collecter le minimum. Documenter quelles données, pourquoi, durée de conservation.
-- Prévoir suppression/export des données utilisateur si la nature du produit l'exige.
-- Pas de log de données sensibles (mots de passe, tokens, PII) en clair.
+- Collect the minimum. Document which data, why, retention period.
+- Plan for deletion/export of user data if the nature of the product requires it.
+- No logging of sensitive data (passwords, tokens, PII) in clear text.
 
-## Règle d'arrêt
+## Stop rule
 
-> Toute fonctionnalité touchant auth, paiement, données personnelles ou fichiers uploadés
-> **doit** passer par la checklist `security-engineer` avant d'être marquée « done ».
+> Any feature touching auth, payment, personal data or uploaded files
+> **must** go through the `security-engineer` checklist before being marked "done".

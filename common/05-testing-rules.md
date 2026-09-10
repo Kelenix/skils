@@ -1,47 +1,47 @@
-# 05 — Règles de test
+# 05 — Testing Rules
 
-> Tester à hauteur du risque. Rôle pilote : `qa-engineer`. Référence : `[[10-definition-of-done]]`.
+> Test to the level of risk. Lead role: `qa-engineer`. Reference: `[[10-definition-of-done]]`.
 
-## Pyramide de tests
+## Testing pyramid
 
 ```
-        /\        E2E (peu, parcours critiques)
-       /  \       Intégration (API, base, navigation)
-      /____\      Unitaires (beaucoup, logique métier)
+        /\        E2E (few, critical paths)
+       /  \       Integration (API, database, navigation)
+      /____\      Unit (many, business logic)
 ```
 
-- **Unitaires** : logique pure, fonctions de service, validations, calculs. Rapides, isolés.
-- **Intégration** : interaction entre couches (API ↔ DB, repository ↔ Supabase, navigation).
-- **E2E** : parcours utilisateur critiques uniquement (inscription, paiement, action clé).
+- **Unit**: pure logic, service functions, validations, calculations. Fast, isolated.
+- **Integration**: interaction between layers (API ↔ DB, repository ↔ Supabase, navigation).
+- **E2E**: critical user paths only (sign-up, payment, key action).
 
-## Quoi tester en priorité (par le risque)
+## What to test first (by risk)
 
-1. Logique métier et règles de calcul.
-2. Sécurité : contrôle d'accès, policies RLS, validation des entrées.
-3. Parcours critiques (ceux dont l'échec coûte de l'argent ou bloque l'utilisateur).
-4. Cas limites et erreurs (entrées vides, null, réseau coupé, droits refusés).
+1. Business logic and calculation rules.
+2. Security: access control, RLS policies, input validation.
+3. Critical paths (those whose failure costs money or blocks the user).
+4. Edge cases and errors (empty inputs, null, network down, denied permissions).
 
-## Ce qu'on ne teste pas
+## What we don't test
 
-- Le code tiers (framework, lib) — on teste *notre* usage, pas la lib.
-- Les getters/setters triviaux sans logique.
+- Third-party code (framework, lib) — we test *our* usage, not the lib.
+- Trivial getters/setters with no logic.
 
-## Règles de qualité des tests
+## Test quality rules
 
-- Un test = un comportement. Nom explicite : `it('refuse l'accès si non authentifié')`.
-- Pattern **AAA** : Arrange / Act / Assert.
-- Tests **déterministes** (pas de dépendance à l'heure réelle, au réseau non mocké, à l'ordre).
-- Données de test via factories, jamais des fixtures opaques copiées-collées.
-- Un test qui échoue doit pointer clairement vers la cause.
+- One test = one behavior. Explicit name: `it('refuses access if not authenticated')`.
+- **AAA** pattern: Arrange / Act / Assert.
+- **Deterministic** tests (no dependency on the real clock, on unmocked network, on order).
+- Test data via factories, never opaque copy-pasted fixtures.
+- A failing test must clearly point to the cause.
 
-## Couverture
+## Coverage
 
-- Cible : **couverture significative de la logique métier et des chemins de sécurité**, pas
-  un pourcentage global gonflé par du code trivial.
-- Indicateur, pas objectif : ne pas écrire de tests vides pour atteindre un chiffre.
+- Target: **significant coverage of business logic and security paths**, not
+  an overall percentage inflated by trivial code.
+- Indicator, not objective: do not write empty tests to reach a number.
 
-## Intégration continue
+## Continuous integration
 
-- Tous les tests tournent en CI à chaque PR (voir `[[07-git-workflow]]`).
-- Un merge est bloqué si les tests, le lint ou le typecheck échouent.
-- Tout bug corrigé reçoit d'abord un **test de non-régression** qui reproduit le bug.
+- All tests run in CI on every PR (see `[[07-git-workflow]]`).
+- A merge is blocked if tests, lint or typecheck fail.
+- Every fixed bug first receives a **non-regression test** that reproduces the bug.

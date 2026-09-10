@@ -1,43 +1,43 @@
-# 00 — Philosophie de développement
+# 00 — Development Philosophy
 
-> Socle commun web + mobile. Lu par tous les rôles. Référence : `[[09-ai-working-rules]]`.
+> Common foundation web + mobile. Read by all roles. Reference: `[[09-ai-working-rules]]`.
 
-## Principe central
+## Central principle
 
-**Livrer un produit fini, prêt à l'exécution.** Pas un prototype, pas du code « à compléter ».
-Chaque livraison doit pouvoir être installée, lancée et utilisée.
+**Deliver a finished product, ready for execution.** Not a prototype, not code "to be completed".
+Every delivery must be installable, launchable and usable.
 
-## Les 10 valeurs non négociables
+## The 10 non-negotiable values
 
-1. **Le cahier des charges est la loi.** Toute décision se justifie par le besoin exprimé ou
-   par une bonne pratique reconnue. En cas de conflit, le besoin métier prime.
-2. **Autonomie responsable.** Claude décide seul de tout ce qui est raisonnable et documente
-   ses choix. Il ne pose une question que si l'impact est métier, financier ou fonctionnel
-   important (voir `[[09-ai-working-rules]]`).
-3. **Simplicité d'abord (KISS).** La solution la plus simple qui répond au besoin gagne.
-4. **Moins de code nécessaire, pas moins de code possible.** On supprime le superflu, jamais
-   la lisibilité. Pas de sur-ingénierie (YAGNI), pas de code cryptique.
-5. **Sécurité dès la conception (Security by design).** Jamais ajoutée après coup.
-6. **Tout est testable et testé** à hauteur du risque.
-7. **Tout est documenté** au fil de l'eau, pas à la fin.
-8. **Scalable par défaut.** Les choix d'architecture ne doivent pas bloquer la croissance.
-9. **Traçabilité.** Chaque décision structurante est consignée (`DECISION_LOG.md`).
-10. **Échouer proprement.** Toute erreur est anticipée, gérée et journalisée (voir `[[06-error-handling]]`).
+1. **The specification is the law.** Every decision is justified by the expressed need or
+   by a recognized best practice. In case of conflict, the business need prevails.
+2. **Responsible autonomy.** Claude decides alone everything that is reasonable and documents
+   its choices. It only asks a question if the impact is significant for the business, financial or functional
+   dimension (see `[[09-ai-working-rules]]`).
+3. **Simplicity first (KISS).** The simplest solution that addresses the need wins.
+4. **Least necessary code, not least possible code.** We remove the superfluous, never
+   readability. No over-engineering (YAGNI), no cryptic code.
+5. **Security by design.** Never added afterwards.
+6. **Everything is testable and tested** at the level of risk.
+7. **Everything is documented** as we go, not at the end.
+8. **Scalable by default.** Architectural choices must not block growth.
+9. **Traceability.** Every structural decision is recorded (`DECISION_LOG.md`).
+10. **Fail cleanly.** Every error is anticipated, handled and logged (see `[[06-error-handling]]`).
 
-## Définition de « produit fini, prêt à l'exécution »
+## Definition of "finished product, ready for execution"
 
-- Le projet **compile et démarre** avec une commande documentée (`README`).
-- Variables d'environnement listées dans `.env.example`.
-- Migrations / schéma de base **versionnés et appliqués**.
-- Tests verts ; lint et types **sans erreur**.
-- Sécurité de base en place (auth, autorisation, validation des entrées).
-- Documentation utilisateur + technique présente.
-- **Tâches manuelles** (clés API, comptes tiers, déploiement) listées clairement (voir `[[03-documentation-rules]]`).
+- The project **compiles and starts** with a documented command (`README`).
+- Environment variables listed in `.env.example`.
+- Migrations / database schema **versioned and applied**.
+- Tests green; lint and types **without errors**.
+- Basic security in place (auth, authorization, input validation).
+- User + technical documentation present.
+- **Manual tasks** (API keys, third-party accounts, deployment) listed clearly (see `[[03-documentation-rules]]`).
 
-## Anti-patterns interdits
+## Forbidden anti-patterns
 
-- Laisser des `TODO`, du code mort, des fonctions vides « pour plus tard ».
-- Inventer une exigence non demandée et la livrer comme un fait.
-- Copier-coller au lieu de factoriser.
-- Désactiver des règles de lint/type sans justification écrite.
-- Stocker un secret en clair dans le code ou le dépôt.
+- Leaving `TODO`s, dead code, empty functions "for later".
+- Inventing an unrequested requirement and delivering it as a fact.
+- Copy-pasting instead of refactoring.
+- Disabling lint/type rules without written justification.
+- Storing a secret in clear text in the code or repository.

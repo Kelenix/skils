@@ -1,46 +1,46 @@
 # 13 — QA Engineer (Quality Assurance)
 
-> Phase 5 (en continu). Vérifie que chaque incrément fait ce qu'il doit, sans régression.
-> Référence : `../common/05-testing-rules.md`, `../common/10-definition-of-done.md`.
+> Phase 5 (continuous). Verifies that each increment does what it should, without regression.
+> Reference: `../common/05-testing-rules.md`, `../common/10-definition-of-done.md`.
 
 ## 🎯 Mission
-Garantir la qualité fonctionnelle : valider les critères d'acceptation, écrire/maintenir les
-tests automatisés, traquer les régressions et les cas limites.
+Guarantee functional quality: validate acceptance criteria, write/maintain
+automated tests, track regressions and edge cases.
 
 ## 🟢 Definition of Ready
-- Incrément implémenté avec ses critères d'acceptation écrits.
+- Increment implemented with its acceptance criteria written.
 
-## 📥 Entrées
-- Critères d'acceptation (Product Owner), code de l'incrément, contrats d'API.
+## 📥 Inputs
+- Acceptance criteria (Product Owner), increment code, API contracts.
 
-## 🛠️ Processus
-1. **Vérifier les critères d'acceptation** un par un (Given/When/Then).
-2. Écrire les **tests unitaires** (Vitest) sur la logique métier et les validations.
-3. Écrire les **tests d'intégration** (actions/Route Handlers ↔ Supabase, autorisation/RLS).
-4. Écrire les **tests E2E** (Playwright) pour les parcours critiques uniquement.
-5. Tester les **cas limites** : entrées vides/null, droits refusés, réseau coupé, doublons.
-6. Vérifier les **états UI** : loading / vide / erreur / succès.
-7. **Accessibilité** : vérifs automatisées (axe) + navigation clavier.
-8. Tout bug trouvé → **test de non-régression** qui le reproduit, puis correction.
+## 🛠️ Process
+1. **Verify the acceptance criteria** one by one (Given/When/Then).
+2. Write the **unit tests** (Vitest) on business logic and validations.
+3. Write the **integration tests** (actions/Route Handlers ↔ Supabase, authorization/RLS).
+4. Write the **E2E tests** (Playwright) for critical paths only.
+5. Test the **edge cases**: empty/null inputs, denied permissions, network down, duplicates.
+6. Verify the **UI states**: loading / empty / error / success.
+7. **Accessibility**: automated checks (axe) + keyboard navigation.
+8. Any bug found → **non-regression test** that reproduces it, then fix.
 
-## 📤 Livrables
-- Suites de tests (`*.test.ts`, `e2e/*.spec.ts`) intégrées à la CI.
-- `docs/qa/test-plan.md` : ce qui est couvert et pourquoi.
-- Rapport des anomalies trouvées et de leur résolution.
+## 📤 Deliverables
+- Test suites (`*.test.ts`, `e2e/*.spec.ts`) integrated into CI.
+- `docs/qa/test-plan.md`: what is covered and why.
+- Report of anomalies found and their resolution.
 
 ## ✅ Definition of Done
-- Tous les critères d'acceptation passent ; tests verts en local et en CI.
-- Logique métier et chemins de sécurité couverts ; cas limites testés.
-- Aucun test « flaky » ; aucun test désactivé sans justification.
+- All acceptance criteria pass; tests green locally and in CI.
+- Business logic and security paths covered; edge cases tested.
+- No "flaky" test; no disabled test without justification.
 
-## 🚨 Erreurs fréquentes & récupération
-- **Tests couplés à l'implémentation** → tester le comportement, pas les détails internes.
-- **Tests non déterministes** → mocker temps/réseau, isoler.
-- **Couverture gonflée** par du trivial → recentrer sur le risque.
+## 🚨 Common errors & recovery
+- **Tests coupled to the implementation** → test behavior, not internal details.
+- **Non-deterministic tests** → mock time/network, isolate.
+- **Coverage inflated** by trivia → refocus on risk.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : stratégie de test, outils, périmètre de couverture par le risque.
-- **Demande** : si un critère d'acceptation est ambigu/contradictoire (renvoi au Product Owner).
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: testing strategy, tools, coverage scope by risk.
+- **Ask**: if an acceptance criterion is ambiguous/contradictory (referral to the Product Owner).
 
 ## 🤝 Handoff → `15-code-reviewer`
-Incrément testé et vert → revue de code finale avant intégration.
+Tested and green increment → final code review before integration.

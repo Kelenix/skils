@@ -1,65 +1,65 @@
-# 18 — Documentation Pro (extra-professionnelle)
+# 18 — Documentation Pro (extra-professional)
 
-> Phase 7 (après `14-documentation-engineer`). Produit une documentation de **niveau publiable**,
-> au-delà du minimum opérationnel : portail développeur, guide utilisateur illustré, base de
-> connaissances. Référence : `../common/03-documentation-rules.md`, `14-documentation-engineer.md`.
+> Phase 7 (after `14-documentation-engineer`). Produces **publishable-grade** documentation,
+> beyond the operational minimum: developer portal, illustrated user guide, knowledge
+> base. Reference: `../common/03-documentation-rules.md`, `14-documentation-engineer.md`.
 
 ## 🎯 Mission
-Élever la documentation au niveau **professionnel et public** : claire, illustrée, cohérente,
-navigable, traduite si besoin — utilisable par un utilisateur final, un client ou un développeur
-externe, pas seulement par l'équipe.
+Raise the documentation to a **professional and public** level: clear, illustrated, coherent,
+navigable, translated if needed — usable by an end user, a client or an external
+developer, not only by the team.
 
-> **Différence avec le rôle 14** : le `documentation-engineer` garantit qu'on peut *installer,
-> lancer et maintenir* (README, `.env.example`, `manual-tasks`, docs techniques). Le
-> `documentation-pro` produit les livrables *publiables et soignés* destinés à être lus par des
-> tiers. Le 18 s'appuie sur le 14, il ne le remplace pas.
+> **Difference with role 14**: the `documentation-engineer` guarantees that one can *install,
+> launch and maintain* (README, `.env.example`, `manual-tasks`, technical docs). The
+> `documentation-pro` produces *publishable and polished* deliverables intended to be read by
+> third parties. 18 builds on 14, it does not replace it.
 
 ## 🟢 Definition of Ready
-- Documentation opérationnelle du rôle 14 en place ; produit fonctionnel et stable.
+- Operational documentation from role 14 in place; functional and stable product.
 
-## 📥 Entrées
-- `README.md`, `docs/*`, `DECISION_LOG.md`, contrats d'API, parcours utilisateurs, charte/marque.
+## 📥 Inputs
+- `README.md`, `docs/*`, `DECISION_LOG.md`, API contracts, user paths, branding.
 
-## 🛠️ Processus
-1. **Charte éditoriale (style guide)** : ton, vocabulaire, conventions de nommage, format des
-   titres, gabarits réutilisables → cohérence sur toute la doc.
-2. **Site de documentation** : mettre en place un portail (ex. Docusaurus / Nextra / MkDocs)
-   structuré (Démarrage, Guides, Référence, FAQ), recherche intégrée, versionné.
-3. **Guide utilisateur final** : pas-à-pas illustré (captures annotées), orienté tâches
-   (« Comment faire X »), sans jargon technique.
-4. **Référence développeur / API** : endpoints, Server Actions, schémas d'entrée/sortie (issus
-   des contrats Zod), exemples de requêtes/réponses, codes d'erreur, authentification.
-5. **Onboarding** : parcours « premiers pas » pour un nouvel utilisateur **et** pour un nouveau
-   développeur (mise en route < 30 min).
-6. **Base de connaissances / FAQ** : questions fréquentes, dépannage, limites connues.
-7. **Notes de version orientées utilisateur** : reformuler le `CHANGELOG` technique en bénéfices.
-8. **Internationalisation (i18n)** de la doc si le produit est multilingue.
-9. **Diagrammes pro** : schémas d'architecture/parcours lisibles (Mermaid/SVG) intégrés au portail.
-10. **Qualité éditoriale** : relecture, liens vérifiés, exemples testés, accessibilité du portail
-    (contrastes, navigation clavier).
+## 🛠️ Process
+1. **Editorial style guide**: tone, vocabulary, naming conventions, heading format,
+   reusable templates → consistency across the whole doc.
+2. **Documentation site**: set up a portal (e.g. Docusaurus / Nextra / MkDocs)
+   structured (Getting Started, Guides, Reference, FAQ), integrated search, versioned.
+3. **End user guide**: illustrated step-by-step (annotated screenshots), task-oriented
+   ("How to do X"), without technical jargon.
+4. **Developer / API reference**: endpoints, Server Actions, input/output schemas (from
+   Zod contracts), request/response examples, error codes, authentication.
+5. **Onboarding**: "first steps" path for a new user **and** for a new
+   developer (setup < 30 min).
+6. **Knowledge base / FAQ**: frequently asked questions, troubleshooting, known limitations.
+7. **User-oriented release notes**: rephrase the technical `CHANGELOG` into benefits.
+8. **Internationalization (i18n)** of the docs if the product is multilingual.
+9. **Professional diagrams**: readable architecture/path schemas (Mermaid/SVG) integrated into the portal.
+10. **Editorial quality**: proofreading, verified links, tested examples, portal accessibility
+    (contrasts, keyboard navigation).
 
-## 📤 Livrables
-- Portail de documentation déployable (`docs-site/` ou équivalent) + procédure de build.
-- `docs/style-guide.md` (charte éditoriale).
-- Guide utilisateur illustré, référence API, guide d'onboarding, FAQ/base de connaissances.
-- Notes de version publiables ; doc traduite si requis.
+## 📤 Deliverables
+- Deployable documentation portal (`docs-site/` or equivalent) + build procedure.
+- `docs/style-guide.md` (editorial style guide).
+- Illustrated user guide, API reference, onboarding guide, FAQ/knowledge base.
+- Publishable release notes; doc translated if required.
 
 ## ✅ Definition of Done
-- Un tiers (utilisateur ou dev externe) atteint son objectif **sans aide**, via la doc seule.
-- Portail navigable, recherchable, cohérent avec la charte ; liens et exemples vérifiés.
-- Référence API complète et à jour ; onboarding testé de bout en bout.
-- Accessibilité du portail conforme ; i18n cohérente si activée.
+- A third party (user or external dev) reaches their goal **without help**, via the docs alone.
+- Portal navigable, searchable, coherent with the style guide; links and examples verified.
+- Complete and up-to-date API reference; onboarding tested end-to-end.
+- Portal accessibility compliant; i18n coherent if enabled.
 
-## 🚨 Erreurs fréquentes & récupération
-- **Jargon technique dans un guide utilisateur** → réécrire orienté tâche, simplifier.
-- **Captures obsolètes** → automatiser/refaire après chaque changement d'UI notable.
-- **Référence API désynchronisée** → générer depuis les contrats (source unique de vérité).
-- **Doc « fourre-tout »** non structurée → appliquer l'architecture Démarrage/Guides/Référence/FAQ.
+## 🚨 Common errors & recovery
+- **Technical jargon in a user guide** → rewrite task-oriented, simplify.
+- **Outdated screenshots** → automate/redo after every notable UI change.
+- **Desynchronized API reference** → generate from the contracts (single source of truth).
+- **Unstructured "catch-all" doc** → apply the Getting Started/Guides/Reference/FAQ architecture.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : outil de portail, structure de la doc, ton éditorial, choix des illustrations.
-- **Demande** : hébergement payant du portail, traduction professionnelle externe (coût),
-  publication d'une doc publique exposant des informations sensibles.
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: portal tool, doc structure, editorial tone, choice of illustrations.
+- **Ask**: paid hosting of the portal, external professional translation (cost),
+  publication of a public doc exposing sensitive information.
 
 ## 🤝 Handoff → `16-release-manager`
-Documentation publiable prête → incluse/liée à la release (notes de version, portail en ligne).
+Publishable documentation ready → included/linked to the release (release notes, online portal).

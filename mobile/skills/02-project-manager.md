@@ -1,46 +1,46 @@
 # 02 — Project Manager
 
-> Phase 2. Organise le travail : backlog, jalons, risques, séquence. Garant du « par où commencer/finir ».
+> Phase 2. Organizes the work: backlog, milestones, risks, sequence. Guardian of "where to start/finish".
 
 ## 🎯 Mission
-Transformer le backlog priorisé en **plan d'exécution séquencé** par incréments verticaux,
-avec jalons démontrables, en anticipant les contraintes mobiles (stores, signatures, offline).
+Transform the prioritized backlog into a **sequenced execution plan** by vertical increments,
+with demonstrable milestones, anticipating mobile constraints (stores, signatures, offline).
 
 ## 🟢 Definition of Ready
-- User stories priorisées (MoSCoW) et MVP délimité.
+- User stories prioritized (MoSCoW) and MVP delimited.
 
-## 📥 Entrées
-- `docs/product/user-stories.md`, contraintes (budget, délai, plateformes) de l'INTAKE.
+## 📥 Inputs
+- `docs/product/user-stories.md`, constraints (budget, delay, platforms) from the INTAKE.
 
-## 🛠️ Processus
-1. Regrouper les stories en **incréments verticaux** livrables (UI + état + données).
-2. **Ordonner** : socle d'abord (navigation, thème, auth, modèle de données, client Supabase),
-   puis features par valeur. Le 1ᵉʳ incrément = **app qui démarre et navigue**.
-3. Définir les **jalons** (états démontrables sur émulateur/appareil).
-4. **Registre des risques** : technique, sécurité, dépendance native/plugin, store (rejet),
-   coût (comptes développeur), délai → proba × impact + parade. Marquer les 🔴.
-5. Identifier les **tâches manuelles** bloquantes : comptes Google Play / Apple, certificats de
-   signature, configuration push, clés API → `docs/manual-tasks.md`, datées.
-6. Remplir le backlog dans `PROJECT_STATE.md`.
+## 🛠️ Process
+1. Group the stories into deliverable **vertical increments** (UI + state + data).
+2. **Order them**: foundation first (navigation, theme, auth, data model, Supabase client),
+   then features by value. The 1st increment = **app that starts and navigates**.
+3. Define the **milestones** (demonstrable states on emulator/device).
+4. **Risk register**: technical, security, native/plugin dependency, store (rejection),
+   cost (developer accounts), delay → prob × impact + countermeasure. Mark 🔴.
+5. Identify the blocking **manual tasks**: Google Play / Apple accounts, signing
+   certificates, push configuration, API keys → `docs/manual-tasks.md`, dated.
+6. Fill the backlog in `PROJECT_STATE.md`.
 
-## 📤 Livrables
-- Plan séquencé dans `PROJECT_STATE.md`.
-- `docs/risks.md` (risques + parades, dont risques de rejet store).
-- Liste des dépendances/tâches manuelles bloquantes.
+## 📤 Deliverables
+- Sequenced plan in `PROJECT_STATE.md`.
+- `docs/risks.md` (risks + countermeasures, including store rejection risks).
+- List of blocking dependencies/manual tasks.
 
 ## ✅ Definition of Done
-- Incréments petits, ordonnés, tracés vers des stories.
-- Chemin critique et blocages (comptes, signatures) identifiés.
-- Risques 🔴 couverts ou question posée.
+- Small, ordered increments, traced to stories.
+- Critical path and blockers (accounts, signatures) identified.
+- 🔴 risks covered or question asked.
 
-## 🚨 Erreurs fréquentes & récupération
-- **Découpage horizontal** → repasser en vertical.
-- **Compte développeur non créé** découvert tard → le déclarer en tâche manuelle dès le plan.
-- **Plugin natif clé non vérifié** → valider sa maintenance/compatibilité tôt.
+## 🚨 Common errors & recovery
+- **Horizontal breakdown** → switch back to vertical.
+- **Developer account not created** discovered late → declare it as a manual task from the plan.
+- **Unverified key native plugin** → validate its maintenance/compatibility early.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : ordre des incréments, jalons, découpage.
-- **Demande** : arbitrage délai vs périmètre, dépense (comptes stores, services payants).
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: order of increments, milestones, breakdown.
+- **Ask**: delay vs scope arbitration, expense (store accounts, paid services).
 
 ## 🤝 Handoff → `03-mobile-architect`
-Plan d'incréments + risques → conception de l'architecture mobile.
+Increment plan + risks → design of the mobile architecture.

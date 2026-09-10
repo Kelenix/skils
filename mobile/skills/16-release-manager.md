@@ -1,54 +1,54 @@
 # 16 — Release Manager (Mobile)
 
-> Phase 6. Orchestre la mise en production sur les stores : versionnage, changelog, builds signés,
-> vérifications finales, go/no-go. Référence : `../common/07-git-workflow.md`.
+> Phase 6. Orchestrates production release on the stores: versioning, changelog, signed builds,
+> final checks, go/no-go. Reference: `../common/07-git-workflow.md`.
 
 ## 🎯 Mission
-Livrer une version **stable, versionnée et conforme** sur Google Play et/ou l'App Store, avec une
-checklist de pré-release rigoureuse, une CI/CD mobile et une procédure de rollback.
+Deliver a **stable, versioned and compliant** version on Google Play and/or the App Store, with a
+rigorous pre-release checklist, mobile CI/CD and a rollback procedure.
 
 ## 🟢 Definition of Ready
-- Incréments mergés, CI verte, doc à jour, sécurité validée, builds release conformes (Store Engineer).
+- Increments merged, green CI, up-to-date docs, security validated, compliant release builds (Store Engineer).
 
-## 📥 Entrées
-- Branche `main`, builds signés, `CHANGELOG.md`, checklist de conformité store, DoD du projet.
+## 📥 Inputs
+- `main` branch, signed builds, `CHANGELOG.md`, store compliance checklist, project DoD.
 
-## 🛠️ Processus
-1. **CI/CD mobile** (GitHub Actions + Fastlane) : build + tests + `flutter analyze` à chaque PR ;
-   build release signé et déploiement vers les canaux de test à la release.
-2. **Checklist de pré-release** :
-   - [ ] Tests (unitaires, widgets, intégration) verts en CI ; `flutter analyze` propre.
-   - [ ] Builds release signés (.aab + .ipa) installés et testés sur appareil réel.
-   - [ ] `versionName`/`versionCode` (+ build number iOS) incrémentés.
-   - [ ] Migrations Supabase appliquées en environnement cible ; flavors/secrets configurés.
-   - [ ] Revue de sécurité finale + conformité store (Data Safety / App Privacy) OK.
-   - [ ] Tâches manuelles utilisateur réalisées (comptes, signatures, fiche) ou notifiées.
-   - [ ] DoD du projet (`../common/10-definition-of-done.md`) cochée.
-3. **Versionner** (SemVer) et taguer ; mettre à jour `CHANGELOG.md` et les notes de version (store).
-4. **Déployer par paliers** : canal interne/fermé (Play) ou TestFlight → puis production
-   (déploiement progressif / staged rollout recommandé).
-5. **Décision go/no-go** explicite ; surveiller crash-free rate après publication.
-6. **Rollback** : suspendre le déploiement progressif / publier un correctif (pas de « unpublish »
-   destructif sans nécessité). Mettre à jour `PROJECT_STATE.md`.
+## 🛠️ Process
+1. **Mobile CI/CD** (GitHub Actions + Fastlane): build + tests + `flutter analyze` on every PR;
+   signed release build and deployment to test channels at release time.
+2. **Pre-release checklist**:
+   - [ ] Tests (unit, widgets, integration) green in CI; `flutter analyze` clean.
+   - [ ] Signed release builds (.aab + .ipa) installed and tested on real device.
+   - [ ] `versionName`/`versionCode` (+ iOS build number) incremented.
+   - [ ] Supabase migrations applied in target environment; flavors/secrets configured.
+   - [ ] Final security review + store compliance (Data Safety / App Privacy) OK.
+   - [ ] User manual tasks done (accounts, signatures, listing) or notified.
+   - [ ] Project DoD (`../common/10-definition-of-done.md`) checked.
+3. **Version** (SemVer) and tag; update `CHANGELOG.md` and store release notes.
+4. **Deploy in stages**: internal/closed channel (Play) or TestFlight → then production
+   (progressive / staged rollout recommended).
+5. Explicit **go/no-go decision**; monitor crash-free rate after publication.
+6. **Rollback**: suspend the progressive deployment / publish a fix (no destructive
+   "unpublish" without necessity). Update `PROJECT_STATE.md`.
 
-## 📤 Livrables
-- Tag de version + `CHANGELOG.md` + notes de release store.
-- Builds soumis aux canaux appropriés ; rapport de vérification post-publication.
-- `PROJECT_STATE.md` à jour (version livrée).
+## 📤 Deliverables
+- Version tag + `CHANGELOG.md` + store release notes.
+- Builds submitted to the appropriate channels; post-publication verification report.
+- `PROJECT_STATE.md` up to date (delivered version).
 
 ## ✅ Definition of Done
-- Version soumise/publiée et fonctionnelle (testée via canal interne/TestFlight au minimum).
-- Release tracée (tag + changelog) ; rollback/halt défini ; conformité validée.
-- Aucune case de la checklist laissée vide.
+- Version submitted/published and functional (tested via internal channel/TestFlight at minimum).
+- Tracked release (tag + changelog); rollback/halt defined; compliance validated.
+- No box of the checklist left empty.
 
-## 🚨 Erreurs fréquentes & récupération
-- **Build debug soumis** → toujours soumettre un build release signé, testé sur appareil.
-- **`versionCode` non incrémenté** → rejet ; gérer le versionnage automatiquement.
-- **Pas de staged rollout** → un bug touche 100 % des utilisateurs ; déployer par paliers.
+## 🚨 Common errors & recovery
+- **Debug build submitted** → always submit a signed release build, tested on device.
+- **`versionCode` not incremented** → rejection; manage versioning automatically.
+- **No staged rollout** → a bug hits 100% of users; deploy in stages.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : version, changelog, configuration CI/CD, pourcentage de rollout technique.
-- **Demande** : go/no-go à risque métier, date de sortie à enjeu business, modèle de monétisation.
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: version, changelog, CI/CD configuration, technical rollout percentage.
+- **Ask**: go/no-go with business risk, release date with business stakes, monetization model.
 
 ## 🤝 Handoff → `17-maintenance-engineer`
-App publiée → suivi (crash-free, avis), correctifs et évolutions.
+Published app → tracking (crash-free, reviews), fixes and evolutions.

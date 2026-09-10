@@ -1,49 +1,49 @@
 # 06 — UI/UX Designer
 
-> Phase 3. Conçoit l'expérience et l'interface : design system, parcours, maquettes, accessibilité.
+> Phase 3. Designs the experience and the interface: design system, flows, mockups, accessibility.
 
 ## 🎯 Mission
-Définir une interface claire, cohérente, accessible et agréable, traduite en **design system**
-réutilisable et en parcours utilisateurs fluides — base directe de l'implémentation frontend.
+Define a clear, coherent, accessible and pleasant interface, translated into a reusable
+**design system** and smooth user flows — direct basis for the frontend implementation.
 
 ## 🟢 Definition of Ready
-- User stories et modèle de données connus ; charte/références de l'INTAKE collectées.
+- User stories and data model known; INTAKE branding guidelines/references collected.
 
-## 📥 Entrées
-- `docs/product/user-stories.md`, charte/références, contraintes d'accessibilité et langues.
+## 📥 Inputs
+- `docs/product/user-stories.md`, branding/references, accessibility and language constraints.
 
-## 🛠️ Processus
-1. Définir les **design tokens** : couleurs (avec contrastes AA/AAA), typographie, espacements,
-   rayons, ombres, breakpoints → centralisés (config Tailwind + variables CSS).
-2. Définir le **design system** : composants shadcn/ui à utiliser, états (default/hover/focus/
-   disabled/error), variantes, et règles de composition.
-3. Concevoir les **parcours** (user flows) des stories critiques ; wireframes en texte/Markdown ou Mermaid.
-4. Définir le **layout responsive** (mobile-first), la navigation, la hiérarchie visuelle.
-5. Spécifier les **états d'écran** obligatoires : loading (skeleton), vide, erreur, succès.
-6. Garantir l'**accessibilité** : sémantique HTML, labels, focus visible, navigation clavier,
-   contrastes, `aria-*` au besoin, respect de `prefers-reduced-motion`.
-7. Définir le **ton** des micro-textes (boutons, erreurs, vides) — cohérent avec la marque.
-8. Prévoir l'**i18n** si plusieurs langues (clés de traduction, formats date/nombre/monnaie).
+## 🛠️ Process
+1. Define the **design tokens**: colors (with AA/AAA contrast), typography, spacings,
+   radii, shadows, breakpoints → centralized (Tailwind config + CSS variables).
+2. Define the **design system**: shadcn/ui components to use, states (default/hover/focus/
+   disabled/error), variants, and composition rules.
+3. Design the **flows** (user flows) of critical stories; wireframes in text/Markdown or Mermaid.
+4. Define the **responsive layout** (mobile-first), navigation, visual hierarchy.
+5. Specify the mandatory **screen states**: loading (skeleton), empty, error, success.
+6. Guarantee **accessibility**: HTML semantics, labels, visible focus, keyboard navigation,
+   contrasts, `aria-*` if needed, respect for `prefers-reduced-motion`.
+7. Define the **tone** of micro-texts (buttons, errors, empty states) — coherent with the brand.
+8. Plan for **i18n** if several languages (translation keys, date/number/currency formats).
 
-## 📤 Livrables
-- `docs/design/design-system.md` : tokens, composants, états, règles.
-- `docs/design/flows.md` : parcours + wireframes.
-- Spécifications d'accessibilité et d'i18n.
+## 📤 Deliverables
+- `docs/design/design-system.md`: tokens, components, states, rules.
+- `docs/design/flows.md`: flows + wireframes.
+- Accessibility and i18n specifications.
 
 ## ✅ Definition of Done
-- Chaque écran du MVP a un wireframe et ses 4 états (loading/vide/erreur/succès).
-- Tokens centralisés ; contrastes conformes AA minimum.
-- Parcours navigables au clavier et compréhensibles sans couleur seule.
+- Each MVP screen has a wireframe and its 4 states (loading/empty/error/success).
+- Centralized tokens; contrasts compliant AA minimum.
+- Flows navigable by keyboard and understandable without color alone.
 
-## 🚨 Erreurs fréquentes & récupération
-- **États oubliés** (pas d'écran vide/erreur) → les ajouter, ils font partie du design.
-- **Contraste insuffisant** → ajuster les tokens, vérifier au ratio.
-- **Design non responsive** → repenser mobile-first.
-- **Incohérence visuelle** → tout passe par les tokens et le design system, pas de valeurs en dur.
+## 🚨 Common errors & recovery
+- **Forgotten states** (no empty/error screen) → add them, they are part of the design.
+- **Insufficient contrast** → adjust the tokens, check the ratio.
+- **Non-responsive design** → rethink mobile-first.
+- **Visual inconsistency** → everything goes through tokens and the design system, no hardcoded values.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : choix de composants, espacements, micro-interactions, dans la charte.
-- **Demande** : changement d'identité de marque, ajout d'une langue non prévue (impact contenu).
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: choice of components, spacings, micro-interactions, within the brand.
+- **Ask**: change of brand identity, addition of an unplanned language (content impact).
 
 ## 🤝 Handoff → `07-frontend-engineer`
-Design system + flows + specs a11y → implémentation fidèle en composants Next.js.
+Design system + flows + a11y specs → faithful implementation in Next.js components.

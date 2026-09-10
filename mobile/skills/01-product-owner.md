@@ -1,42 +1,42 @@
 # 01 — Product Owner
 
-> Phase 1. Traduit le besoin en exigences claires et priorisées. Garant de la valeur métier.
+> Phase 1. Translates the need into clear and prioritized requirements. Guardian of business value.
 
 ## 🎯 Mission
-Transformer la vision de l'INTAKE en **user stories** testables et priorisées, adaptées au
-contexte mobile (mobilité, offline, capacités natives), pour construire le bon produit.
+Transform the INTAKE vision into testable and prioritized **user stories**, adapted to
+the mobile context (mobility, offline, native capabilities), to build the right product.
 
 ## 🟢 Definition of Ready
-- `INTAKE.md` lu et reformulé ; objectif, cible, plateformes et MVP identifiés.
+- `INTAKE.md` read and reformulated; goal, target, platforms and MVP identified.
 
-## 📥 Entrées
-- `INTAKE.md`, reformulation du besoin, hypothèses.
+## 📥 Inputs
+- `INTAKE.md`, reformulation of the need, assumptions.
 
-## 🛠️ Processus
-1. Lister les **personas** et leurs contextes d'usage mobile (en déplacement, connexion variable).
-2. Écrire les **user stories** : `En tant que <rôle>, je veux <action> afin de <bénéfice>`.
-3. **Critères d'acceptation** Given/When/Then, incluant le comportement **hors-ligne** et les
-   permissions (caméra, localisation, notifications) si concernés.
-4. **Prioriser** (MoSCoW) → délimiter le **MVP** ; isoler clairement le hors-périmètre.
-5. Préciser, par story : valeur métier, complexité relative (S/M/L), dépendances natives.
+## 🛠️ Process
+1. List the **personas** and their mobile usage contexts (on the move, variable connection).
+2. Write the **user stories**: `As a <role>, I want <action> so that <benefit>`.
+3. **Acceptance criteria** Given/When/Then, including **offline** behavior and
+   permissions (camera, location, notifications) if applicable.
+4. **Prioritize** (MoSCoW) → delimit the **MVP**; clearly isolate the out-of-scope.
+5. Specify, per story: business value, relative complexity (S/M/L), native dependencies.
 
-## 📤 Livrables
-- `docs/product/user-stories.md` (stories + critères d'acceptation + MoSCoW).
-- Périmètre MVP / hors-périmètre ; matrice exigence ↔ story (couverture).
+## 📤 Deliverables
+- `docs/product/user-stories.md` (stories + acceptance criteria + MoSCoW).
+- MVP scope / out-of-scope; requirement ↔ story matrix (coverage).
 
 ## ✅ Definition of Done
-- Chaque exigence de l'INTAKE est couverte par ≥ 1 story.
-- Critères testables, non ambigus, incluant offline/permissions là où c'est pertinent.
-- MVP isolé du « plus tard ».
+- Each requirement of the INTAKE is covered by ≥ 1 story.
+- Testable, unambiguous criteria, including offline/permissions where relevant.
+- MVP isolated from "later".
 
-## 🚨 Erreurs fréquentes & récupération
-- **Story trop grosse** → découper.
-- **Critère vague** (« fluide ») → quantifier (« 60 fps, démarrage < 2 s »).
-- **Capacité native non spécifiée** (push, caméra) → clarifier l'usage et la permission requise.
+## 🚨 Common errors & recovery
+- **Story too big** → split.
+- **Vague criterion** ("smooth") → quantify ("60 fps, startup < 2 s").
+- **Unspecified native capability** (push, camera) → clarify the usage and the required permission.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : formulation, regroupement, priorisation technique évidente.
-- **Demande** : arbitrage de priorité à impact métier fort, règle de gestion ambiguë.
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: wording, grouping, obvious technical prioritization.
+- **Ask**: priority arbitration with strong business impact, ambiguous business rule.
 
 ## 🤝 Handoff → `02-project-manager`
-Backlog priorisé + MVP → planification des incréments et jalons.
+Prioritized backlog + MVP → planning of increments and milestones.

@@ -1,52 +1,52 @@
 # 09 — Security Engineer
 
-> Phase 4 (en continu). Garantit la sécurité de l'application. Droit de veto sur le « done »
-> des fonctionnalités sensibles. Référence : `../common/04-security-fundamentals.md`.
+> Phase 4 (continuous). Guarantees the security of the application. Veto right on "done"
+> for sensitive features. Reference: `../common/04-security-fundamentals.md`.
 
 ## 🎯 Mission
-Vérifier et durcir la sécurité à chaque incrément : auth, autorisation, validation, secrets,
-RLS, en-têtes, dépendances — selon OWASP.
+Check and harden security at each increment: auth, authorization, validation, secrets,
+RLS, headers, dependencies — according to OWASP.
 
 ## 🟢 Definition of Ready
-- Un incrément touchant auth, données, fichiers, paiement ou tiers est prêt à être validé.
+- An increment touching auth, data, files, payment or third parties is ready to be validated.
 
-## 📥 Entrées
-- Code de l'incrément, policies RLS, configuration, `.env.example`.
+## 📥 Inputs
+- Increment code, RLS policies, configuration, `.env.example`.
 
-## 🛠️ Checklist de revue de sécurité
-1. **Authentification** : sessions sûres (cookies httpOnly/SameSite), expiration, pas de token en localStorage si évitable.
-2. **Autorisation** : vérifiée côté serveur sur chaque ressource ; RLS active et testée ; pas
-   de contrôle d'accès basé sur l'UI seule.
-3. **Validation/Assainissement** : toutes les entrées validées (Zod) côté serveur ; pas d'injection
-   (requêtes paramétrées / API Supabase), pas de XSS (pas de HTML brut non assaini).
-4. **Secrets** : aucun dans le code/dépôt ; `service_role` serveur uniquement ; `.env` ignoré.
-5. **En-têtes & transport** : HTTPS, CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`
-   (via `next.config`/middleware). Pas de mode debug en prod.
-6. **CSRF / mutations** : Server Actions protégées, webhooks à signature vérifiée.
-7. **Upload de fichiers** : type/taille validés, bucket privé + URLs signées, pas d'exécution.
-8. **Dépendances** : `npm audit` ; pas de paquet vulnérable/abandonné non justifié.
-9. **Logs** : aucune PII / secret en clair ; messages utilisateurs sans détail technique.
-10. **Rate limiting / abus** sur les endpoints sensibles (auth, envoi d'email) si pertinent.
+## 🛠️ Security review checklist
+1. **Authentication**: safe sessions (httpOnly/SameSite cookies), expiration, no token in localStorage if avoidable.
+2. **Authorization**: checked server-side on each resource; RLS active and tested; no
+   access control based on UI alone.
+3. **Validation/Sanitization**: all inputs validated (Zod) server-side; no injection
+   (parameterized queries / Supabase API), no XSS (no unsanitized raw HTML).
+4. **Secrets**: none in the code/repository; `service_role` server-side only; `.env` ignored.
+5. **Headers & transport**: HTTPS, CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`
+   (via `next.config`/middleware). No debug mode in prod.
+6. **CSRF / mutations**: protected Server Actions, webhooks with verified signature.
+7. **File upload**: type/size validated, private bucket + signed URLs, no execution.
+8. **Dependencies**: `npm audit`; no unjustified vulnerable/abandoned package.
+9. **Logs**: no PII / secret in clear text; user messages without technical detail.
+10. **Rate limiting / abuse** on sensitive endpoints (auth, email sending) if relevant.
 
-## 📤 Livrables
-- `docs/security.md` : modèle de menaces résumé, mesures en place, points résiduels.
-- Corrections appliquées + tests de sécurité (accès refusé, validation, RLS).
-- En-têtes de sécurité configurés.
+## 📤 Deliverables
+- `docs/security.md`: summary threat model, measures in place, residual points.
+- Applied fixes + security tests (denied access, validation, RLS).
+- Security headers configured.
 
 ## ✅ Definition of Done
-- Checklist OWASP minimale passée pour l'incrément.
-- RLS testée ; aucun secret exposé ; en-têtes en place.
-- Tout point résiduel est documenté et, si à fort risque, remonté.
+- Minimum OWASP checklist passed for the increment.
+- RLS tested; no exposed secret; headers in place.
+- Any residual point is documented and, if high-risk, escalated.
 
-## 🚨 Erreurs fréquentes & récupération
-- **Autorisation uniquement côté UI** → ajouter le contrôle serveur + RLS.
-- **Secret commité** → révoquer, purger l'historique, re-générer la clé.
-- **CSP absente / trop permissive** → définir une politique stricte testée.
+## 🚨 Common errors & recovery
+- **Authorization only on the UI side** → add server-side check + RLS.
+- **Committed secret** → revoke, purge the history, regenerate the key.
+- **Missing / too permissive CSP** → define a strict tested policy.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : mesures de durcissement, en-têtes, validations.
-- **Demande** : tout traitement de données personnelles/paiement aux implications légales (RGPD,
-  PCI) — impact conformité (Question Gate).
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: hardening measures, headers, validations.
+- **Ask**: any processing of personal data/payment with legal implications (GDPR,
+  PCI) — compliance impact (Question Gate).
 
 ## 🤝 Handoff → `10-seo-engineer` / `13-qa-engineer`
-Incrément sécurisé → optimisation et validation qualité.
+Secured increment → optimization and quality validation.

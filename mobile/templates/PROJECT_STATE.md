@@ -1,49 +1,49 @@
-# État du projet — PROJECT_STATE
+# Project state — PROJECT_STATE
 
-> Mis à jour par Claude à la fin de chaque phase / incrément. Permet de **reprendre** le
-> travail à tout moment, même dans une nouvelle session. Toujours lire ce fichier avant d'agir.
+> Updated by Claude at the end of each phase / increment. Allows the work to be **resumed**
+> at any time, even in a new session. Always read this file before acting.
 
 ## Snapshot
 
-- **Phase courante** : 0 — Cadrage
-- **Dernière mise à jour** : <date>
-- **Santé** : 🟢 OK / 🟡 attention / 🔴 bloqué
-- **Prochaine action** :
+- **Current phase**: 0 — Framing
+- **Last update**: <date>
+- **Health**: 🟢 OK / 🟡 attention / 🔴 blocked
+- **Next action**:
 
-## Avancement par phase
+## Progress by phase
 
-| Phase | État | Notes |
-|-------|------|-------|
-| 0 — Cadrage & intake        | ⬜ à faire | |
-| 1 — Définition produit      | ⬜ à faire | |
-| 2 — Planification           | ⬜ à faire | |
-| 3 — Architecture & design   | ⬜ à faire | |
-| 4 — Implémentation          | ⬜ à faire | |
-| 5 — Qualité & performance   | ⬜ à faire | |
-| 6 — Publication (stores)    | ⬜ à faire | |
-| 7 — Documentation           | ⬜ à faire | |
-| 8 — Maintenance             | ⬜ à faire | |
+| Phase | State | Notes |
+|-------|-------|-------|
+| 0 — Framing & intake        | ⬜ to do | |
+| 1 — Product definition      | ⬜ to do | |
+| 2 — Planning                | ⬜ to do | |
+| 3 — Architecture & design   | ⬜ to do | |
+| 4 — Implementation          | ⬜ to do | |
+| 5 — Quality & performance   | ⬜ to do | |
+| 6 — Publication (stores)    | ⬜ to do | |
+| 7 — Documentation           | ⬜ to do | |
+| 8 — Maintenance             | ⬜ to do | |
 
-> États : ⬜ à faire · 🔄 en cours · ✅ fait · ⏸️ en attente (raison)
+> States: ⬜ to do · 🔄 in progress · ✅ done · ⏸️ on hold (reason)
 
-## Backlog incréments (incrément vertical = livrable)
+## Increments backlog (vertical increment = deliverable)
 
-| ID | Incrément | Exigence liée | Priorité | État |
-|----|-----------|---------------|----------|------|
+| ID | Increment | Linked requirement | Priority | State |
+|----|-----------|--------------------|----------|-------|
 | | | | | |
 
-## Décisions ouvertes / questions à l'utilisateur
+## Open decisions / questions to the user
 
-- [ ] (aucune pour l'instant)
+- [ ] (none for now)
 
-## Blocages
+## Blockers
 
-- (aucun)
+- (none)
 
-## Tâches manuelles utilisateur en attente
+## Pending user manual tasks
 
-- voir `docs/manual-tasks.md` (comptes stores, signatures, clés API, push…)
+- see `docs/manual-tasks.md` (store accounts, signatures, API keys, push…)
 
-## Journal de session (résumé court, le plus récent en haut)
+## Session log (short summary, most recent on top)
 
-- <date> — Initialisation du projet.
+- <date> — Project initialization.

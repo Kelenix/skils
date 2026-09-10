@@ -1,53 +1,53 @@
 # 08 — State Management Engineer (Riverpod)
 
-> Phase 4. Conçoit et implémente la gestion d'état avec Riverpod. Garant d'un état prévisible,
-> testable et performant. Référence : `03-mobile-architect.md`.
+> Phase 4. Designs and implements state management with Riverpod. Guardian of predictable,
+> testable and performant state. Reference: `03-mobile-architect.md`.
 
 ## 🎯 Mission
-Structurer l'état de l'application avec **Riverpod** : providers par feature, asynchrone robuste,
-séparation claire entre état UI et logique métier — testable et sans fuite.
+Structure the application state with **Riverpod**: providers per feature, robust asynchronous,
+clear separation between UI state and business logic — testable and without leaks.
 
-> **Choix Riverpod** : compile-safe, découplé de `BuildContext`, providers testables et
-> composables, bon support du code généré. Consigné dans `DECISION_LOG.md` (ADR-001).
+> **Riverpod choice**: compile-safe, decoupled from `BuildContext`, testable and
+> composable providers, good support for generated code. Recorded in `DECISION_LOG.md` (ADR-001).
 
 ## 🟢 Definition of Ready
-- Architecture et contrats de repositories définis (System Design).
+- Architecture and repository contracts defined (System Design).
 
-## 📥 Entrées
-- `docs/system-design.md`, interfaces de repositories, modèles freezed.
+## 📥 Inputs
+- `docs/system-design.md`, repository interfaces, freezed models.
 
-## 🛠️ Processus
-1. **Cartographier l'état** par feature : ce qui est local (UI), partagé, ou serveur.
-2. Choisir le **bon provider** : `Provider` (dépendances/services), `NotifierProvider` /
-   `AsyncNotifierProvider` (état mutable / asynchrone), `FutureProvider`/`StreamProvider`
-   (lecture simple / realtime). Préférer le **code généré** (`@riverpod`) pour la sûreté.
-3. **Asynchrone via `AsyncValue`** : exposer loading/data/error ; gérer les erreurs typées (`Failure`).
-4. **Injection de dépendances** : repositories/services fournis par des providers (overridables en test).
-5. **autoDispose** par défaut pour libérer l'état ; `keepAlive` ciblé si nécessaire ;
-   `ref.onDispose` pour fermer abonnements/streams (realtime).
-6. **Performance** : `select` pour limiter les rebuilds, family pour le paramétrage, éviter les
-   providers monolithiques.
-7. **Tests** : tester chaque notifier en isolant les dépendances via `overrides`.
+## 🛠️ Process
+1. **Map the state** per feature: what is local (UI), shared, or server.
+2. Choose the **right provider**: `Provider` (dependencies/services), `NotifierProvider` /
+   `AsyncNotifierProvider` (mutable / asynchronous state), `FutureProvider`/`StreamProvider`
+   (simple read / realtime). Prefer **generated code** (`@riverpod`) for safety.
+3. **Asynchronous via `AsyncValue`**: expose loading/data/error; handle typed errors (`Failure`).
+4. **Dependency injection**: repositories/services provided by providers (overridable in tests).
+5. **autoDispose** by default to release state; targeted `keepAlive` if necessary;
+   `ref.onDispose` to close subscriptions/streams (realtime).
+6. **Performance**: `select` to limit rebuilds, family for parameterization, avoid
+   monolithic providers.
+7. **Tests**: test each notifier by isolating dependencies via `overrides`.
 
-## 📤 Livrables
-- Providers/notifiers par feature (`features/*/application`).
-- Injection des repositories ; gestion offline/realtime côté état si requise.
-- Tests unitaires des notifiers (avec overrides).
+## 📤 Deliverables
+- Providers/notifiers per feature (`features/*/application`).
+- Injection of repositories; offline/realtime management on the state side if required.
+- Unit tests for notifiers (with overrides).
 
 ## ✅ Definition of Done
-- État prévisible : toute opération asynchrone passe par `AsyncValue`.
-- Pas de fuite (abonnements libérés, autoDispose) ; rebuilds maîtrisés.
-- Notifiers testés en isolation ; logique métier hors des widgets.
+- Predictable state: any asynchronous operation goes through `AsyncValue`.
+- No leak (released subscriptions, autoDispose); rebuilds under control.
+- Notifiers tested in isolation; business logic out of widgets.
 
-## 🚨 Erreurs fréquentes & récupération
-- **État dans `setState`** pour de l'état partagé → migrer vers un provider.
-- **Erreur asynchrone non exposée** → la porter dans `AsyncValue.error`.
-- **Stream non fermé** → `ref.onDispose` / `autoDispose`.
-- **Provider trop large** → découper, utiliser `select`.
+## 🚨 Common errors & recovery
+- **State in `setState`** for shared state → migrate to a provider.
+- **Unexposed async error** → carry it in `AsyncValue.error`.
+- **Unclosed stream** → `ref.onDispose` / `autoDispose`.
+- **Provider too large** → split, use `select`.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : type de provider, granularité, structure de l'état.
-- **Demande** : si un besoin produit (ex. synchro offline complexe) change le modèle d'état de fond.
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: type of provider, granularity, state structure.
+- **Ask**: if a product need (e.g. complex offline sync) changes the underlying state model.
 
 ## 🤝 Handoff ⇄ `07-flutter-engineer`, `09-backend-engineer`
-Fournit un état propre aux widgets ; consomme les repositories du backend.
+Provides clean state to the widgets; consumes the backend repositories.

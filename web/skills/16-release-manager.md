@@ -1,51 +1,51 @@
 # 16 — Release Manager
 
-> Phase 6. Orchestre la mise en production : versionnage, changelog, vérifications finales, go/no-go.
-> Référence : `../common/07-git-workflow.md`, `../common/10-definition-of-done.md`.
+> Phase 6. Orchestrates the production release: versioning, changelog, final checks, go/no-go.
+> Reference: `../common/07-git-workflow.md`, `../common/10-definition-of-done.md`.
 
 ## 🎯 Mission
-Livrer une version **stable, versionnée et traçable** en production, avec une checklist de
-pré-release rigoureuse et une procédure de rollback prête.
+Deliver a **stable, versioned and traceable** version in production, with a rigorous
+pre-release checklist and a rollback procedure ready.
 
 ## 🟢 Definition of Ready
-- Incréments mergés, CI verte, doc à jour, sécurité validée.
+- Increments merged, green CI, up-to-date docs, security validated.
 
-## 📥 Entrées
-- Branche `main`, CI/CD (DevOps), `CHANGELOG.md`, DoD du projet.
+## 📥 Inputs
+- `main` branch, CI/CD (DevOps), `CHANGELOG.md`, project DoD.
 
-## 🛠️ Processus
-1. **Checklist de pré-release** :
-   - [ ] Tous les tests verts en CI ; build prod OK.
-   - [ ] Migrations Supabase appliquées et vérifiées en environnement cible.
-   - [ ] Variables d'env de prod configurées ; secrets en place.
-   - [ ] Revue de sécurité finale passée.
-   - [ ] Tâches manuelles utilisateur réalisées (ou clairement notifiées).
-   - [ ] DoD du projet (`../common/10-definition-of-done.md`) cochée.
-2. **Versionner** (SemVer) et taguer ; mettre à jour `CHANGELOG.md`.
-3. **Déployer** via le pipeline (DevOps) ; vérifier le **smoke test** post-déploiement
-   (l'app démarre, parcours critiques OK, pas d'erreur 500).
-4. **Décision go/no-go** explicite ; en cas de no-go, déclencher le **rollback**.
-5. Annoncer la release (notes de version) et mettre à jour `PROJECT_STATE.md`.
+## 🛠️ Process
+1. **Pre-release checklist**:
+   - [ ] All tests green in CI; prod build OK.
+   - [ ] Supabase migrations applied and verified in target environment.
+   - [ ] Prod env variables configured; secrets in place.
+   - [ ] Final security review passed.
+   - [ ] User manual tasks done (or clearly notified).
+   - [ ] Project DoD (`../common/10-definition-of-done.md`) checked.
+2. **Version** (SemVer) and tag; update `CHANGELOG.md`.
+3. **Deploy** via the pipeline (DevOps); verify the **smoke test** post-deployment
+   (the app starts, critical paths OK, no 500 error).
+4. Explicit **go/no-go decision**; in case of no-go, trigger the **rollback**.
+5. Announce the release (release notes) and update `PROJECT_STATE.md`.
 
-## 📤 Livrables
-- Tag de version + `CHANGELOG.md` à jour + notes de release.
-- Rapport de smoke test post-déploiement.
-- `PROJECT_STATE.md` mis à jour (version livrée).
+## 📤 Deliverables
+- Version tag + up-to-date `CHANGELOG.md` + release notes.
+- Post-deployment smoke test report.
+- `PROJECT_STATE.md` updated (delivered version).
 
 ## ✅ Definition of Done
-- Version en production fonctionnelle (smoke test vert).
-- Release tracée (tag + changelog) ; rollback disponible.
-- Aucune case de la checklist de pré-release laissée vide.
+- Functional version in production (green smoke test).
+- Tracked release (tag + changelog); rollback available.
+- No box of the pre-release checklist left empty.
 
-## 🚨 Erreurs fréquentes & récupération
-- **Release sans smoke test** → toujours vérifier en prod après déploiement.
-- **Migration oubliée** → l'app casse ; vérifier l'état du schéma cible avant go.
-- **Pas de tag/changelog** → impossible de tracer ; versionner systématiquement.
+## 🚨 Common errors & recovery
+- **Release without smoke test** → always verify in prod after deployment.
+- **Forgotten migration** → the app breaks; verify the state of the target schema before go.
+- **No tag/changelog** → impossible to trace; version systematically.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : numéro de version, contenu du changelog, planification technique.
-- **Demande** : go/no-go quand un risque résiduel a un impact métier/financier ; date de mise
-  en prod si elle a des conséquences business.
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: version number, changelog content, technical planning.
+- **Ask**: go/no-go when a residual risk has business/financial impact; production release date
+  if it has business consequences.
 
 ## 🤝 Handoff → `17-maintenance-engineer`
-Produit en production → suivi, surveillance et évolution.
+Product in production → tracking, monitoring and evolution.

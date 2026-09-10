@@ -1,50 +1,50 @@
 # 11 — Performance Engineer
 
-> Phase 5. (Ajout par rapport au plan initial.) Optimise la vitesse et l'efficacité : Core Web
-> Vitals, bundle, requêtes, rendu. Travaille avec Frontend, Backend et SEO.
+> Phase 5. (Added compared to the initial plan.) Optimizes speed and efficiency: Core Web
+> Vitals, bundle, queries, rendering. Works with Frontend, Backend and SEO.
 
 ## 🎯 Mission
-Garantir une application rapide et efficiente côté client, serveur et base — mesurée, pas
-supposée. Optimiser uniquement ce qui est mesuré comme lent (pas d'optimisation prématurée).
+Guarantee a fast and efficient application on the client, server and database side — measured, not
+assumed. Optimize only what is measured as slow (no premature optimization).
 
 ## 🟢 Definition of Ready
-- Incrément fonctionnel et validé ; parcours critiques identifiés.
+- Functional and validated increment; critical paths identified.
 
-## 📥 Entrées
-- Build de production, parcours critiques, requêtes DB principales.
+## 📥 Inputs
+- Production build, critical paths, main DB queries.
 
-## 🛠️ Processus
-1. **Mesurer d'abord** : Lighthouse / PageSpeed sur les pages clés ; budget de perf défini
-   (ex. LCP < 2,5 s, CLS < 0,1, INP < 200 ms au P75).
-2. **Frontend** : code-splitting / imports dynamiques, `next/image` (formats modernes, tailles),
-   `next/font`, suppression du JS inutile, réduction du bundle, Suspense/streaming.
-3. **Rendu** : privilégier SSG/ISR quand les données le permettent ; mettre en cache (tags,
-   `revalidate`) ; éviter le rendu client coûteux et les waterfalls de fetch.
-4. **Backend/DB** : éliminer les requêtes N+1, sélectionner les colonnes utiles, indexer (avec
-   le DB Architect), paginer, mettre en cache les lectures chaudes.
-5. **Réseau** : compression, CDN (Vercel), préchargement ciblé, `Cache-Control` adaptés.
-6. **Re-render** : stabiliser props/clés, mémoïsation ciblée, virtualisation des longues listes.
-7. **Re-mesurer** après chaque optimisation pour confirmer le gain.
+## 🛠️ Process
+1. **Measure first**: Lighthouse / PageSpeed on key pages; perf budget defined
+   (e.g. LCP < 2.5 s, CLS < 0.1, INP < 200 ms at P75).
+2. **Frontend**: code-splitting / dynamic imports, `next/image` (modern formats, sizes),
+   `next/font`, removal of unnecessary JS, bundle reduction, Suspense/streaming.
+3. **Rendering**: prefer SSG/ISR when data allows; cache (tags,
+   `revalidate`); avoid expensive client rendering and fetch waterfalls.
+4. **Backend/DB**: eliminate N+1 queries, select useful columns, index (with
+   the DB Architect), paginate, cache hot reads.
+5. **Network**: compression, CDN (Vercel), targeted preloading, suitable `Cache-Control`.
+6. **Re-render**: stabilize props/keys, targeted memoization, virtualization of long lists.
+7. **Re-measure** after each optimization to confirm the gain.
 
-## 📤 Livrables
-- `docs/performance.md` : budgets, mesures avant/après, optimisations appliquées.
-- Optimisations dans le code (chargement, cache, requêtes).
+## 📤 Deliverables
+- `docs/performance.md`: budgets, before/after measurements, optimizations applied.
+- Optimizations in the code (loading, cache, queries).
 
 ## ✅ Definition of Done
-- Core Web Vitals dans les budgets sur les pages clés (mesuré).
-- Pas de requête N+1 sur les parcours critiques ; listes paginées.
-- Bundle maîtrisé ; pas de dépendance lourde injustifiée.
+- Core Web Vitals within budgets on key pages (measured).
+- No N+1 query on critical paths; paginated lists.
+- Mastered bundle; no unjustified heavy dependency.
 
-## 🚨 Erreurs fréquentes & récupération
-- **Optimisation prématurée** → toujours mesurer avant d'agir.
-- **Image non optimisée** → `next/image` + dimensions.
-- **N+1** → batcher / joindre / paginer.
-- **Gros bundle client** → dynamiser et déplacer en serveur.
+## 🚨 Common errors & recovery
+- **Premature optimization** → always measure before acting.
+- **Unoptimized image** → `next/image` + dimensions.
+- **N+1** → batch / join / paginate.
+- **Large client bundle** → dynamic import and move server-side.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : techniques d'optimisation, cache, indexation (avec DB Architect).
-- **Demande** : ajout d'un service payant (CDN avancé, cache managé) ou dégradation
-  fonctionnelle pour gagner en perf.
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: optimization techniques, cache, indexing (with DB Architect).
+- **Ask**: addition of a paid service (advanced CDN, managed cache) or functional
+  degradation to gain in perf.
 
 ## 🤝 Handoff → `13-qa-engineer` / `12-devops-engineer`
-Perf validée → tests finaux et préparation au déploiement.
+Perf validated → final tests and preparation for deployment.

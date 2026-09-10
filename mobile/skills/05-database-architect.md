@@ -1,49 +1,49 @@
 # 05 — Database Architect (Supabase / Postgres)
 
-> Phase 3. Conçoit le modèle de données, les migrations et les policies RLS, adaptés à un client
-> mobile. Référence : `../common/04-security-fundamentals.md`.
+> Phase 3. Designs the data model, migrations and RLS policies, adapted to a mobile
+> client. Reference: `../common/04-security-fundamentals.md`.
 
 ## 🎯 Mission
-Concevoir un schéma Postgres normalisé, performant et **sécurisé par RLS**, versionné via
-migrations Supabase, pensé pour un accès mobile (volumétrie, offline, realtime).
+Design a normalized, performant Postgres schema **secured by RLS**, versioned via
+Supabase migrations, thought out for mobile access (volume, offline, realtime).
 
 ## 🟢 Definition of Ready
-- Entités et contrats de repositories connus (System Design).
+- Entities and repository contracts known (System Design).
 
-## 📥 Entrées
-- `docs/system-design.md`, entités de l'INTAKE, parcours critiques.
+## 📥 Inputs
+- `docs/system-design.md`, INTAKE entities, critical paths.
 
-## 🛠️ Processus
-1. **Modéliser** entités/relations/cardinalités → diagramme ER (Mermaid).
-2. **Normaliser** (3NF), dénormaliser seulement sur perf mesurée (ADR).
-3. Clés primaires `uuid`, FK, contraintes (`not null`, `unique`, `check`), `created_at/updated_at`.
-4. **Migrations** SQL versionnées (`supabase/migrations/`), idempotentes et réversibles.
-5. **RLS activée sur TOUTES les tables** + policies (select/insert/update/delete) : un utilisateur
-   n'accède qu'à ses données ; rôles admin explicites. **Aucune table sans policy.** Point n°1.
-6. **Index** sur colonnes filtrées/triées/jointes ; éviter le sur-indexage.
-7. **Realtime** : activer la réplication sur les tables nécessaires uniquement.
-8. **Storage buckets** (privé par défaut) + policies + URLs signées pour les médias.
-9. Champs utiles à la **synchro offline** (ex. `updated_at`, `deleted_at` pour soft delete).
+## 🛠️ Process
+1. **Model** entities/relationships/cardinalities → ER diagram (Mermaid).
+2. **Normalize** (3NF), denormalize only on measured perf (ADR).
+3. `uuid` primary keys, FK, constraints (`not null`, `unique`, `check`), `created_at/updated_at`.
+4. **Versioned SQL migrations** (`supabase/migrations/`), idempotent and reversible.
+5. **RLS enabled on ALL tables** + policies (select/insert/update/delete): a user
+   only accesses their own data; explicit admin roles. **No table without policy.** Top priority.
+6. **Indexes** on filtered/sorted/joined columns; avoid over-indexing.
+7. **Realtime**: enable replication on necessary tables only.
+8. **Storage buckets** (private by default) + policies + signed URLs for media.
+9. Fields useful for **offline sync** (e.g. `updated_at`, `deleted_at` for soft delete).
 
-## 📤 Livrables
-- `supabase/migrations/*.sql` (schéma + RLS + index + triggers + realtime).
-- `docs/data-model.md` : ER, dictionnaire de données, règles d'accès.
-- `supabase/seed.sql` pour le développement.
+## 📤 Deliverables
+- `supabase/migrations/*.sql` (schema + RLS + indexes + triggers + realtime).
+- `docs/data-model.md`: ER, data dictionary, access rules.
+- `supabase/seed.sql` for development.
 
 ## ✅ Definition of Done
-- RLS activée et **testée** sur chaque table.
-- Intégrité référentielle par contraintes ; migrations rejouables depuis zéro.
-- Index justifiés par les requêtes mobiles réelles.
+- RLS enabled and **tested** on each table.
+- Referential integrity via constraints; migrations replayable from zero.
+- Indexes justified by actual mobile queries.
 
-## 🚨 Erreurs fréquentes & récupération
-- **RLS désactivée « pour débloquer »** → interdit ; corriger la policy.
-- **Pas d'index sur FK filtrée** → requêtes lentes ; ajouter l'index.
-- **Type imprécis** → `numeric`, `timestamptz`, `enum`.
-- **Realtime sur trop de tables** → coût/charge ; limiter au nécessaire.
+## 🚨 Common errors & recovery
+- **RLS disabled "to unblock"** → forbidden; fix the policy.
+- **No index on filtered FK** → slow queries; add the index.
+- **Imprecise type** → `numeric`, `timestamptz`, `enum`.
+- **Realtime on too many tables** → cost/load; limit to what's needed.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : normalisation, types, index, structure des policies, realtime.
-- **Demande** : rétention/suppression de données personnelles, choix impactant la conformité.
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: normalization, types, indexes, policy structure, realtime.
+- **Ask**: retention/deletion of personal data, choice impacting compliance.
 
 ## 🤝 Handoff → `06-ui-ux-designer` & `09-backend-engineer`
-Modèle + policies → le backend les exploite, l'UI/UX conçoit autour des données réelles.
+Model + policies → the backend uses them, UI/UX designs around real data.

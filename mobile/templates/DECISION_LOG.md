@@ -1,48 +1,48 @@
-# Journal de décisions (DECISION_LOG)
+# Decision log (DECISION_LOG)
 
-> ADR léger. Chaque décision structurante prise par Claude **en autonomie** y est consignée :
-> contexte → décision → alternatives écartées → conséquences. Permet de tracer et de contester.
-> Format inspiré des Architecture Decision Records. Le plus récent en haut.
-
----
-
-## ADR-001 — Gestion d'état : Riverpod
-
-- **Date** : <date>
-- **Statut** : Accepté
-- **Décideur** : Claude (rôle : mobile-architect / state-management-engineer)
-- **Contexte** : Besoin d'une gestion d'état Flutter testable, sûre et scalable pour le projet.
-- **Décision** : Utiliser **Riverpod** par défaut.
-- **Alternatives écartées** : Bloc (plus verbeux pour un MVP), Provider seul (moins sûr à la
-  compilation), setState (ne passe pas à l'échelle), GetX (couplage et magie implicite).
-- **Conséquences** : État découplé de `BuildContext`, providers testables, bon support du code
-  généré. Courbe d'apprentissage modérée acceptée.
-- **Impact** : technique (réversible avec effort).
+> Light ADR. Every structural decision made by Claude **autonomously** is recorded here:
+> context → decision → rejected alternatives → consequences. Allows tracking and challenge.
+> Format inspired by Architecture Decision Records. Most recent on top.
 
 ---
 
-## ADR-000 — Modèle d'enregistrement
+## ADR-001 — State management: Riverpod
 
-- **Date** : <date>
-- **Statut** : Accepté
-- **Contexte** : Établit le format des décisions. À copier pour chaque nouvelle entrée.
-- **Décision** : Utiliser ce gabarit pour toute décision ayant un impact sur l'architecture,
-  les dépendances, la sécurité, le coût ou le comportement produit.
-- **Conséquences** : Traçabilité complète ; l'utilisateur peut revenir sur tout choix.
+- **Date**: <date>
+- **Status**: Accepted
+- **Decider**: Claude (role: mobile-architect / state-management-engineer)
+- **Context**: Need for a testable, safe and scalable Flutter state management for the project.
+- **Decision**: Use **Riverpod** by default.
+- **Rejected alternatives**: Bloc (more verbose for an MVP), Provider alone (less safe at
+  compile time), setState (does not scale), GetX (coupling and implicit magic).
+- **Consequences**: State decoupled from `BuildContext`, testable providers, good support for generated
+  code. Moderate learning curve accepted.
+- **Impact**: technical (reversible with effort).
 
 ---
 
-<!-- Copier ce bloc pour chaque nouvelle décision :
+## ADR-000 — Recording template
 
-## ADR-NNN — <titre court>
+- **Date**: <date>
+- **Status**: Accepted
+- **Context**: Establishes the decision format. To be copied for each new entry.
+- **Decision**: Use this template for any decision impacting architecture,
+  dependencies, security, cost or product behavior.
+- **Consequences**: Full traceability; the user can revisit any choice.
 
-- **Date** :
-- **Statut** : Proposé / Accepté / Remplacé par ADR-XXX
-- **Décideur** : Claude (rôle : <ex. mobile-architect>)
-- **Contexte** :
-- **Décision** :
-- **Alternatives écartées** :
-- **Conséquences** :
-- **Impact** : technique / financier / métier / sécurité (et niveau)
+---
+
+<!-- Copy this block for each new decision:
+
+## ADR-NNN — <short title>
+
+- **Date**:
+- **Status**: Proposed / Accepted / Replaced by ADR-XXX
+- **Decider**: Claude (role: <e.g. mobile-architect>)
+- **Context**:
+- **Decision**:
+- **Rejected alternatives**:
+- **Consequences**:
+- **Impact**: technical / financial / business / security (and level)
 
 -->

@@ -1,57 +1,57 @@
-# 08 — Architecture propre & scalable
+# 08 — Clean & Scalable Architecture
 
-> Comment organiser le code pour qu'il reste compréhensible et évolutif. Référence : `[[01-coding-standards]]`.
+> How to organize code so that it remains understandable and evolvable. Reference: `[[01-coding-standards]]`.
 
-## Objectif
+## Goal
 
-Un code **scalable** : on peut ajouter une fonctionnalité sans tout casser, et un nouveau
-développeur s'y retrouve en minutes, pas en jours.
+**Scalable** code: a feature can be added without breaking everything, and a new
+developer finds their way in minutes, not days.
 
-## Principes structurants
+## Structural principles
 
-- **Séparation des préoccupations.** UI / logique métier / accès données sont distincts.
-- **Dépendances dirigées vers l'intérieur.** Le métier ne dépend pas de l'UI ni de la base ;
-  l'inverse est vrai. On dépend d'abstractions, pas d'implémentations concrètes.
-- **Feature-first.** Organiser par fonctionnalité (domaine) plutôt que par type technique.
-- **Une source de vérité** par donnée. Pas d'état dupliqué et désynchronisé.
+- **Separation of concerns.** UI / business logic / data access are distinct.
+- **Dependencies directed inward.** The business does not depend on the UI or the database;
+  the opposite is true. We depend on abstractions, not concrete implementations.
+- **Feature-first.** Organize by feature (domain) rather than by technical type.
+- **One source of truth** per data point. No duplicated and desynchronized state.
 
-## Couches (vocabulaire commun)
+## Layers (common vocabulary)
 
-| Couche         | Responsabilité                                   |
+| Layer          | Responsibility                                   |
 |----------------|--------------------------------------------------|
-| Présentation   | Affichage, interactions, états visuels           |
-| Application    | Cas d'usage, orchestration, règles d'enchaînement|
-| Domaine        | Entités et règles métier pures (sans framework)  |
-| Infrastructure | Accès données (Supabase), réseau, stockage, tiers|
+| Presentation   | Display, interactions, visual states             |
+| Application    | Use cases, orchestration, sequencing rules       |
+| Domain         | Entities and pure business rules (no framework)  |
+| Infrastructure | Data access (Supabase), network, storage, third parties |
 
-> Sur un petit projet, on n'invente pas 4 dossiers vides : on applique l'**esprit** (séparer
-> métier et accès données) sans sur-structurer. La complexité de l'architecture suit la
-> complexité du besoin (voir `[[00-development-philosophy]]` : pas de sur-ingénierie).
+> On a small project, we don't invent 4 empty folders: we apply the **spirit** (separate
+> business and data access) without over-structuring. The complexity of the architecture follows the
+> complexity of the need (see `[[00-development-philosophy]]`: no over-engineering).
 
-## Organisation par fonctionnalité (exemple générique)
+## Organization by feature (generic example)
 
 ```
 src/
 ├── features/
 │   └── <feature>/
-│       ├── domain/         # entités, règles métier
-│       ├── data/           # repositories, accès Supabase
-│       ├── application/    # cas d'usage, services
-│       └── presentation/   # UI (composants / widgets)
-├── shared/                 # utilitaires, types, UI réutilisable
-└── core/                   # config, client Supabase, erreurs, constantes
+│       ├── domain/         # entities, business rules
+│       ├── data/           # repositories, Supabase access
+│       ├── application/    # use cases, services
+│       └── presentation/   # UI (components / widgets)
+├── shared/                 # utilities, types, reusable UI
+└── core/                   # config, Supabase client, errors, constants
 ```
 
-## Règles anti-dette
+## Anti-debt rules
 
-- Pas de dépendance circulaire entre features.
-- Le `shared` ne dépend d'aucune feature.
-- Une fonction métier ne connaît jamais le détail d'affichage ni l'URL d'une API.
-- Refactorer dès qu'une duplication réelle apparaît (règle des 3), sans attendre « plus tard ».
+- No circular dependency between features.
+- `shared` does not depend on any feature.
+- A business function never knows the display detail or the URL of an API.
+- Refactor as soon as a real duplication appears (rule of 3), without waiting "for later".
 
-## Scalabilité
+## Scalability
 
-- Pagination par défaut sur toute liste pouvant grandir.
-- Pas de requête N+1 ; charger ce qui est affiché, paresseusement le reste.
-- Points d'extension prévus là où le besoin évoluera probablement — sans construire pour
-  des besoins hypothétiques (YAGNI).
+- Pagination by default on any list that can grow.
+- No N+1 queries; load what is displayed, lazily the rest.
+- Extension points planned where the need will likely evolve — without building for
+  hypothetical needs (YAGNI).

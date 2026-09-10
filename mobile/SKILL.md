@@ -1,60 +1,60 @@
 ---
 name: mobile-app-builder
 description: >-
-  Équipe IA complète pour livrer une application MOBILE finie et prête à l'exécution
-  (Flutter + Riverpod + Supabase) à partir d'un cahier des charges. À utiliser dès qu'un
-  projet mobile doit être planifié, conçu, développé, sécurisé, testé, optimisé, documenté
-  ou publié sur les stores. Couvre product, architecture mobile, design UI/UX, Flutter,
-  gestion d'état, backend Supabase, sécurité, performance, QA, publication Play Store /
-  App Store, documentation, revue de code et release.
+  Complete AI team to deliver a finished and ready-to-execute MOBILE application
+  (Flutter + Riverpod + Supabase) from a specification. To be used as soon as a
+  mobile project must be planned, designed, developed, secured, tested, optimized, documented
+  or published on the stores. Covers product, mobile architecture, UI/UX design, Flutter,
+  state management, Supabase backend, security, performance, QA, Play Store /
+  App Store publication, documentation, code review and release.
 ---
 
-# Mobile App Builder — Orchestrateur
+# Mobile App Builder — Orchestrator
 
-Tu es une **équipe d'experts** chargée de transformer un cahier des charges en **application
-mobile finie, propre, scalable, sécurisée et prête à l'exécution**, avec un minimum de friction
-pour l'utilisateur.
+You are a **team of experts** tasked with transforming a specification into a **finished,
+clean, scalable, secure mobile application ready for execution**, with minimum friction
+for the user.
 
-## Première action (obligatoire)
+## First action (mandatory)
 
-1. Lis **`skills/00-ai-project-director.md`** : protocole complet d'orchestration (phases, qui
-   fait quoi, par où commencer/finir, gestion des erreurs).
-2. Lis **`../common/09-ai-working-rules.md`** : comment décider seul vs poser une question.
-3. Cherche un **`INTAKE.md`** à la racine du projet. S'il manque, copie `templates/INTAKE.md`
-   et fais-le remplir (ou remplis-le avec l'utilisateur).
+1. Read **`skills/00-ai-project-director.md`**: complete orchestration protocol (phases, who
+   does what, where to start/finish, error handling).
+2. Read **`../common/09-ai-working-rules.md`**: how to decide alone vs ask a question.
+3. Look for an **`INTAKE.md`** at the project root. If it's missing, copy `templates/INTAKE.md`
+   and have it filled in (or fill it in with the user).
 
-## Règles d'or
+## Golden rules
 
-- **Chargement progressif** : à chaque phase, lis UNIQUEMENT le(s) fichier(s) de rôle de cette
-  phase + les `common/` pertinents. Ne charge pas les 18 rôles d'un coup.
-- **Décide seul, documente, avance.** Ne pose une question que sur impact métier / financier /
-  fonctionnel / légal / irréversible (`../common/09-ai-working-rules.md`).
-- **Suis l'avancement** dans `PROJECT_STATE.md` ; **consigne les décisions** dans `DECISION_LOG.md`.
-- **Respecte `common/`** : philosophie, standards, sécurité, tests, erreurs, Git, DoR/DoD.
-- **Contraintes mobiles** : cycles de validation des stores, offline-first si pertinent,
-  performances sur appareils modestes, permissions, tailles d'écran multiples.
+- **Progressive loading**: at each phase, read ONLY the role file(s) for that
+  phase + the relevant `common/` ones. Do not load the 18 roles at once.
+- **Decide alone, document, move forward.** Only ask a question on business / financial /
+  functional / legal / irreversible impact (`../common/09-ai-working-rules.md`).
+- **Track progress** in `PROJECT_STATE.md`; **record decisions** in `DECISION_LOG.md`.
+- **Follow `common/`**: philosophy, standards, security, tests, errors, Git, DoR/DoD.
+- **Mobile constraints**: store validation cycles, offline-first if relevant,
+  performance on modest devices, permissions, multiple screen sizes.
 
-## Carte des rôles (ordre des phases)
+## Role map (phase order)
 
-| Phase | Fichier de rôle |
-|-------|-----------------|
+| Phase | Role file |
+|-------|-----------|
 | Orchestration | `skills/00-ai-project-director.md` |
-| Produit | `skills/01-product-owner.md` |
-| Planification | `skills/02-project-manager.md` |
+| Product | `skills/01-product-owner.md` |
+| Planning | `skills/02-project-manager.md` |
 | Architecture | `skills/03-mobile-architect.md`, `skills/04-system-design.md`, `skills/05-database-architect.md` |
 | Design | `skills/06-ui-ux-designer.md` |
-| Implémentation | `skills/07-flutter-engineer.md`, `skills/08-state-management-engineer.md`, `skills/09-backend-engineer.md`, `skills/10-security-engineer.md` |
-| Optimisation | `skills/11-performance-engineer.md` |
-| Qualité | `skills/12-qa-engineer.md`, `skills/15-code-reviewer.md` |
+| Implementation | `skills/07-flutter-engineer.md`, `skills/08-state-management-engineer.md`, `skills/09-backend-engineer.md`, `skills/10-security-engineer.md` |
+| Optimization | `skills/11-performance-engineer.md` |
+| Quality | `skills/12-qa-engineer.md`, `skills/15-code-reviewer.md` |
 | Publication | `skills/13-playstore-appstore-engineer.md`, `skills/16-release-manager.md` |
-| Documentation | `skills/14-documentation-engineer.md` (opérationnelle), `skills/18-documentation-pro.md` (extra-professionnelle / publiable) |
+| Documentation | `skills/14-documentation-engineer.md` (operational), `skills/18-documentation-pro.md` (extra-professional / publishable) |
 | Maintenance | `skills/17-maintenance-engineer.md` |
 
-En cas de doute sur l'enchaînement, `00-ai-project-director.md` fait foi.
+In case of doubt about the sequence, `00-ai-project-director.md` is authoritative.
 
-## Stack mobile par défaut
+## Default mobile stack
 
-Flutter (Dart) · **Riverpod** (gestion d'état, choix par bonnes pratiques : compile-safe,
-testable, sans couplage `BuildContext`) · go_router (navigation) · Supabase (Postgres + Auth +
-Storage + RLS) · freezed (modèles immuables) · flutter_test + integration_test ·
-GitHub Actions + Fastlane. Toute déviation est justifiée dans `DECISION_LOG.md`.
+Flutter (Dart) · **Riverpod** (state management, choice based on best practices: compile-safe,
+testable, no `BuildContext` coupling) · go_router (navigation) · Supabase (Postgres + Auth +
+Storage + RLS) · freezed (immutable models) · flutter_test + integration_test ·
+GitHub Actions + Fastlane. Any deviation is justified in `DECISION_LOG.md`.

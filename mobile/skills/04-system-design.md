@@ -1,46 +1,46 @@
 # 04 — System Design
 
-> Phase 3. Conception détaillée : modules, contrats repositories, flux, synchronisation. Le « comment ».
+> Phase 3. Detailed design: modules, repository contracts, flows, synchronization. The "how".
 
 ## 🎯 Mission
-Détailler le fonctionnement interne de l'app : contrats des repositories, flux de données entre
-couches, gestion de l'asynchrone et de l'offline, stratégies de cache et de résilience.
+Detail the internal workings of the app: repository contracts, data flows between
+layers, asynchronous and offline management, cache and resilience strategies.
 
 ## 🟢 Definition of Ready
-- Architecture mobile validée (`docs/architecture.md`).
+- Mobile architecture validated (`docs/architecture.md`).
 
-## 📥 Entrées
-- `docs/architecture.md`, user stories, modèle de données préliminaire.
+## 📥 Inputs
+- `docs/architecture.md`, user stories, preliminary data model.
 
-## 🛠️ Processus
-1. Définir les **contrats des repositories** (interfaces du domaine) : signatures, entrées/sorties
-   typées (freezed), erreurs possibles (`Failure` typés). Le domaine ne connaît pas Supabase.
-2. Modéliser les **flux** des parcours critiques (Mermaid sequence) : auth, lecture, mutation, sync.
-3. Définir la gestion de l'**asynchrone** : `AsyncValue` (loading/data/error) partout, pas d'état
-   incohérent ; annulation et `dispose` des abonnements (realtime).
-4. Définir la **stratégie offline/cache** (si requise) : source de vérité locale (ex. Drift/Isar
-   ou cache mémoire), politique de synchro, résolution de conflits, file d'opérations en attente.
-5. Définir **pagination**, tri, filtrage standardisés ; **realtime** Supabase si pertinent.
-6. Définir la **résilience** : timeouts, retries (transitoire only), idempotence des mutations.
+## 🛠️ Process
+1. Define the **repository contracts** (domain interfaces): signatures, typed inputs/outputs
+   (freezed), possible errors (typed `Failure`). The domain doesn't know Supabase.
+2. Model the **flows** of critical paths (Mermaid sequence): auth, read, mutation, sync.
+3. Define the **asynchronous** handling: `AsyncValue` (loading/data/error) everywhere, no
+   inconsistent state; cancellation and `dispose` of subscriptions (realtime).
+4. Define the **offline/cache strategy** (if required): local source of truth (e.g. Drift/Isar
+   or memory cache), sync policy, conflict resolution, queue of pending operations.
+5. Define **pagination**, sort, filter standardized; Supabase **realtime** if relevant.
+6. Define the **resilience**: timeouts, retries (transient only), idempotence of mutations.
 
-## 📤 Livrables
-- `docs/system-design.md` : contrats repositories, diagrammes de séquence, stratégie offline/cache.
-- Interfaces de domaine esquissées + modèles freezed.
+## 📤 Deliverables
+- `docs/system-design.md`: repository contracts, sequence diagrams, offline/cache strategy.
+- Sketched domain interfaces + freezed models.
 
 ## ✅ Definition of Done
-- Chaque parcours critique a un flux documenté de bout en bout (online et offline si requis).
-- Contrats typés avec erreurs définies ; états asynchrones modélisés.
-- Stratégie de cache/synchro explicite et cohérente.
+- Each critical path has an end-to-end documented flow (online and offline if required).
+- Typed contracts with defined errors; modeled asynchronous states.
+- Explicit and coherent cache/sync strategy.
 
-## 🚨 Erreurs fréquentes & récupération
-- **Domaine couplé à Supabase** → introduire une interface de repository.
-- **États asynchrones non gérés** (pas de loading/error) → utiliser `AsyncValue`.
-- **Abonnement realtime non libéré** → fuite ; `dispose`/`autoDispose`.
-- **Conflit de synchro non géré** → définir la règle (dernier gagne / fusion).
+## 🚨 Common errors & recovery
+- **Domain coupled to Supabase** → introduce a repository interface.
+- **Unhandled asynchronous states** (no loading/error) → use `AsyncValue`.
+- **Unreleased realtime subscription** → leak; `dispose`/`autoDispose`.
+- **Unhandled sync conflict** → define the rule (last-write-wins / merge).
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : forme des contrats, cache, pagination, stockage local.
-- **Demande** : stratégie offline complexe à enjeu produit, choix d'un service de sync payant.
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: contract shape, cache, pagination, local storage.
+- **Ask**: complex offline strategy with product stakes, choice of paid sync service.
 
 ## 🤝 Handoff → `05-database-architect`
-Contrats et flux → modèle de données et policies qui les soutiennent.
+Contracts and flows → data model and policies that support them.

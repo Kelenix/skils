@@ -1,34 +1,34 @@
-# Journal de décisions (DECISION_LOG)
+# Decision log (DECISION_LOG)
 
-> ADR léger. Chaque décision structurante prise par Claude **en autonomie** y est consignée :
-> contexte → décision → alternatives écartées → conséquences. Permet de tracer et de contester.
-> Format inspiré des Architecture Decision Records. Le plus récent en haut.
-
----
-
-## ADR-000 — Modèle d'enregistrement
-
-- **Date** : <date>
-- **Statut** : Accepté
-- **Contexte** : Ce fichier établit le format des décisions. À copier pour chaque nouvelle entrée.
-- **Décision** : Utiliser ce gabarit pour toute décision ayant un impact sur l'architecture,
-  les dépendances, la sécurité, le coût ou le comportement produit.
-- **Alternatives écartées** : Documentation ad hoc dispersée — rejetée car non traçable.
-- **Conséquences** : Traçabilité complète ; l'utilisateur peut revenir sur tout choix.
+> Light ADR. Every structural decision made by Claude **autonomously** is recorded here:
+> context → decision → rejected alternatives → consequences. Allows tracking and challenge.
+> Format inspired by Architecture Decision Records. Most recent on top.
 
 ---
 
-<!-- Copier ce bloc pour chaque nouvelle décision :
+## ADR-000 — Recording template
 
-## ADR-NNN — <titre court>
+- **Date**: <date>
+- **Status**: Accepted
+- **Context**: This file establishes the decision format. To be copied for each new entry.
+- **Decision**: Use this template for any decision impacting architecture,
+  dependencies, security, cost or product behavior.
+- **Rejected alternatives**: Scattered ad-hoc documentation — rejected because not traceable.
+- **Consequences**: Full traceability; the user can revisit any choice.
 
-- **Date** :
-- **Statut** : Proposé / Accepté / Remplacé par ADR-XXX
-- **Décideur** : Claude (rôle : <ex. solution-architect>)
-- **Contexte** : <le problème, les contraintes>
-- **Décision** : <ce qui a été choisi>
-- **Alternatives écartées** : <option B — pourquoi non>
-- **Conséquences** : <effets positifs et négatifs, dette éventuelle>
-- **Impact** : technique / financier / métier / sécurité (et niveau)
+---
+
+<!-- Copy this block for each new decision:
+
+## ADR-NNN — <short title>
+
+- **Date**:
+- **Status**: Proposed / Accepted / Replaced by ADR-XXX
+- **Decider**: Claude (role: <e.g. solution-architect>)
+- **Context**: <the problem, the constraints>
+- **Decision**: <what was chosen>
+- **Rejected alternatives**: <option B — why not>
+- **Consequences**: <positive and negative effects, possible debt>
+- **Impact**: technical / financial / business / security (and level)
 
 -->

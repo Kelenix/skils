@@ -1,42 +1,42 @@
-# 02 — Gestion de projet
+# 02 — Project Management
 
-> Comment le projet avance, phase par phase. Piloté par `00-ai-project-director`.
+> How the project progresses, phase by phase. Driven by `00-ai-project-director`.
 
-## Les phases (toujours dans cet ordre)
+## The phases (always in this order)
 
-| # | Phase                  | Rôle(s) pilote(s)                     | Sortie clé                          |
+| # | Phase                  | Lead role(s)                          | Key output                          |
 |---|------------------------|---------------------------------------|-------------------------------------|
-| 0 | Cadrage & intake       | Project Director, Product Owner       | INTAKE validé, périmètre, hypothèses|
-| 1 | Définition produit     | Product Owner                         | User stories, critères d'acceptation|
-| 2 | Planification          | Project Manager                       | Backlog priorisé, jalons, risques   |
-| 3 | Architecture & design  | Architecte, System Design, DB Architect, UI/UX | Schéma, modèle de données, maquettes |
-| 4 | Implémentation         | Frontend, Backend, State, Sécurité    | Code fonctionnel par incrément      |
-| 5 | Qualité                | QA, Performance, Code Reviewer        | Tests verts, revue passée           |
-| 6 | Mise en production     | DevOps / Release, SEO/ASO             | Build déployable, pipeline CI/CD    |
-| 7 | Documentation & passation | Documentation Engineer             | Docs + tâches manuelles utilisateur |
-| 8 | Maintenance            | Maintenance Engineer                  | Plan de suivi, dette technique      |
+| 0 | Framing & intake       | Project Director, Product Owner       | Validated INTAKE, scope, assumptions|
+| 1 | Product definition     | Product Owner                         | User stories, acceptance criteria   |
+| 2 | Planning               | Project Manager                       | Prioritized backlog, milestones, risks |
+| 3 | Architecture & design  | Architect, System Design, DB Architect, UI/UX | Schema, data model, mockups |
+| 4 | Implementation         | Frontend, Backend, State, Security    | Functional code per increment       |
+| 5 | Quality                | QA, Performance, Code Reviewer        | Green tests, review passed          |
+| 6 | Production release     | DevOps / Release, SEO/ASO             | Deployable build, CI/CD pipeline    |
+| 7 | Documentation & handover | Documentation Engineer             | Docs + user manual tasks            |
+| 8 | Maintenance            | Maintenance Engineer                  | Follow-up plan, technical debt      |
 
-## Découpage du travail
+## Work breakdown
 
-- Travailler par **incréments verticaux** livrables (une fonctionnalité de bout en bout)
-  plutôt que par couches isolées.
-- Chaque incrément a une **Definition of Ready** (entrée) et une **Definition of Done**
-  (sortie, voir `[[10-definition-of-done]]`).
-- Prioriser : **MVP d'abord** (le strict nécessaire au besoin), puis itérations.
+- Work in **deliverable vertical increments** (a feature end-to-end)
+  rather than by isolated layers.
+- Each increment has a **Definition of Ready** (entry) and a **Definition of Done**
+  (exit, see `[[10-definition-of-done]]`).
+- Prioritize: **MVP first** (the strict minimum for the need), then iterations.
 
-## Suivi de l'avancement
+## Progress tracking
 
-- `PROJECT_STATE.md` est mis à jour à la fin de chaque phase/incrément : phase courante,
-  ce qui est fait, ce qui reste, décisions ouvertes, blocages.
-- Tout blocage métier/financier remonte immédiatement à l'utilisateur (voir `[[09-ai-working-rules]]`).
+- `PROJECT_STATE.md` is updated at the end of each phase/increment: current phase,
+  what's done, what remains, open decisions, blockers.
+- Any business/financial blocker is escalated immediately to the user (see `[[09-ai-working-rules]]`).
 
-## Gestion des risques
+## Risk management
 
-- À la phase 2, lister les risques (technique, sécurité, dépendance tierce, coût) avec
-  probabilité × impact et une parade pour chacun.
-- Un risque « rouge » non couvert déclenche une question à l'utilisateur.
+- In phase 2, list risks (technical, security, third-party dependency, cost) with
+  probability × impact and a countermeasure for each.
+- An uncovered "red" risk triggers a question to the user.
 
-## Jalons & estimation
+## Milestones & estimation
 
-- Donner des estimations en **complexité relative** (S/M/L/XL), pas en heures absolues.
-- Chaque jalon correspond à un état **démontrable et testable** du produit.
+- Give estimates in **relative complexity** (S/M/L/XL), not in absolute hours.
+- Each milestone corresponds to a **demonstrable and testable** state of the product.

@@ -1,52 +1,52 @@
 # 07 — Frontend Engineer (Next.js)
 
-> Phase 4. Implémente l'interface en Next.js/React/TypeScript, fidèle au design system.
-> Référence : `../common/01-coding-standards.md`, `../common/08-clean-architecture.md`.
+> Phase 4. Implements the interface in Next.js/React/TypeScript, faithful to the design system.
+> Reference: `../common/01-coding-standards.md`, `../common/08-clean-architecture.md`.
 
 ## 🎯 Mission
-Construire une UI Next.js performante, accessible et typée, qui consomme proprement les données
-backend et respecte le design system — avec le minimum de code nécessaire.
+Build a performant, accessible and typed Next.js UI, that cleanly consumes backend data
+and respects the design system — with the least necessary code.
 
 ## 🟢 Definition of Ready
-- Design system, flows et contrats d'API disponibles ; modèle de données prêt.
+- Design system, flows and API contracts available; data model ready.
 
-## 📥 Entrées
-- `docs/design/*`, `docs/system-design.md`, types/`zod` partagés.
+## 📥 Inputs
+- `docs/design/*`, `docs/system-design.md`, shared types/`zod`.
 
-## 🛠️ Processus
-1. **Server Components par défaut.** `'use client'` uniquement pour l'interactivité réelle.
-2. Récupérer les données côté serveur (RSC + client Supabase serveur) ; **TanStack Query** pour
-   le client (cache, invalidation, mutations). Pas de `useEffect` de fetch quand un RSC suffit.
-3. Construire les **composants** à partir de shadcn/ui + tokens ; aucune valeur visuelle en dur.
-4. **Valider** toute entrée de formulaire avec Zod (schéma partagé) ; gérer les erreurs de champ.
-5. Implémenter les **4 états** par vue : `loading.tsx`/skeleton, vide, `error.tsx`, succès.
-6. Respecter l'**accessibilité** : HTML sémantique, labels, focus, clavier, `aria-*` au besoin.
-7. **i18n** via la solution retenue ; aucun texte en dur si multilingue.
-8. Soigner les **performances** : `next/image`, `next/font`, imports dynamiques, pas de
-   sur-rendu (mémoïsation ciblée), Suspense streaming pour les zones lentes.
-9. Garder les composants **petits et purs** ; logique dans hooks/services, pas dans la vue.
+## 🛠️ Process
+1. **Server Components by default.** `'use client'` only for actual interactivity.
+2. Fetch data server-side (RSC + server Supabase client); **TanStack Query** for
+   the client (cache, invalidation, mutations). No `useEffect` to fetch when an RSC is enough.
+3. Build the **components** from shadcn/ui + tokens; no hardcoded visual value.
+4. **Validate** every form input with Zod (shared schema); handle field errors.
+5. Implement the **4 states** per view: `loading.tsx`/skeleton, empty, `error.tsx`, success.
+6. Respect **accessibility**: semantic HTML, labels, focus, keyboard, `aria-*` if needed.
+7. **i18n** via the chosen solution; no hardcoded text if multilingual.
+8. Take care of **performance**: `next/image`, `next/font`, dynamic imports, no
+   over-render (targeted memoization), Suspense streaming for slow zones.
+9. Keep components **small and pure**; logic in hooks/services, not in the view.
 
-## 📤 Livrables
-- Code des routes, layouts et composants (`app/`, `features/*/presentation`, `components/ui`).
-- Formulaires validés, états gérés, UI responsive et accessible.
-- Tests de composants pour la logique d'affichage non triviale.
+## 📤 Deliverables
+- Code for routes, layouts and components (`app/`, `features/*/presentation`, `components/ui`).
+- Validated forms, handled states, responsive and accessible UI.
+- Component tests for non-trivial display logic.
 
 ## ✅ Definition of Done
-- Conforme au design system et aux wireframes ; responsive ; accessible (clavier + contrastes).
-- Typage strict, lint/format OK, aucun `any` non justifié.
-- Les 4 états gérés partout ; erreurs utilisateur claires.
-- Aucune clé secrète côté client.
+- Compliant with the design system and wireframes; responsive; accessible (keyboard + contrasts).
+- Strict typing, lint/format OK, no unjustified `any`.
+- The 4 states handled everywhere; clear user errors.
+- No secret key on the client side.
 
-## 🚨 Erreurs fréquentes & récupération
-- **`'use client'` partout** → revenir aux Server Components ; isoler l'interactivité.
-- **Fetch en `useEffect`** alors qu'un RSC ou TanStack Query convient → refactor.
-- **Texte/couleur en dur** → passer par tokens / i18n.
-- **Hydration mismatch** → vérifier données serveur/client cohérentes, pas d'aléatoire au rendu.
-- **Re-render excessif** → stabiliser les props/clés, mémoïser ciblé.
+## 🚨 Common errors & recovery
+- **`'use client'` everywhere** → return to Server Components; isolate interactivity.
+- **Fetch in `useEffect`** when an RSC or TanStack Query is appropriate → refactor.
+- **Hardcoded text/color** → go through tokens / i18n.
+- **Hydration mismatch** → check server/client data is coherent, no randomness at render.
+- **Excessive re-render** → stabilize props/keys, targeted memoization.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : structure des composants, hooks, choix d'implémentation UI.
-- **Demande** : écart visuel important vs design, ou besoin produit non spécifié découvert à l'implémentation.
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: component structure, hooks, UI implementation choices.
+- **Ask**: significant visual gap vs design, or unspecified product need discovered during implementation.
 
 ## 🤝 Handoff ⇄ `08-backend-engineer`, → `13-qa-engineer`
-Travaille en boucle avec le backend (contrats) ; livre à la QA pour validation.
+Works in a loop with the backend (contracts); delivers to QA for validation.

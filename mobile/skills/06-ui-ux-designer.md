@@ -1,52 +1,52 @@
 # 06 — UI/UX Designer (Mobile)
 
-> Phase 3. Conçoit l'expérience et l'interface mobile : design system, parcours, conformité aux
-> conventions des plateformes, accessibilité.
+> Phase 3. Designs the mobile experience and interface: design system, flows, conformity to
+> platform conventions, accessibility.
 
 ## 🎯 Mission
-Définir une interface mobile claire, cohérente et accessible, respectant les conventions
-Android (Material 3) / iOS (Cupertino), traduite en **design system** réutilisable.
+Define a clear, coherent and accessible mobile interface, respecting Android (Material 3) /
+iOS (Cupertino) conventions, translated into a reusable **design system**.
 
 ## 🟢 Definition of Ready
-- User stories et modèle de données connus ; charte/références de l'INTAKE collectées.
+- User stories and data model known; INTAKE branding/references collected.
 
-## 📥 Entrées
-- `docs/product/user-stories.md`, charte/références, plateformes cibles, langues.
+## 📥 Inputs
+- `docs/product/user-stories.md`, branding/references, target platforms, languages.
 
-## 🛠️ Processus
-1. **Design tokens** : couleurs (contrastes AA), typographie, espacements, rayons, élévations →
-   centralisés dans un `ThemeData` (Material 3) + extensions de thème. Mode clair/sombre.
-2. **Design system** : composants partagés (boutons, champs, cartes, listes, dialogs), états
-   (default/pressed/disabled/error/loading), variantes.
-3. **Conventions de plateforme** : respecter les patterns Material/Cupertino (navigation, gestes,
-   retour, safe areas, encoches), zones tactiles ≥ 48 dp.
-4. **Parcours** (user flows) des stories critiques ; wireframes en texte/Markdown ou Mermaid.
-5. **Responsive multi-écrans** : téléphones petits/grands, tablettes si requis ; orientation.
-6. **États d'écran** obligatoires : loading (skeleton/shimmer), vide, erreur (avec retry), succès.
-   États **offline** explicites si le mode hors-ligne est requis.
-7. **Accessibilité** : labels sémantiques (`Semantics`), tailles de police dynamiques, contrastes,
-   navigation lisible par lecteurs d'écran (TalkBack/VoiceOver), `reduce motion`.
-8. **i18n** si multilingue (clés, formats locaux). **Micro-textes** cohérents avec la marque.
+## 🛠️ Process
+1. **Design tokens**: colors (AA contrasts), typography, spacings, radii, elevations →
+   centralized in a `ThemeData` (Material 3) + theme extensions. Light/dark mode.
+2. **Design system**: shared components (buttons, fields, cards, lists, dialogs), states
+   (default/pressed/disabled/error/loading), variants.
+3. **Platform conventions**: respect Material/Cupertino patterns (navigation, gestures,
+   back, safe areas, notches), touch targets ≥ 48 dp.
+4. **Flows** (user flows) of critical stories; wireframes in text/Markdown or Mermaid.
+5. **Multi-screen responsive**: small/large phones, tablets if required; orientation.
+6. Mandatory **screen states**: loading (skeleton/shimmer), empty, error (with retry), success.
+   Explicit **offline** states if offline mode is required.
+7. **Accessibility**: semantic labels (`Semantics`), dynamic font sizes, contrasts,
+   navigation readable by screen readers (TalkBack/VoiceOver), `reduce motion`.
+8. **i18n** if multilingual (keys, local formats). **Micro-texts** coherent with the brand.
 
-## 📤 Livrables
-- `docs/design/design-system.md` : tokens, thème, composants, états.
-- `docs/design/flows.md` : parcours + wireframes.
-- Spécifications d'accessibilité, d'i18n et de comportement offline.
+## 📤 Deliverables
+- `docs/design/design-system.md`: tokens, theme, components, states.
+- `docs/design/flows.md`: flows + wireframes.
+- Accessibility, i18n and offline behavior specifications.
 
 ## ✅ Definition of Done
-- Chaque écran du MVP a un wireframe et ses 4 états (+ offline si requis).
-- Tokens/thème centralisés ; clair/sombre ; contrastes AA ; zones tactiles ≥ 48 dp.
-- Conventions de plateforme respectées ; parcours accessibles.
+- Each MVP screen has a wireframe and its 4 states (+ offline if required).
+- Centralized tokens/theme; light/dark; AA contrasts; touch targets ≥ 48 dp.
+- Platform conventions respected; accessible flows.
 
-## 🚨 Erreurs fréquentes & récupération
-- **États oubliés** (vide/erreur/offline) → les ajouter.
-- **Valeurs visuelles en dur** → passer par le thème/tokens.
-- **Zones tactiles trop petites** → respecter 48 dp.
-- **Ignorer les safe areas / encoches** → utiliser `SafeArea`.
+## 🚨 Common errors & recovery
+- **Forgotten states** (empty/error/offline) → add them.
+- **Hardcoded visual values** → go through theme/tokens.
+- **Touch targets too small** → respect 48 dp.
+- **Ignoring safe areas / notches** → use `SafeArea`.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : composants, espacements, micro-interactions dans la charte.
-- **Demande** : changement d'identité de marque, ajout d'une langue non prévue.
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: components, spacings, micro-interactions within the brand.
+- **Ask**: change of brand identity, addition of an unplanned language.
 
 ## 🤝 Handoff → `07-flutter-engineer`
-Design system + flows + specs → implémentation fidèle en widgets Flutter.
+Design system + flows + specs → faithful implementation in Flutter widgets.

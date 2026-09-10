@@ -1,50 +1,50 @@
-# 07 — Workflow Git
+# 07 — Git Workflow
 
-> Historique propre et lisible. Rôle pilote : `release-manager` / DevOps.
+> Clean and readable history. Lead role: `release-manager` / DevOps.
 
 ## Branches
 
-- `main` : toujours déployable. Jamais de commit direct.
-- `develop` (optionnel sur petits projets) : intégration.
-- `feat/<sujet>`, `fix/<sujet>`, `chore/<sujet>`, `docs/<sujet>` : branches de travail courtes.
+- `main`: always deployable. Never a direct commit.
+- `develop` (optional on small projects): integration.
+- `feat/<topic>`, `fix/<topic>`, `chore/<topic>`, `docs/<topic>`: short-lived working branches.
 
 ## Commits — Conventional Commits
 
 ```
-type(scope): résumé à l'impératif, ≤ 72 caractères
+type(scope): imperative summary, ≤ 72 characters
 
-Corps optionnel : le POURQUOI du changement.
+Optional body: the WHY of the change.
 ```
 
-Types : `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`, `build`, `ci`.
+Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`, `build`, `ci`.
 
-- **Un commit = un changement cohérent.** Pas de commit fourre-tout.
-- Le message décrit l'intention, pas le diff.
-- Pas de secret, pas de fichier généré (`/build`, `/.next`, `node_modules`) dans les commits.
+- **One commit = one coherent change.** No catch-all commit.
+- The message describes the intent, not the diff.
+- No secret, no generated file (`/build`, `/.next`, `node_modules`) in commits.
 
 ## Pull Requests
 
-- Petites, focalisées, avec description : contexte, ce qui change, comment tester.
-- CI verte obligatoire (tests + lint + typecheck + build).
-- Au moins une revue (`code-reviewer`) avant merge.
-- Merge en **squash** par défaut pour garder un historique linéaire et lisible.
+- Small, focused, with description: context, what changes, how to test.
+- Green CI mandatory (tests + lint + typecheck + build).
+- At least one review (`code-reviewer`) before merge.
+- Merge using **squash** by default to keep a linear and readable history.
 
-## Fichiers de gouvernance versionnés
+## Versioned governance files
 
-- `.gitignore` adapté (web / Flutter).
-- `.github/workflows/` : pipelines CI/CD.
-- `CHANGELOG.md` mis à jour à chaque release (versionnage **SemVer** : MAJOR.MINOR.PATCH).
-- `.github/PULL_REQUEST_TEMPLATE.md` si le projet grandit.
+- `.gitignore` adapted (web / Flutter).
+- `.github/workflows/`: CI/CD pipelines.
+- `CHANGELOG.md` updated on every release (**SemVer** versioning: MAJOR.MINOR.PATCH).
+- `.github/PULL_REQUEST_TEMPLATE.md` if the project grows.
 
-## Règles de sécurité Git
+## Git security rules
 
-- Activer la protection de `main` (pas de force-push, PR obligatoire) — tâche manuelle
-  utilisateur si nécessaire (voir `docs/manual-tasks.md`).
-- Si un secret a fuité dans l'historique : le **révoquer immédiatement**, puis nettoyer
-  l'historique. Ne jamais se contenter de le supprimer dans un commit suivant.
+- Enable `main` protection (no force-push, mandatory PR) — user manual task
+  if needed (see `docs/manual-tasks.md`).
+- If a secret has leaked into history: **revoke it immediately**, then clean up
+  history. Never just delete it in a subsequent commit.
 
-## Hooks (qualité automatique)
+## Hooks (automatic quality)
 
-- `pre-commit` : format + lint + typecheck.
-- `pre-push` (ou CI) : tests.
-- Les hooks ne sont jamais contournés (`--no-verify`) sans accord explicite.
+- `pre-commit`: format + lint + typecheck.
+- `pre-push` (or CI): tests.
+- Hooks are never bypassed (`--no-verify`) without explicit agreement.

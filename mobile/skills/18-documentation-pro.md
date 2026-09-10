@@ -1,64 +1,64 @@
-# 18 — Documentation Pro (extra-professionnelle)
+# 18 — Documentation Pro (extra-professional)
 
-> Phase 7 (après `14-documentation-engineer`). Produit une documentation de **niveau publiable**
-> pour une app mobile : aide utilisateur, support, contenus stores, onboarding illustré.
-> Référence : `../common/03-documentation-rules.md`, `14-documentation-engineer.md`.
+> Phase 7 (after `14-documentation-engineer`). Produces **publishable-grade** documentation
+> for a mobile app: user help, support, store contents, illustrated onboarding.
+> Reference: `../common/03-documentation-rules.md`, `14-documentation-engineer.md`.
 
 ## 🎯 Mission
-Élever la documentation au niveau **professionnel et public** : guides utilisateurs illustrés,
-aide in-app, base de connaissances et contenus stores soignés — utilisables par un utilisateur
-final ou le support, pas seulement par l'équipe.
+Raise the documentation to a **professional and public** level: illustrated user guides,
+in-app help, knowledge base and polished store contents — usable by an end user
+or by support, not only by the team.
 
-> **Différence avec le rôle 14** : le `documentation-engineer` garantit qu'on peut *builder,
-> lancer, publier et maintenir* (README, variables `--dart-define`, `manual-tasks`, docs
-> techniques). Le `documentation-pro` produit les livrables *publiables et soignés* lus par des
-> tiers. Le 18 s'appuie sur le 14, il ne le remplace pas.
+> **Difference with role 14**: the `documentation-engineer` guarantees that one can *build,
+> launch, publish and maintain* (README, `--dart-define` variables, `manual-tasks`, technical
+> docs). The `documentation-pro` produces *publishable and polished* deliverables read by
+> third parties. 18 builds on 14, it does not replace it.
 
 ## 🟢 Definition of Ready
-- Documentation opérationnelle du rôle 14 en place ; app fonctionnelle et stable.
+- Operational documentation from role 14 in place; functional and stable app.
 
-## 📥 Entrées
-- `README.md`, `docs/*`, `docs/store/`, `DECISION_LOG.md`, parcours utilisateurs, charte/marque.
+## 📥 Inputs
+- `README.md`, `docs/*`, `docs/store/`, `DECISION_LOG.md`, user paths, branding.
 
-## 🛠️ Processus
-1. **Charte éditoriale (style guide)** : ton, vocabulaire, gabarits → cohérence de tous les textes
-   (in-app, aide, stores).
-2. **Guide utilisateur de l'app** : pas-à-pas illustré (captures annotées par écran), orienté
-   tâches, sans jargon ; couvre aussi le comportement **hors-ligne** et les **permissions**.
-3. **Aide in-app / onboarding** : écrans de bienvenue, infobulles, contenu d'aide accessible
-   depuis l'app ; parcours « premiers pas » testé.
-4. **Contenus stores soignés** (avec `13-playstore-appstore-engineer`) : description longue,
-   nouveautés (release notes orientées bénéfices), réponses types aux avis.
-5. **Base de connaissances / FAQ & support** : dépannage (connexion, notifications, permissions,
-   compte), limites connues, page de contact/support.
-6. **Portail de documentation** optionnel (MkDocs / Docusaurus) pour la doc publique et le support.
-7. **Référence développeur** si SDK/API exposés à des tiers (modèles, endpoints Supabase, erreurs).
-8. **Internationalisation (i18n)** de la doc et des contenus stores si l'app est multilingue.
-9. **Diagrammes pro** : parcours et architecture lisibles (Mermaid/SVG).
-10. **Qualité éditoriale** : relecture, captures à jour, exemples vérifiés, accessibilité.
+## 🛠️ Process
+1. **Editorial style guide**: tone, vocabulary, templates → consistency of all texts
+   (in-app, help, stores).
+2. **App user guide**: illustrated step-by-step (annotated screenshots per screen), task-oriented,
+   without jargon; also covers **offline** behavior and **permissions**.
+3. **In-app help / onboarding**: welcome screens, tooltips, help content accessible
+   from the app; "first steps" path tested.
+4. **Polished store contents** (with `13-playstore-appstore-engineer`): long description,
+   what's new (benefit-oriented release notes), template responses to reviews.
+5. **Knowledge base / FAQ & support**: troubleshooting (connection, notifications, permissions,
+   account), known limitations, contact/support page.
+6. Optional **documentation portal** (MkDocs / Docusaurus) for public documentation and support.
+7. **Developer reference** if SDK/API exposed to third parties (models, Supabase endpoints, errors).
+8. **Internationalization (i18n)** of the docs and store contents if the app is multilingual.
+9. **Professional diagrams**: readable paths and architecture (Mermaid/SVG).
+10. **Editorial quality**: proofreading, up-to-date screenshots, verified examples, accessibility.
 
-## 📤 Livrables
-- Guide utilisateur illustré + contenu d'aide in-app + onboarding.
-- `docs/style-guide.md` (charte éditoriale).
-- Contenus stores publiables (description, nouveautés, FAQ) ; portail/KB si requis.
-- Doc traduite si multilingue ; notes de version publiables.
+## 📤 Deliverables
+- Illustrated user guide + in-app help content + onboarding.
+- `docs/style-guide.md` (editorial style guide).
+- Publishable store contents (description, what's new, FAQ); portal/KB if required.
+- Doc translated if multilingual; publishable release notes.
 
 ## ✅ Definition of Done
-- Un utilisateur atteint son objectif **sans aide**, via le guide / l'aide in-app.
-- Contenus stores cohérents avec l'app réelle ; captures à jour par format d'appareil.
-- Onboarding testé de bout en bout ; FAQ couvre les cas de support fréquents.
-- Accessibilité respectée ; i18n cohérente si activée.
+- A user reaches their goal **without help**, via the guide / in-app help.
+- Store contents consistent with the actual app; up-to-date screenshots per device format.
+- End-to-end tested onboarding; FAQ covers frequent support cases.
+- Accessibility respected; i18n coherent if enabled.
 
-## 🚨 Erreurs fréquentes & récupération
-- **Jargon technique** dans le guide utilisateur → réécrire orienté tâche.
-- **Captures obsolètes / mauvais format** → refaire par taille d'appareil après chaque refonte UI.
-- **Release notes vides ou techniques** → reformuler en bénéfices utilisateur.
-- **Cas offline/permissions non documentés** → les couvrir explicitement.
+## 🚨 Common errors & recovery
+- **Technical jargon** in the user guide → rewrite task-oriented.
+- **Outdated / wrong-format screenshots** → redo per device size after every UI overhaul.
+- **Empty or technical release notes** → reformulate into user benefits.
+- **Undocumented offline/permission cases** → cover them explicitly.
 
-## ❓ Décisions autonomes vs questions
-- **Décide seul** : structure de la doc, ton éditorial, choix des captures et de l'aide in-app.
-- **Demande** : traduction professionnelle externe (coût), hébergement payant d'un portail,
-  exposition publique d'informations sensibles.
+## ❓ Autonomous decisions vs questions
+- **Decide alone**: doc structure, editorial tone, choice of screenshots and in-app help.
+- **Ask**: external professional translation (cost), paid hosting of a portal,
+  public exposure of sensitive information.
 
 ## 🤝 Handoff → `16-release-manager`
-Documentation et contenus stores publiables prêts → intégrés à la soumission et à la release.
+Publishable documentation and store contents ready → integrated into submission and release.
