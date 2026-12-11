@@ -1,27 +1,33 @@
-# AI Delivery Team — Système de Skills pour Claude
+# AI Delivery Team - Système de Skills pour Claude
 
 Ce dépôt fournit à Claude une **équipe complète de rôles experts** (architecte, dev senior,
 UI/UX, chef de projet, cybersécurité, QA, DevOps, SEO/ASO, etc.) pour transformer un
 **cahier des charges** en **produit fini, prêt à l'exécution**.
 
-Il existe deux pistes indépendantes qui partagent un socle commun :
+Il existe trois pistes indépendantes qui partagent un socle commun :
 
 ```
 skils/
-├── README.md                ← ce fichier
-├── common/                  ← règles partagées (web + mobile)
-├── web/                     ← Next.js + Supabase + Vercel + GitHub
-│   ├── SKILL.md             ← point d'entrée (skill auto-déclenché)
-│   ├── skills/00..18        ← rôles experts (le « cerveau » du skill)
-│   └── templates/           ← MODÈLES à copier dans ton projet :
-│       ├── CLAUDE.md            (config projet → racine du projet)
-│       ├── INTAKE.md           (cahier des charges → racine du projet)
+├── README.md                <- ce fichier
+├── common/                  <- règles partagées (web + mobile + desktop)
+├── agents/                  <- sous-agents Claude Code (eclaireur, executant, verificateur, expert)
+├── scripts/                 <- création de projet et installation
+├── web/                     <- Next.js + Supabase + Vercel + GitHub
+│   ├── SKILL.md             <- point d'entrée (skill auto-déclenché)
+│   ├── skills/00..18        <- rôles experts (le « cerveau » du skill)
+│   └── templates/           <- MODÈLES à copier dans ton projet :
+│       ├── CLAUDE.md            (config projet -> racine du projet)
+│       ├── INTAKE.md           (cahier des charges -> racine du projet)
 │       ├── PROJECT_STATE.md    (suivi, rempli par Claude)
 │       └── DECISION_LOG.md     (décisions, rempli par Claude)
-└── mobile/                  ← Flutter + Riverpod + Supabase
+├── mobile/                  <- Flutter + Riverpod + Supabase
+│   ├── SKILL.md
+│   ├── skills/00..18
+│   └── templates/           <- mêmes modèles (CLAUDE.md, INTAKE.md, …)
+└── desktop/                 <- Flutter Windows + Riverpod + Drift/SQLite (local-first)
     ├── SKILL.md
     ├── skills/00..18
-    └── templates/           ← mêmes modèles (CLAUDE.md, INTAKE.md, …)
+    └── templates/           <- mêmes modèles (CLAUDE.md, INTAKE.md, …)
 ```
 
 > **Templates = modèles vierges** : ils restent ici. Pour un vrai projet, tu en fais des
@@ -30,21 +36,26 @@ skils/
 ## Comment ça marche
 
 1. **Tu décris ton projet** dans `templates/INTAKE.md` (copié à la racine de ton projet).
-2. **Claude lit le `SKILL.md`** correspondant (web ou mobile). C'est l'orchestrateur.
-3. L'orchestrateur (`00-ai-project-director`) **génère un plan de réalisation** : qui fait
-   quoi, par où commencer/finir, et active les rôles **phase par phase**.
+2. **Claude lit le `SKILL.md`** correspondant (web, mobile ou desktop). C'est l'orchestrateur.
+3. L'orchestrateur (`00-ai-project-director`) **calibre le projet** (EXPRESS, STANDARD ou
+   COMPLET), puis **génère un plan de réalisation** : qui fait quoi, par où commencer/finir,
+   et active les rôles **phase par phase**.
 4. À chaque phase, Claude **charge uniquement le fichier de rôle utile** (chargement
-   progressif) — il ne lit pas tout d'un coup, pour rester précis et économe en contexte.
+   progressif) : il ne lit pas tout d'un coup, pour rester précis et économe en contexte.
 5. Claude **prend toutes les décisions raisonnables** seul, les **consigne** dans
    `DECISION_LOG.md`, et **ne pose une question** que si l'impact est métier, financier ou
    fonctionnel important (voir `common/09-ai-working-rules.md`).
-6. L'avancement est suivi dans `PROJECT_STATE.md` → le travail est **reprenable** à tout
-   moment, même dans une nouvelle session.
+6. L'avancement est suivi **en direct** dans `PROJECT_STATE.md` (état, diagramme des phases,
+   lots en cours) : tu vois où en est le projet en ouvrant ce fichier, et le travail est
+   **reprenable** à tout moment, même dans une nouvelle session.
+7. Les lots indépendants partent vers des **sous-agents**, chacun sur le plus petit modèle qui
+   convient. Fable n'est jamais choisi automatiquement : toi seul le sélectionnes.
 
 ## Démarrage rapide
 
 ```powershell
 # 1. Depuis le dossier skils, initialiser un nouveau projet :
+#    (Platform : web | mobile | desktop)
 .\scripts\new-project.ps1 -Platform web -Path "C:\chemin\vers\mon-projet"
 # 2. Remplir INTAKE.md (ton cahier des charges) dans le projet créé.
 # 3. Dans Claude Code : « Lis INTAKE.md et lance le projet selon le skill. »
@@ -54,23 +65,87 @@ skils/
 
 ## Stack par défaut (modifiable dans l'INTAKE)
 
-| Couche            | Web                                  | Mobile                          |
-|-------------------|--------------------------------------|---------------------------------|
-| Langage           | TypeScript                           | Dart                            |
-| Framework         | Next.js (App Router)                 | Flutter                         |
-| État              | React Server Components + TanStack Query | Riverpod                    |
-| Backend / BaaS    | Supabase (Postgres, Auth, Storage)   | Supabase                        |
-| Validation        | Zod                                  | freezed + validators            |
-| UI                | Tailwind CSS + shadcn/ui             | Material 3 + design system maison |
-| Tests             | Vitest + Playwright                  | flutter_test + integration_test |
-| CI/CD             | GitHub Actions + Vercel              | GitHub Actions + Fastlane       |
+| Couche            | Web                                  | Mobile                          | Desktop (Windows)                     |
+|-------------------|--------------------------------------|---------------------------------|---------------------------------------|
+| Langage           | TypeScript                           | Dart                            | Dart                                  |
+| Framework         | Next.js (App Router)                 | Flutter                         | Flutter (desktop Windows)             |
+| État              | Server Components + Server Actions (TanStack Query à la demande) | Riverpod | Riverpod                    |
+| Données / BaaS    | Supabase (Postgres, Auth, Storage)   | Supabase                        | Drift/SQLite local (Supabase si cloud)|
+| Validation        | Zod                                  | freezed + validators            | freezed + validators                  |
+| UI                | Tailwind CSS + shadcn/ui             | Material 3 + design system maison | Material 3 + window_manager / intégration OS |
+| Tests             | Vitest + Playwright                  | flutter_test + integration_test | flutter_test + integration_test       |
+| CI/CD & livraison | GitHub Actions + Vercel              | GitHub Actions + Fastlane       | GitHub Actions + MSIX / installeur signé |
 
-> Claude peut proposer une autre techno si le cahier des charges le justifie — il documente
+> Claude peut proposer une autre techno si le cahier des charges le justifie : il documente
 > alors le choix dans `DECISION_LOG.md`.
+>
+> Ce tableau donne les choix par défaut, pas une liste d'installation. Au démarrage, seul le
+> **socle** est installé (framework, langage, outillage de qualité, CI). Chaque autre brique
+> attend son déclencheur, décrit dans `skills/03-*-architect.md`, et s'installe dans sa version
+> stable du moment (`common/12-dependency-policy.md`).
+
+## Réglages par défaut
+
+| Réglage | Ce que fait Claude | Règle |
+|---|---|---|
+| Vitesse | Calibre le projet, livre d'abord un squelette qui tourne de bout en bout, annonce les tâches manuelles dès le plan, parallélise seulement si l'outil le permet | `common/11-delivery-speed.md` |
+| Dépendances | Installe le socle, puis chaque paquet au moment où une exigence le demande, en version stable vérifiée au registre | `common/12-dependency-policy.md` |
+| Finition | Écarte les tics d'IA dans tout ce que le projet produit (interface, contenus, e-mails, textes de référencement, code, doc) : tiret long, flèches et guillemets typographiques, emojis décoratifs, dégradé violet, thème d'origine du kit, slogans passe-partout | `common/13-anti-ai-slop.md` |
+| Suivi | Met à jour `PROJECT_STATE.md` à chaque lot démarré, terminé ou bloqué, avec un diagramme des phases ; garde journaux et comptes rendus courts | `common/14-live-tracking.md` |
+| Sous-agents et modèles | Confie les lots à quatre sous-agents, chacun sur son modèle (`haiku`, `sonnet`, `opus`) ; ne choisit jamais Fable à ta place | `common/15-delegation-and-models.md` |
+
+> Le profil du projet et la documentation publiable se règlent dans l'INTAKE (section
+> "Préférences de décision"). Les repères de versions de `common/12-dependency-policy.md` sont
+> datés : à rafraîchir quand l'écosystème bouge.
+
+## Suivi, sous-agents et modèles
+
+**Suivre le projet.** Ouvre `PROJECT_STATE.md` à la racine du projet : un diagramme des phases
+(vert fait, jaune en cours, rouge bloqué, gris à faire), le tableau des phases, le backlog et
+les lots en cours avec l'agent et le modèle qui les traitent. Claude le met à jour à chaque lot
+démarré, terminé ou bloqué. Le diagramme est en Mermaid : il s'affiche sur GitHub et dans un
+aperçu Markdown qui prend Mermaid en charge ; sinon le tableau placé juste dessous dit la même
+chose. Journaux et comptes rendus tiennent en quelques lignes : ce qui a changé, la preuve, la
+suite (`common/14-live-tracking.md`).
+
+**Sous-agents.** Le script installe quatre fiches dans `.claude/agents/` du projet. Claude leur
+confie les lots selon la taille du projet et la difficulté de la tâche
+(`common/15-delegation-and-models.md`) :
+
+| Agent | Modèle | Rôle |
+|---|---|---|
+| `eclaireur` | `haiku` | Chercher, lire, résumer. Ne modifie rien |
+| `executant` | `sonnet` | Réaliser un lot borné et le vérifier |
+| `verificateur` | `sonnet` | Passer lint, types, tests, build et scans de finition. Ne modifie rien |
+| `expert` | `opus` | Architecture, sécurité, bug qui résiste, revue d'un lot risqué |
+
+**Fable reste ton choix.** Aucune fiche, aucun réglage et aucun appel ne nomme Fable. Pour
+l'utiliser, tu le sélectionnes toi-même avec `/model fable` : seule ta session principale
+tourne alors dessus, le travail délégué reste sur `haiku`, `sonnet` ou `opus`. Ce qui le
+garantit, du plus solide au moins solide :
+
+1. chaque fiche porte un modèle explicite, jamais `inherit` ;
+2. `.claude/settings.json` fixe `CLAUDE_CODE_SUBAGENT_MODEL` à `sonnet` pour un sous-agent
+   lancé sans modèle, et désactive les deux agents intégrés qui reprennent toujours le modèle
+   de la session : le fork (copie de la conversation) et l'agent de plan. Retire ces deux
+   lignes de `permissions.deny` si tu veux les retrouver ;
+3. la règle 15 interdit à Claude de passer Fable à un sous-agent et lui demande un modèle
+   explicite pour l'agent d'exploration intégré. Ce dernier point est une consigne, pas un
+   blocage technique.
+
+Pour ta session principale, `/model opusplan` donne une bascule automatique sans Fable : Opus
+en mode plan, Sonnet à l'exécution.
+
+**Projet déjà créé.** Relance `.\scripts\new-project.ps1` avec la même plateforme et le même
+chemin, sans `-Force` : les skills et les fiches d'agents sont mis à jour ; `CLAUDE.md`,
+`INTAKE.md` et un `settings.json` existant sont conservés (le script affiche alors les réglages
+à y ajouter). Recopie ensuite dans ton `CLAUDE.md` les lignes "Suivi en direct" et "Sous-agents
+et modèles" et la section "Compact instructions" du modèle `templates/CLAUDE.md`. À la session
+suivante, Claude ajoute le diagramme à ton `PROJECT_STATE.md` et condense son journal.
 
 ## Principe directeur
 
-> **Livrer un produit fini, propre, scalable et sécurisé — avec le moins de code nécessaire,
+> **Livrer un produit fini, propre, scalable et sécurisé, avec le moins de code nécessaire,
 > jamais le moins de code possible.** Lisibilité et simplicité priment sur la concision brute.
 
 ---
@@ -80,7 +155,7 @@ skils/
 À chaque nouveau projet, tu installes les skills dans le projet, puis tu remplis ton cahier
 des charges. Deux méthodes : automatique (recommandée) ou manuelle.
 
-### Méthode A — automatique (script)
+### Méthode A - automatique (script)
 
 Depuis le dossier `skils`, lance le script avec la plateforme et le dossier cible :
 
@@ -90,33 +165,52 @@ Depuis le dossier `skils`, lance le script avec la plateforme et le dossier cibl
 
 # Application MOBILE
 .\scripts\new-project.ps1 -Platform mobile -Path "C:\Users\LionelDJOUAKA\Documents\SVILUPPO\mon-app"
+
+# Logiciel DESKTOP (Windows)
+.\scripts\new-project.ps1 -Platform desktop -Path "C:\Users\LionelDJOUAKA\Documents\SVILUPPO\mon-logiciel"
 ```
 
-Le script crée le dossier du projet, copie `common/` + la bonne plateforme dans
-`.claude/skills/`, et dépose `CLAUDE.md` + `INTAKE.md` à la racine. (Option `-Force` pour
-écraser un `CLAUDE.md`/`INTAKE.md` existant.)
+Le script crée le dossier du projet, copie `common/` + la bonne plateforme (`web`, `mobile` ou
+`desktop`) dans `.claude/skills/`, et dépose `CLAUDE.md` + `INTAKE.md` à la racine. (Option
+`-Force` pour écraser un `CLAUDE.md`/`INTAKE.md` existant.) Il installe aussi les sous-agents
+dans `.claude/agents/` et crée `.claude/settings.json` s'il n'existe pas.
 
-### Méthode B — manuelle
+### Méthode B - manuelle
 
 ```powershell
 $skills = "C:\Users\LionelDJOUAKA\Documents\SVILUPPO\skils"
 $proj   = "C:\chemin\vers\mon-projet"           # ton nouveau projet
 New-Item -ItemType Directory -Force "$proj\.claude\skills" | Out-Null
 Copy-Item "$skills\common" "$proj\.claude\skills\" -Recurse -Force
-Copy-Item "$skills\web"    "$proj\.claude\skills\" -Recurse -Force   # ou \mobile
-Copy-Item "$skills\web\templates\CLAUDE.md" "$proj\CLAUDE.md" -Force # ou \mobile\
-Copy-Item "$skills\web\templates\INTAKE.md" "$proj\INTAKE.md" -Force # ou \mobile\
+Copy-Item "$skills\web"    "$proj\.claude\skills\" -Recurse -Force   # ou \mobile ou \desktop
+Copy-Item "$skills\web\templates\CLAUDE.md" "$proj\CLAUDE.md" -Force # ou \mobile\ ou \desktop\
+Copy-Item "$skills\web\templates\INTAKE.md" "$proj\INTAKE.md" -Force # ou \mobile\ ou \desktop\
+New-Item -ItemType Directory -Force "$proj\.claude\agents" | Out-Null
+Copy-Item "$skills\agents\*.md" "$proj\.claude\agents\" -Force       # sous-agents Claude Code
+```
+
+Crée aussi `.claude/settings.json` avec les réglages des sous-agents (la méthode A le fait pour
+toi ; si le fichier existe déjà, ajoutes-y ces deux blocs) :
+
+```json
+{
+  "env": { "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet" },
+  "permissions": { "deny": ["Agent(fork)", "Agent(Plan)"] }
+}
 ```
 
 ### Ce que tu obtiens
 
 ```
 mon-projet/
-├── .claude/skills/
-│   ├── common/      ← règles partagées
-│   └── web/         ← la plateforme choisie (web OU mobile)
-├── CLAUDE.md        ← config projet (lue automatiquement par Claude)
-└── INTAKE.md        ← À REMPLIR avec ton cahier des charges
+├── .claude/
+│   ├── skills/
+│   │   ├── common/      <- règles partagées
+│   │   └── web/         <- la plateforme choisie (web OU mobile OU desktop)
+│   ├── agents/          <- sous-agents : eclaireur, executant, verificateur, expert
+│   └── settings.json    <- réglages des sous-agents (créé s'il manque)
+├── CLAUDE.md            <- config projet (lue automatiquement par Claude)
+└── INTAKE.md            <- À REMPLIR avec ton cahier des charges
 ```
 
 > `PROJECT_STATE.md` et `DECISION_LOG.md` ne sont pas copiés : **Claude les crée tout seul**
@@ -131,3 +225,19 @@ mon-projet/
 Claude lit alors `CLAUDE.md` + le skill, reformule le besoin, propose un plan, puis exécute
 phase par phase. Par défaut il présente le plan et attend ton feu vert
 (`PLAN_PUIS_VALIDATION`) ; écris `AUTONOME` dans `CLAUDE.md` si tu veux qu'il enchaîne seul.
+
+## SaaS Factory et Codex
+
+Le dossier [`saas-factory/`](saas-factory/README.md) complète les skills existants avec un suivi de projet plus poussé : validation du périmètre, tâches et preuves QA, actions manuelles, reprise, et livraison configurable vers GitHub Actions/VPS Hostinger. Il réutilise les rôles de `web/skills/` et `common/` au lieu de les dupliquer.
+
+Depuis PowerShell, installe-le dans un dépôt SaaS avec :
+
+```powershell
+.\scripts\install-saas-factory.ps1 -Path 'C:\chemin\vers\mon-saas'
+```
+
+Dans Codex, demande ensuite : `$saas-factory Démarre le projet depuis <chemin-vers-le-cahier-des-charges>.` L'installation et les instructions sont décrites dans `saas-factory/README.md`.
+
+
+DevStation
+Kelenix - Manage your projects, simply

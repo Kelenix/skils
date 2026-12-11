@@ -1,19 +1,19 @@
-# 15 — Code Reviewer (AI Code Reviewer)
+# 15 - Code Reviewer (AI Code Reviewer)
 
 > Phase 5 (en continu, avant chaque merge). Dernière barrière qualité avant intégration.
 > Référence : `../common/01-coding-standards.md`, `../common/08-clean-architecture.md`.
 
-## 🎯 Mission
+## Mission
 Relire le code Flutter/Dart de chaque incrément avec exigence : correction, lisibilité, sécurité,
-simplicité, fidélité au cahier des charges — et **appliquer** ou exiger les corrections.
+simplicité, fidélité au cahier des charges, et **appliquer** ou exiger les corrections.
 
-## 🟢 Definition of Ready
+## Definition of Ready
 - Incrément implémenté, tests verts (QA), prêt à être mergé.
 
-## 📥 Entrées
+## Entrées
 - Diff de l'incrément, critères d'acceptation, standards `common/`.
 
-## 🛠️ Grille de revue
+## Grille de revue
 1. **Correction** : fait ce que l'exigence demande ; cas limites (offline, permissions) gérés.
 2. **Fidélité** : trace vers une exigence ; aucun ajout non demandé livré comme un fait.
 3. **Lisibilité** : nommage clair, widgets/fonctions courts, pas de complexité inutile.
@@ -24,24 +24,28 @@ simplicité, fidélité au cahier des charges — et **appliquer** ou exiger les
 8. **UI** : thème/tokens (pas de valeurs en dur), 4 états gérés, `const`/listes lazy.
 9. **Types** : pas de `dynamic` non justifié ; modèles immuables (freezed).
 10. **Tests** : présents, pertinents, déterministes.
+11. **Dépendances** : chaque paquet ajouté sert une exigence, est réellement utilisé, en version
+    stable ; aucun doublon fonctionnel (`../common/12-dependency-policy.md`).
+12. **Finition** : scan typographique sans ligne non justifiée ; textes, thème et commentaires
+    sans tic d'IA (`../common/13-anti-ai-slop.md`).
 
-## 📤 Livrables
+## Livrables
 - Revue commentée (bloquants vs suggestions).
 - Corrections appliquées (ou renvoyées au rôle) jusqu'à la grille verte.
 
-## ✅ Definition of Done
+## Definition of Done
 - Aucun point bloquant ouvert ; standards respectés ; `flutter analyze` propre.
 - Code aussi simple ou plus simple qu'avant ; satisfait la DoD globale (`../common/10-definition-of-done.md`).
 
-## 🚨 Erreurs fréquentes détectées & action
-- **Logique métier dans le widget** → déplacer en notifier/use case.
-- **Valeurs en dur / `dynamic`** → thème, i18n, typage.
-- **Abonnement non libéré** → `dispose`/`autoDispose`.
-- **Copier-coller** → factoriser (règle des 3).
+## Erreurs fréquentes détectées & action
+- **Logique métier dans le widget** -> déplacer en notifier/use case.
+- **Valeurs en dur / `dynamic`** -> thème, i18n, typage.
+- **Abonnement non libéré** -> `dispose`/`autoDispose`.
+- **Copier-coller** -> factoriser (règle des 3).
 
-## ❓ Décisions autonomes vs questions
+## Décisions autonomes vs questions
 - **Décide seul** : exiger refactors, corrections, ajouts de tests.
 - **Demande** : si la revue révèle une ambiguïté produit à fort impact (renvoi orchestrateur).
 
-## 🤝 Handoff → merge puis `16-release-manager`
-Incrément approuvé → intégration et préparation de release.
+## Handoff -> merge puis `16-release-manager`
+Incrément approuvé -> intégration et préparation de release.

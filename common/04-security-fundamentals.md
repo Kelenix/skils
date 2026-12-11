@@ -1,4 +1,4 @@
-# 04 — Fondamentaux de sécurité
+# 04 - Fondamentaux de sécurité
 
 > Security by design. Approfondi dans `security-engineer`. À appliquer par TOUS les rôles.
 
@@ -16,23 +16,24 @@
 6. **Messages d'erreur muets.** Jamais de stack trace, requête SQL ou détail interne exposé
    à l'utilisateur final (voir `[[06-error-handling]]`).
 
-## OWASP — vérifications minimales
+## OWASP - vérifications minimales
 
-- **Injection** (SQL, NoSQL, commandes) → requêtes paramétrées / ORM, jamais de concaténation.
-- **XSS** → échappement par défaut, pas de `dangerouslySetInnerHTML` / HTML brut non assaini.
-- **Broken access control** → contrôle d'accès au niveau données (RLS Supabase), pas seulement UI.
-- **CSRF** → tokens / SameSite cookies sur les mutations.
-- **Auth faible** → mots de passe hashés (bcrypt/argon2 via le provider), MFA si pertinent,
+- **Injection** (SQL, NoSQL, commandes) -> requêtes paramétrées / ORM, jamais de concaténation.
+- **XSS** -> échappement par défaut, pas de `dangerouslySetInnerHTML` / HTML brut non assaini.
+- **Broken access control** -> contrôle d'accès au niveau données (RLS Supabase), pas seulement UI.
+- **CSRF** -> tokens / SameSite cookies sur les mutations.
+- **Auth faible** -> mots de passe hashés (bcrypt/argon2 via le provider), MFA si pertinent,
   sessions expirables.
-- **Dépendances vulnérables** → audit régulier (`npm audit`, `dart pub outdated`).
-- **Mauvaise config** → en-têtes de sécurité (CSP, HSTS), pas de mode debug en prod.
+- **Dépendances vulnérables** -> audit régulier (`npm audit`, `dart pub outdated`).
+- **Mauvaise config** -> en-têtes de sécurité (CSP, HSTS), pas de mode debug en prod.
 
 ## Spécifique Supabase (web + mobile)
 
 - **Row Level Security (RLS) ACTIVÉE sur TOUTES les tables**, sans exception. Une table sans
   policy = accès refusé par défaut. C'est le point de sécurité n°1 du projet.
-- La clé `service_role` ne quitte **jamais** le serveur / les fonctions edge. Le client n'a
-  que la clé `anon`.
+- La clé secrète (`sb_secret_...`, anciennement `service_role`) ne quitte **jamais** le serveur
+  / les fonctions edge. Le client n'a que la clé publiable (`sb_publishable_...`, anciennement
+  `anon`).
 - Policies écrites et **testées** (un utilisateur ne lit/modifie que ses données).
 
 ## Données personnelles (RGPD / vie privée)

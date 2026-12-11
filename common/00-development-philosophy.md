@@ -1,4 +1,4 @@
-# 00 — Philosophie de développement
+# 00 - Philosophie de développement
 
 > Socle commun web + mobile. Lu par tous les rôles. Référence : `[[09-ai-working-rules]]`.
 
@@ -41,3 +41,12 @@ Chaque livraison doit pouvoir être installée, lancée et utilisée.
 - Copier-coller au lieu de factoriser.
 - Désactiver des règles de lint/type sans justification écrite.
 - Stocker un secret en clair dans le code ou le dépôt.
+- Ajouter une dépendance sans besoin tracé, ou fixer une version de mémoire sans la vérifier
+  (voir `[[12-dependency-policy]]`).
+- Livrer une interface, un texte ou un code qui se reconnaît comme généré : tirets longs,
+  emojis décoratifs, palette et slogans par défaut (voir `[[13-anti-ai-slop]]`).
+- Ajouter de la cérémonie qui ne sert pas le projet (voir `[[11-delivery-speed]]`).
+- Remplir les fichiers de suivi de récit et de sorties de commandes, au lieu de l'état et de la
+  preuve (voir `[[14-live-tracking]]`).
+- Laisser un sous-agent prendre par défaut le modèle de la session, ou choisir Fable à la place
+  de l'utilisateur (voir `[[15-delegation-and-models]]`).

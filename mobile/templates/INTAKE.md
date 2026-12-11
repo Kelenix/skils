@@ -1,4 +1,4 @@
-# Cahier des charges (INTAKE) — Application Mobile
+# Cahier des charges (INTAKE) - Application Mobile
 
 > Remplis ce fichier le plus complètement possible. Les champs vides seront comblés par des
 > **hypothèses raisonnables** que Claude documentera. Plus c'est précis, moins il y aura de
@@ -44,6 +44,7 @@
 - **Charte existante ?** (couleurs, logo, police) :
 - **Style** : Material / Cupertino / sur-mesure :
 - **Références / apps que tu aimes** :
+- **À éviter** (styles, couleurs, formulations que tu ne veux pas voir) :
 - **Langues** :
 
 ## 8. Contraintes techniques
@@ -60,6 +61,8 @@
 ## 10. Préférences de décision
 - Sur les choix sans impact fort, Claude décide seul : **OUI / NON** (défaut : OUI).
 - Sujets sur lesquels tu veux **absolument** être consulté :
+- **Profil du projet** : EXPRESS / STANDARD / COMPLET (défaut : choisi par Claude selon la taille).
+- **Documentation publiable** (portail, guide illustré) : OUI / NON (défaut : NON).
 
 ## 11. Existant
 - **Dépôt / code existant ?** :

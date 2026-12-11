@@ -1,4 +1,4 @@
-# 08 — Architecture propre & scalable
+# 08 - Architecture propre & scalable
 
 > Comment organiser le code pour qu'il reste compréhensible et évolutif. Référence : `[[01-coding-standards]]`.
 
@@ -53,5 +53,5 @@ src/
 
 - Pagination par défaut sur toute liste pouvant grandir.
 - Pas de requête N+1 ; charger ce qui est affiché, paresseusement le reste.
-- Points d'extension prévus là où le besoin évoluera probablement — sans construire pour
+- Points d'extension prévus là où le besoin évoluera probablement, sans construire pour
   des besoins hypothétiques (YAGNI).

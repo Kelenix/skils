@@ -1,12 +1,14 @@
 # Journal de décisions (DECISION_LOG)
 
 > ADR léger. Chaque décision structurante prise par Claude **en autonomie** y est consignée :
-> contexte → décision → alternatives écartées → conséquences. Permet de tracer et de contester.
+> contexte -> décision -> alternatives écartées -> conséquences. Permet de tracer et de contester.
 > Format inspiré des Architecture Decision Records. Le plus récent en haut.
+> Une ligne par champ, deux au plus. Seules les décisions structurantes s'écrivent ici ; un
+> détail se lit dans le code et dans le commit (`.claude/skills/common/14-live-tracking.md`).
 
 ---
 
-## ADR-001 — Gestion d'état : Riverpod
+## ADR-001 - Gestion d'état : Riverpod
 
 - **Date** : <date>
 - **Statut** : Accepté
@@ -21,7 +23,7 @@
 
 ---
 
-## ADR-000 — Modèle d'enregistrement
+## ADR-000 - Modèle d'enregistrement
 
 - **Date** : <date>
 - **Statut** : Accepté
@@ -34,7 +36,7 @@
 
 <!-- Copier ce bloc pour chaque nouvelle décision :
 
-## ADR-NNN — <titre court>
+## ADR-NNN - <titre court>
 
 - **Date** :
 - **Statut** : Proposé / Accepté / Remplacé par ADR-XXX

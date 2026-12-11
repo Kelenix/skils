@@ -1,4 +1,4 @@
-# 05 — Règles de test
+# 05 - Règles de test
 
 > Tester à hauteur du risque. Rôle pilote : `qa-engineer`. Référence : `[[10-definition-of-done]]`.
 
@@ -11,7 +11,7 @@
 ```
 
 - **Unitaires** : logique pure, fonctions de service, validations, calculs. Rapides, isolés.
-- **Intégration** : interaction entre couches (API ↔ DB, repository ↔ Supabase, navigation).
+- **Intégration** : interaction entre couches (API <-> DB, repository <-> Supabase, navigation).
 - **E2E** : parcours utilisateur critiques uniquement (inscription, paiement, action clé).
 
 ## Quoi tester en priorité (par le risque)
@@ -23,7 +23,7 @@
 
 ## Ce qu'on ne teste pas
 
-- Le code tiers (framework, lib) — on teste *notre* usage, pas la lib.
+- Le code tiers (framework, lib) : on teste *notre* usage, pas la lib.
 - Les getters/setters triviaux sans logique.
 
 ## Règles de qualité des tests

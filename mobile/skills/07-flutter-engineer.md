@@ -1,19 +1,19 @@
-# 07 — Flutter Engineer
+# 07 - Flutter Engineer
 
 > Phase 4. Implémente l'UI et la logique de présentation en Flutter/Dart, fidèle au design system.
 > Référence : `../common/01-coding-standards.md`, `../common/08-clean-architecture.md`.
 
-## 🎯 Mission
+## Mission
 Construire une UI Flutter performante, accessible et typée, qui consomme proprement l'état
-(Riverpod) et les données (Supabase), respecte le design system — avec le minimum de code nécessaire.
+(Riverpod) et les données (Supabase), respecte le design system, avec le minimum de code nécessaire.
 
-## 🟢 Definition of Ready
+## Definition of Ready
 - Design system, flows, contrats de repositories et modèle de données disponibles.
 
-## 📥 Entrées
+## Entrées
 - `docs/design/*`, `docs/system-design.md`, thème, modèles freezed.
 
-## 🛠️ Processus
+## Processus
 1. **Widgets petits et composables.** Préférer `StatelessWidget` + Riverpod à `StatefulWidget`.
    Pas de logique métier dans les widgets (elle vit dans les notifiers/use cases).
 2. **Consommer l'état** via `ConsumerWidget`/`ref.watch` ; afficher les 3 branches d'`AsyncValue`
@@ -28,28 +28,33 @@ Construire une UI Flutter performante, accessible et typée, qui consomme propre
 9. **Performance UI** : `const` partout où possible, `ListView.builder` pour les listes,
    images mises en cache et dimensionnées, éviter les rebuilds inutiles (sélecteurs Riverpod).
 10. **i18n** via `flutter_localizations`/`intl` si multilingue ; pas de texte en dur.
+11. **Dépendances** : un paquet ou un plugin ne s'ajoute (`flutter pub add`) que lorsqu'un écran
+    en a besoin, après la porte de `../common/12-dependency-policy.md`. Suivre les conventions
+    de la version de Flutter installée (imports Material, API dépréciées), pas un souvenir.
+12. **Finition** : appliquer `../common/13-anti-ai-slop.md` (thème issu de la direction
+    visuelle, jamais `Colors.blue` ni la graine par défaut) et regarder le rendu réel.
 
-## 📤 Livrables
+## Livrables
 - Écrans, widgets, navigation, formulaires (`features/*/presentation`, `routing/`, `shared/`).
 - Intégration des capacités natives avec permissions gérées.
 - Widget tests pour la logique d'affichage non triviale.
 
-## ✅ Definition of Done
+## Definition of Done
 - Conforme au design system et aux wireframes ; responsive ; clair/sombre.
 - `flutter analyze` sans erreur ni warning non justifié ; pas de `dynamic` non motivé.
 - Les états gérés partout (+offline si requis) ; permissions gérées proprement.
 - Aucun secret en dur ; aucune logique métier dans la vue.
 
-## 🚨 Erreurs fréquentes & récupération
-- **Logique dans le widget** → déplacer en notifier/use case.
-- **Couleur/texte en dur** → thème / i18n.
-- **`ListView` non lazy** → `ListView.builder`.
-- **Rebuild excessif** → `select`, `const`, granularité des providers.
-- **Permission refusée non gérée** → état dédié + accès aux réglages.
+## Erreurs fréquentes & récupération
+- **Logique dans le widget** -> déplacer en notifier/use case.
+- **Couleur/texte en dur** -> thème / i18n.
+- **`ListView` non lazy** -> `ListView.builder`.
+- **Rebuild excessif** -> `select`, `const`, granularité des providers.
+- **Permission refusée non gérée** -> état dédié + accès aux réglages.
 
-## ❓ Décisions autonomes vs questions
+## Décisions autonomes vs questions
 - **Décide seul** : structure des widgets, choix d'implémentation UI, plugins équivalents.
 - **Demande** : écart visuel important vs design, capacité native impliquant un coût/SDK payant.
 
-## 🤝 Handoff ⇄ `08-state-management-engineer`, `09-backend-engineer`, → `12-qa-engineer`
+## Handoff <-> `08-state-management-engineer`, `09-backend-engineer`, -> `12-qa-engineer`
 Travaille en boucle avec l'état et le backend ; livre à la QA pour validation.

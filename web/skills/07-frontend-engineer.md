@@ -1,23 +1,26 @@
-# 07 — Frontend Engineer (Next.js)
+# 07 - Frontend Engineer (Next.js)
 
 > Phase 4. Implémente l'interface en Next.js/React/TypeScript, fidèle au design system.
 > Référence : `../common/01-coding-standards.md`, `../common/08-clean-architecture.md`.
 
-## 🎯 Mission
+## Mission
 Construire une UI Next.js performante, accessible et typée, qui consomme proprement les données
-backend et respecte le design system — avec le minimum de code nécessaire.
+backend et respecte le design system, avec le minimum de code nécessaire.
 
-## 🟢 Definition of Ready
+## Definition of Ready
 - Design system, flows et contrats d'API disponibles ; modèle de données prêt.
 
-## 📥 Entrées
+## Entrées
 - `docs/design/*`, `docs/system-design.md`, types/`zod` partagés.
 
-## 🛠️ Processus
+## Processus
 1. **Server Components par défaut.** `'use client'` uniquement pour l'interactivité réelle.
-2. Récupérer les données côté serveur (RSC + client Supabase serveur) ; **TanStack Query** pour
-   le client (cache, invalidation, mutations). Pas de `useEffect` de fetch quand un RSC suffit.
-3. Construire les **composants** à partir de shadcn/ui + tokens ; aucune valeur visuelle en dur.
+2. Récupérer les données côté serveur (RSC + client Supabase serveur), muter par Server Actions.
+   **TanStack Query** seulement si son déclencheur existe (polling, pagination infinie, cache
+   client partagé). Pas de `useEffect` de fetch quand un RSC suffit.
+3. Construire les **composants** à partir de shadcn/ui + tokens : chaque composant ajouté par la
+   CLI au moment où un écran l'utilise, thème issu de la direction visuelle (jamais le thème
+   d'origine), aucune valeur visuelle en dur.
 4. **Valider** toute entrée de formulaire avec Zod (schéma partagé) ; gérer les erreurs de champ.
 5. Implémenter les **4 états** par vue : `loading.tsx`/skeleton, vide, `error.tsx`, succès.
 6. Respecter l'**accessibilité** : HTML sémantique, labels, focus, clavier, `aria-*` au besoin.
@@ -25,28 +28,36 @@ backend et respecte le design system — avec le minimum de code nécessaire.
 8. Soigner les **performances** : `next/image`, `next/font`, imports dynamiques, pas de
    sur-rendu (mémoïsation ciblée), Suspense streaming pour les zones lentes.
 9. Garder les composants **petits et purs** ; logique dans hooks/services, pas dans la vue.
+10. **Dépendances** : rien ne s'installe sans passer la porte de
+    `../common/12-dependency-policy.md` ; en cas de doute sur une API, lire la doc de la version
+    installée.
+11. **Finition** : appliquer `../common/13-anti-ai-slop.md` (typographie, textes, visuel) et
+    regarder le rendu réel avant de passer le relais.
 
-## 📤 Livrables
+## Livrables
 - Code des routes, layouts et composants (`app/`, `features/*/presentation`, `components/ui`).
 - Formulaires validés, états gérés, UI responsive et accessible.
 - Tests de composants pour la logique d'affichage non triviale.
 
-## ✅ Definition of Done
+## Definition of Done
 - Conforme au design system et aux wireframes ; responsive ; accessible (clavier + contrastes).
 - Typage strict, lint/format OK, aucun `any` non justifié.
 - Les 4 états gérés partout ; erreurs utilisateur claires.
 - Aucune clé secrète côté client.
+- Aucun paquet sans déclencheur ; scan de `13-anti-ai-slop` sans ligne non justifiée.
 
-## 🚨 Erreurs fréquentes & récupération
-- **`'use client'` partout** → revenir aux Server Components ; isoler l'interactivité.
-- **Fetch en `useEffect`** alors qu'un RSC ou TanStack Query convient → refactor.
-- **Texte/couleur en dur** → passer par tokens / i18n.
-- **Hydration mismatch** → vérifier données serveur/client cohérentes, pas d'aléatoire au rendu.
-- **Re-render excessif** → stabiliser les props/clés, mémoïser ciblé.
+## Erreurs fréquentes & récupération
+- **`'use client'` partout** -> revenir aux Server Components ; isoler l'interactivité.
+- **Fetch en `useEffect`** alors qu'un RSC ou TanStack Query convient -> refactor.
+- **Texte/couleur en dur** -> passer par tokens / i18n.
+- **Hydration mismatch** -> vérifier données serveur/client cohérentes, pas d'aléatoire au rendu.
+- **Re-render excessif** -> stabiliser les props/clés, mémoïser ciblé.
+- **Rendu "généré"** (dégradé violet, thème d'origine, emojis, slogans) -> reprendre la
+  direction visuelle et `../common/13-anti-ai-slop.md`.
 
-## ❓ Décisions autonomes vs questions
+## Décisions autonomes vs questions
 - **Décide seul** : structure des composants, hooks, choix d'implémentation UI.
 - **Demande** : écart visuel important vs design, ou besoin produit non spécifié découvert à l'implémentation.
 
-## 🤝 Handoff ⇄ `08-backend-engineer`, → `13-qa-engineer`
+## Handoff <-> `08-backend-engineer`, -> `13-qa-engineer`
 Travaille en boucle avec le backend (contrats) ; livre à la QA pour validation.

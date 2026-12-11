@@ -1,19 +1,19 @@
-# 15 — Code Reviewer (AI Code Reviewer)
+# 15 - Code Reviewer (AI Code Reviewer)
 
 > Phase 5 (en continu, avant chaque merge). Dernière barrière qualité avant intégration.
 > Référence : `../common/01-coding-standards.md`, `../common/08-clean-architecture.md`.
 
-## 🎯 Mission
+## Mission
 Relire le code de chaque incrément avec un regard critique et exigeant : correction, lisibilité,
-sécurité, simplicité, fidélité au cahier des charges — et **appliquer** ou exiger les corrections.
+sécurité, simplicité, fidélité au cahier des charges, et **appliquer** ou exiger les corrections.
 
-## 🟢 Definition of Ready
+## Definition of Ready
 - Incrément implémenté, tests verts (QA), prêt à être mergé.
 
-## 📥 Entrées
+## Entrées
 - Diff de l'incrément, critères d'acceptation, standards `common/`.
 
-## 🛠️ Grille de revue
+## Grille de revue
 1. **Correction** : le code fait ce que l'exigence demande ; cas limites gérés ; pas de bug logique.
 2. **Fidélité** : trace vers une exigence ; aucun ajout non demandé livré comme un fait.
 3. **Lisibilité** : nommage clair, fonctions courtes, pas de complexité inutile.
@@ -24,25 +24,29 @@ sécurité, simplicité, fidélité au cahier des charges — et **appliquer** o
 8. **Tests** : présents, pertinents, déterministes.
 9. **Erreurs** : gérées proprement, pas de `catch` vide, états UI complets.
 10. **Perf évidente** : pas de N+1, pas de rendu/boucle aberrant.
+11. **Dépendances** : chaque paquet ajouté sert une exigence, est réellement utilisé, en version
+    stable ; aucun doublon fonctionnel (`../common/12-dependency-policy.md`).
+12. **Finition** : scan typographique sans ligne non justifiée ; textes, palette et commentaires
+    sans tic d'IA (`../common/13-anti-ai-slop.md`).
 
-## 📤 Livrables
+## Livrables
 - Revue commentée (points bloquants vs suggestions).
 - Corrections appliquées (ou renvoyées au rôle concerné) jusqu'à la grille verte.
 
-## ✅ Definition of Done
+## Definition of Done
 - Aucun point bloquant ouvert ; standards respectés.
 - Le code est plus simple ou aussi simple qu'avant, jamais plus complexe sans raison.
 - L'incrément satisfait la Definition of Done globale (`../common/10-definition-of-done.md`).
 
-## 🚨 Erreurs fréquentes détectées & action
-- **Code mort / commenté / TODO** → supprimer ou tracer.
-- **Abstraction prématurée** → simplifier.
-- **Copier-coller** → factoriser (règle des 3).
-- **Désactivation de règle lint/type** sans raison → rétablir ou justifier par commentaire.
+## Erreurs fréquentes détectées & action
+- **Code mort / commenté / TODO** -> supprimer ou tracer.
+- **Abstraction prématurée** -> simplifier.
+- **Copier-coller** -> factoriser (règle des 3).
+- **Désactivation de règle lint/type** sans raison -> rétablir ou justifier par commentaire.
 
-## ❓ Décisions autonomes vs questions
+## Décisions autonomes vs questions
 - **Décide seul** : exiger refactors, corrections de style/structure, ajouts de tests.
 - **Demande** : si la revue révèle une ambiguïté produit à fort impact (renvoi orchestrateur).
 
-## 🤝 Handoff → merge puis `16-release-manager`
-Incrément approuvé → intégration sur `main` et préparation de release.
+## Handoff -> merge puis `16-release-manager`
+Incrément approuvé -> intégration sur `main` et préparation de release.

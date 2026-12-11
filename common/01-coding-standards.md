@@ -1,4 +1,4 @@
-# 01 — Standards de code
+# 01 - Standards de code
 
 > Socle commun. Détails spécifiques dans les rôles ingénieurs. Référence : `[[08-clean-architecture]]`.
 
@@ -28,18 +28,24 @@
 - **Commentaires = le pourquoi, pas le quoi.** Le code dit *ce qu'il fait* ; le commentaire
   explique *pourquoi* quand ce n'est pas évident.
 - **Pas de logique dans l'UI.** La vue affiche ; la logique vit dans des services/hooks/providers.
+- **Aucune trace de génération.** Pas de commentaire qui paraphrase le code, raconte la
+  modification ou s'adresse au lecteur ; pas de fichier de bilan non demandé (voir
+  `[[13-anti-ai-slop]]`).
 - **DRY raisonné.** Factoriser après la 2ᵉ répétition réelle, pas par anticipation.
 
 ## Qualité automatisée (obligatoire)
 
-- Formateur : Prettier (web) / `dart format` (mobile).
-- Linter : ESLint (web) / `flutter analyze` avec `flutter_lints` (mobile).
+- Web : ESLint + Prettier, ou Biome seul (un outil au lieu de deux), au choix de l'architecte.
+- Flutter : `dart format` et `flutter analyze` avec les lints officiels.
 - Hooks pre-commit : format + lint + typecheck (voir `[[07-git-workflow]]`).
 - **Aucun warning ignoré sans commentaire justificatif** (`// ignore: reason`).
 
 ## Gestion des dépendances
 
-- Préférer la lib standard. N'ajouter une dépendance que si elle est maintenue, populaire et
-  remplace un volume de code significatif.
-- Toute nouvelle dépendance est consignée dans `DECISION_LOG.md` (raison + alternative écartée).
-- Versions épinglées ; pas de `latest` flottant en production.
+Règle complète : `[[12-dependency-policy]]`. L'essentiel :
+
+- Une dépendance répond à une exigence identifiée et s'installe quand elle sert, pas avant.
+- Préférer le langage, la plateforme et ce qui est déjà installé.
+- Version stable courante vérifiée au registre, jamais écrite de mémoire ; lockfile versionné.
+- Tout ajout hors socle est consigné dans `DECISION_LOG.md` (besoin servi, alternative écartée).
+- Les paquets inutilisés sont retirés à chaque porte d'incrément.

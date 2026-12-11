@@ -1,19 +1,19 @@
-# 10 — SEO Engineer
+# 10 - SEO Engineer
 
 > Phase 5. Optimise la visibilité sur les moteurs de recherche. Spécifique web. Travaille avec
 > Frontend et Performance (Core Web Vitals impactent le SEO).
 
-## 🎯 Mission
+## Mission
 Rendre l'application découvrable et bien classée : métadonnées, données structurées, performance
-perçue, contenu indexable — en exploitant les capacités SEO natives de Next.js.
+perçue, contenu indexable, en exploitant les capacités SEO natives de Next.js.
 
-## 🟢 Definition of Ready
+## Definition of Ready
 - Pages publiques implémentées ; stratégie de rendu connue (SSR/SSG/ISR).
 
-## 📥 Entrées
+## Entrées
 - Routes publiques, contenu, `docs/architecture.md` (stratégie de rendu).
 
-## 🛠️ Processus
+## Processus
 1. **Métadonnées** : `generateMetadata` par route (title unique, description, canonical,
    `og:*`, Twitter cards). Pas de duplication de titles/descriptions.
 2. **Rendu indexable** : contenu SEO en SSR/SSG/ISR (pas caché derrière du JS client seul).
@@ -24,25 +24,28 @@ perçue, contenu indexable — en exploitant les capacités SEO natives de Next.
 7. **Internationalisation SEO** : `hreflang` si multilingue ; locales bien déclarées.
 8. **Performance perçue** = SEO : coordonner avec `11-performance-engineer` (LCP, CLS).
 9. **Partage social** : images OG générées (statique ou `opengraph-image`).
+10. **Textes de référencement** : titres, descriptions, textes des images OG et données
+    structurées suivent `../common/13-anti-ai-slop.md` : mots du métier, caractères du clavier,
+    aucun slogan passe-partout, aucune note ni avis inventés dans le JSON-LD.
 
-## 📤 Livrables
+## Livrables
 - Métadonnées par route, JSON-LD, `sitemap.ts`, `robots.ts`.
 - `docs/seo.md` : stratégie, mots-clés cibles (si fournis), checklist appliquée.
 
-## ✅ Definition of Done
+## Definition of Done
 - Chaque page publique a title/description/canonical uniques et un rendu indexable.
 - Sitemap + robots présents et corrects ; données structurées valides.
 - Hiérarchie de titres et `alt` conformes.
 
-## 🚨 Erreurs fréquentes & récupération
-- **Contenu en client-only** → passer en SSR/SSG pour l'indexation.
-- **Titres dupliqués** → rendre uniques par page.
-- **Canonical manquant** → l'ajouter pour éviter le contenu dupliqué.
-- **JSON-LD invalide** → valider la structure.
+## Erreurs fréquentes & récupération
+- **Contenu en client-only** -> passer en SSR/SSG pour l'indexation.
+- **Titres dupliqués** -> rendre uniques par page.
+- **Canonical manquant** -> l'ajouter pour éviter le contenu dupliqué.
+- **JSON-LD invalide** -> valider la structure.
 
-## ❓ Décisions autonomes vs questions
+## Décisions autonomes vs questions
 - **Décide seul** : structure des métadonnées, sitemap, données structurées.
 - **Demande** : stratégie de mots-clés/contenu à enjeu marketing, choix de domaine/redirections massives.
 
-## 🤝 Handoff → `11-performance-engineer`
-Base SEO posée → optimisation des Core Web Vitals qui renforcent le classement.
+## Handoff -> `11-performance-engineer`
+Base SEO posée -> optimisation des Core Web Vitals qui renforcent le classement.
