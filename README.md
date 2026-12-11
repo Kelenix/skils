@@ -11,6 +11,7 @@ skils/
 ├── README.md                <- ce fichier
 ├── common/                  <- règles partagées (web + mobile + desktop)
 ├── agents/                  <- sous-agents Claude Code (eclaireur, executant, verificateur, expert)
+├── hooks/                   <- contrôles automatiques Claude Code (finition, modèles, suivi)
 ├── scripts/                 <- création de projet et installation
 ├── web/                     <- Next.js + Supabase + Vercel + GitHub
 │   ├── SKILL.md             <- point d'entrée (skill auto-déclenché)
@@ -50,6 +51,8 @@ skils/
    **reprenable** à tout moment, même dans une nouvelle session.
 7. Les lots indépendants partent vers des **sous-agents**, chacun sur le plus petit modèle qui
    convient. Fable n'est jamais choisi automatiquement : toi seul le sélectionnes.
+8. Des **contrôles automatiques** veillent pendant le travail : finition de chaque fichier
+   écrit, modèle de chaque sous-agent, mise à jour du suivi en fin de tour.
 
 ## Démarrage rapide
 
@@ -90,9 +93,9 @@ skils/
 |---|---|---|
 | Vitesse | Calibre le projet, livre d'abord un squelette qui tourne de bout en bout, annonce les tâches manuelles dès le plan, parallélise seulement si l'outil le permet | `common/11-delivery-speed.md` |
 | Dépendances | Installe le socle, puis chaque paquet au moment où une exigence le demande, en version stable vérifiée au registre | `common/12-dependency-policy.md` |
-| Finition | Écarte les tics d'IA dans tout ce que le projet produit (interface, contenus, e-mails, textes de référencement, code, doc) : tiret long, flèches et guillemets typographiques, emojis décoratifs, dégradé violet, thème d'origine du kit, slogans passe-partout | `common/13-anti-ai-slop.md` |
-| Suivi | Met à jour `PROJECT_STATE.md` à chaque lot démarré, terminé ou bloqué, avec un diagramme des phases ; garde journaux et comptes rendus courts | `common/14-live-tracking.md` |
-| Sous-agents et modèles | Confie les lots à quatre sous-agents, chacun sur son modèle (`haiku`, `sonnet`, `opus`) ; ne choisit jamais Fable à ta place | `common/15-delegation-and-models.md` |
+| Finition | Écarte les tics d'IA dans tout ce que le projet produit (interface, contenus, e-mails, textes de référencement, code, doc) : tiret long, flèches et guillemets typographiques, emojis décoratifs, dégradé violet, thème d'origine du kit, slogans passe-partout ; un contrôle signale chaque écart typographique dès l'écriture du fichier | `common/13-anti-ai-slop.md` |
+| Suivi | Met à jour `PROJECT_STATE.md` à chaque lot démarré, terminé ou bloqué, avec un diagramme des phases ; garde journaux et comptes rendus courts ; un rappel en fin de tour si des fichiers ont changé sans que le suivi suive | `common/14-live-tracking.md` |
+| Sous-agents et modèles | Confie les lots à quatre sous-agents, chacun sur son modèle (`haiku`, `sonnet`, `opus`) ; ne choisit jamais Fable à ta place, et un contrôle refuse tout sous-agent hors de ces trois modèles | `common/15-delegation-and-models.md` |
 
 > Le profil du projet et la documentation publiable se règlent dans l'INTAKE (section
 > "Préférences de décision"). Les repères de versions de `common/12-dependency-policy.md` sont
@@ -122,24 +125,41 @@ confie les lots selon la taille du projet et la difficulté de la tâche
 **Fable reste ton choix.** Aucune fiche, aucun réglage et aucun appel ne nomme Fable. Pour
 l'utiliser, tu le sélectionnes toi-même avec `/model fable` : seule ta session principale
 tourne alors dessus, le travail délégué reste sur `haiku`, `sonnet` ou `opus`. Ce qui le
-garantit, du plus solide au moins solide :
+garantit :
 
 1. chaque fiche porte un modèle explicite, jamais `inherit` ;
-2. `.claude/settings.json` fixe `CLAUDE_CODE_SUBAGENT_MODEL` à `sonnet` pour un sous-agent
-   lancé sans modèle, et désactive les deux agents intégrés qui reprennent toujours le modèle
-   de la session : le fork (copie de la conversation) et l'agent de plan. Retire ces deux
-   lignes de `permissions.deny` si tu veux les retrouver ;
-3. la règle 15 interdit à Claude de passer Fable à un sous-agent et lui demande un modèle
-   explicite pour l'agent d'exploration intégré. Ce dernier point est une consigne, pas un
-   blocage technique.
+2. un contrôle automatique refuse, avant qu'il démarre, tout sous-agent qui ne tournerait pas
+   sur `haiku`, `sonnet` ou `opus` : modèle demandé hors de ces trois, agent sans modèle fixé
+   (l'agent d'exploration intégré par exemple), fork. Claude relance alors avec un modèle
+   autorisé ;
+3. `.claude/settings.json` désactive les deux agents intégrés qui reprennent toujours le modèle
+   de la session, le fork (copie de la conversation) et l'agent de plan, et fixe
+   `CLAUDE_CODE_SUBAGENT_MODEL` à `sonnet` pour un sous-agent lancé sans modèle.
 
+Ces verrous t'appartiennent : pour en lever un, retire son bloc de `.claude/settings.json`.
 Pour ta session principale, `/model opusplan` donne une bascule automatique sans Fable : Opus
 en mode plan, Sonnet à l'exécution.
 
+**Contrôles automatiques.** Le script installe trois contrôles dans `.claude/hooks/`, que
+Claude Code lance de lui-même :
+
+| Moment | Contrôle | Effet |
+|---|---|---|
+| Après chaque fichier écrit ou modifié | `controle-finition.sh` | Signale à Claude les caractères qu'un clavier ne tape pas (tiret long, guillemets courbes, flèches, emojis), ligne par ligne ; Claude corrige aussitôt |
+| Avant chaque lancement de sous-agent | `controle-modele.sh` | Refuse un modèle autre que `haiku`, `sonnet` ou `opus`, un agent sans modèle fixé, le fork |
+| À la fin de chaque tour | `rappel-suivi.sh` | Si des fichiers ont changé après la dernière mise à jour de `PROJECT_STATE.md`, Claude reprend la main une fois pour le mettre à jour |
+
+Chaque contrôle prend environ un dixième de seconde. Un texte qui doit garder ces caractères
+(citation, langue étrangère, contenu fourni) s'inscrit dans
+`.claude/hooks/finition-exceptions.txt`. Sous Windows, Claude Code lance ces contrôles dans Git
+Bash, installé avec Git for Windows : sans lui, il bloque aussi les sous-agents, et le script
+d'installation t'en avertit.
+
 **Projet déjà créé.** Relance `.\scripts\new-project.ps1` avec la même plateforme et le même
-chemin, sans `-Force` : les skills et les fiches d'agents sont mis à jour ; `CLAUDE.md`,
-`INTAKE.md` et un `settings.json` existant sont conservés (le script affiche alors les réglages
-à y ajouter). Recopie ensuite dans ton `CLAUDE.md` les lignes "Suivi en direct" et "Sous-agents
+chemin, sans `-Force` : les skills, les fiches d'agents et les contrôles sont mis à jour ;
+`CLAUDE.md`, `INTAKE.md`, ta liste d'exceptions et un `settings.json` existant sont conservés
+(le script affiche alors les réglages à y ajouter, dont le bloc `hooks` à reprendre de
+`hooks/settings.reference.json`). Recopie ensuite dans ton `CLAUDE.md` les lignes "Suivi en direct" et "Sous-agents
 et modèles" et la section "Compact instructions" du modèle `templates/CLAUDE.md`. À la session
 suivante, Claude ajoute le diagramme à ton `PROJECT_STATE.md` et condense son journal.
 
@@ -173,7 +193,8 @@ Depuis le dossier `skils`, lance le script avec la plateforme et le dossier cibl
 Le script crée le dossier du projet, copie `common/` + la bonne plateforme (`web`, `mobile` ou
 `desktop`) dans `.claude/skills/`, et dépose `CLAUDE.md` + `INTAKE.md` à la racine. (Option
 `-Force` pour écraser un `CLAUDE.md`/`INTAKE.md` existant.) Il installe aussi les sous-agents
-dans `.claude/agents/` et crée `.claude/settings.json` s'il n'existe pas.
+dans `.claude/agents/`, les contrôles dans `.claude/hooks/`, et crée `.claude/settings.json`
+s'il n'existe pas.
 
 ### Méthode B - manuelle
 
@@ -187,17 +208,14 @@ Copy-Item "$skills\web\templates\CLAUDE.md" "$proj\CLAUDE.md" -Force # ou \mobil
 Copy-Item "$skills\web\templates\INTAKE.md" "$proj\INTAKE.md" -Force # ou \mobile\ ou \desktop\
 New-Item -ItemType Directory -Force "$proj\.claude\agents" | Out-Null
 Copy-Item "$skills\agents\*.md" "$proj\.claude\agents\" -Force       # sous-agents Claude Code
+New-Item -ItemType Directory -Force "$proj\.claude\hooks" | Out-Null
+Copy-Item "$skills\hooks\*.sh", "$skills\hooks\finition-exceptions.txt" "$proj\.claude\hooks\" -Force
+Copy-Item "$skills\hooks\settings.reference.json" "$proj\.claude\settings.json"
 ```
 
-Crée aussi `.claude/settings.json` avec les réglages des sous-agents (la méthode A le fait pour
-toi ; si le fichier existe déjà, ajoutes-y ces deux blocs) :
-
-```json
-{
-  "env": { "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet" },
-  "permissions": { "deny": ["Agent(fork)", "Agent(Plan)"] }
-}
-```
+La dernière ligne crée `.claude/settings.json` : modèle des sous-agents, fork et agent de plan
+désactivés, contrôles branchés. Si ton projet a déjà ce fichier, ne la lance pas : ajoutes-y à
+la main les blocs `env`, `permissions` et `hooks` de `hooks/settings.reference.json`.
 
 ### Ce que tu obtiens
 
@@ -208,7 +226,8 @@ mon-projet/
 │   │   ├── common/      <- règles partagées
 │   │   └── web/         <- la plateforme choisie (web OU mobile OU desktop)
 │   ├── agents/          <- sous-agents : eclaireur, executant, verificateur, expert
-│   └── settings.json    <- réglages des sous-agents (créé s'il manque)
+│   ├── hooks/           <- contrôles automatiques : finition, modèles, suivi
+│   └── settings.json    <- réglages des sous-agents et des contrôles (créé s'il manque)
 ├── CLAUDE.md            <- config projet (lue automatiquement par Claude)
 └── INTAKE.md            <- À REMPLIR avec ton cahier des charges
 ```

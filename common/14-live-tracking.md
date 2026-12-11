@@ -33,6 +33,9 @@ Règles de mise à jour :
 - Un lot n'est "fait" qu'avec sa preuve : la commande et son résultat, ou l'identifiant du commit.
 - Si l'outil affiche sa propre liste de tâches, la tenir à jour aussi : elle montre l'instant,
   `PROJECT_STATE.md` garde l'état d'une session à l'autre.
+- Dans Claude Code, `.claude/hooks/rappel-suivi.sh` relance Claude une fois en fin de tour
+  quand des fichiers du projet ont changé après la dernière mise à jour de `PROJECT_STATE.md` :
+  il met le suivi à jour, ou dit en une phrase qu'il reste exact.
 - "En direct" veut dire que le fichier est exact à tout moment. L'utilisateur le voit en
   ouvrant ou en rechargeant le fichier ; aucune notification n'est envoyée.
 

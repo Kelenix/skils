@@ -1,0 +1,5 @@
+# Fichiers où le contrôle de finition (règle 13) laisse passer les caractères qu'un clavier ne
+# tape pas : citation, langue étrangère, contenu fourni par le client.
+# Un motif par ligne, chemin relatif à la racine du projet ; * couvre aussi les sous-dossiers.
+# Chaque motif ajouté est justifié dans DECISION_LOG.md et exclu aussi du scan en CI.
+# Exemple : content/temoignages/*

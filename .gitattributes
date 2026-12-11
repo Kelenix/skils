@@ -1,0 +1,2 @@
+# Les scripts des contrôles automatiques tournent dans bash, qui refuse les fins de ligne CRLF.
+*.sh text eol=lf

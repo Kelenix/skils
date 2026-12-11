@@ -136,10 +136,15 @@ Les commandes fonctionnent telles quelles dans bash et dans PowerShell. L'INTAKE
 
 Ce contrôle n'attend pas la fin du projet :
 
+- dans Claude Code, `.claude/hooks/controle-finition.sh` passe le scan typographique sur chaque
+  fichier que Claude écrit ou modifie et lui renvoie aussitôt les lignes à corriger. Il ne voit
+  pas les fichiers produits par une commande (générateur, formateur, copie) : le scan complet
+  reste dû ;
 - il fait partie de la Definition of Done de chaque incrément (`[[10-definition-of-done]]`) ;
 - un lot rendu par un sous-agent le passe avant d'être marqué fait
   (`[[15-delegation-and-models]]`) ;
 - en profil STANDARD et COMPLET, le scan typographique tourne aussi en CI, après le lint, dans
   une étape bash de la forme `if git grep -nP '<motif>' -- <chemins>; then exit 1; fi` : le
   build échoue dès qu'une ligne sort. Un contenu fourni par le client vit dans un dossier
-  exclu du scan, et l'exclusion est notée dans `DECISION_LOG.md`.
+  exclu du scan, en CI comme dans `.claude/hooks/finition-exceptions.txt`, et l'exclusion est
+  notée dans `DECISION_LOG.md`.

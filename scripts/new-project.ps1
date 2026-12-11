@@ -5,9 +5,10 @@
 .DESCRIPTION
     Copie le dossier common/ + la plateforme choisie (web, mobile ou desktop) dans
     <projet>\.claude\skills\, puis depose CLAUDE.md et INTAKE.md a la racine du projet.
-    Depose aussi les sous-agents Claude Code dans <projet>\.claude\agents\ et, s'il n'existe
-    pas encore, un .claude\settings.json avec les reglages des sous-agents (modele par defaut,
-    fork et agent de plan integres desactives).
+    Depose aussi les sous-agents Claude Code dans <projet>\.claude\agents\, les controles
+    automatiques dans <projet>\.claude\hooks\ et, s'il n'existe pas encore, un
+    .claude\settings.json (modele des sous-agents, fork et agent de plan integres desactives,
+    controles branches) copie de hooks\settings.reference.json.
     PROJECT_STATE.md et DECISION_LOG.md ne sont PAS copies : Claude les cree au demarrage.
 
 .PARAMETER Platform
@@ -47,12 +48,14 @@ $SkilsRoot = Split-Path $PSScriptRoot -Parent
 
 $commonSrc   = Join-Path $SkilsRoot 'common'
 $agentsSrc   = Join-Path $SkilsRoot 'agents'
+$hooksSrc    = Join-Path $SkilsRoot 'hooks'
+$settingsRef = Join-Path $hooksSrc 'settings.reference.json'
 $platformSrc = Join-Path $SkilsRoot $Platform
 $claudeSrc   = Join-Path $platformSrc 'templates\CLAUDE.md'
 $intakeSrc   = Join-Path $platformSrc 'templates\INTAKE.md'
 
 # Verifications de la source
-foreach ($p in @($commonSrc, $agentsSrc, $platformSrc, $claudeSrc, $intakeSrc)) {
+foreach ($p in @($commonSrc, $agentsSrc, $hooksSrc, $settingsRef, $platformSrc, $claudeSrc, $intakeSrc)) {
     if (-not (Test-Path $p)) {
         throw "Introuvable dans la source skils : $p"
     }
@@ -84,28 +87,37 @@ foreach ($agentFile in $agentFiles) {
 }
 Write-Host "Sous-agents      : .claude\agents ($($agentFiles.Count) fiches)" -ForegroundColor Green
 
-# Reglages des sous-agents (voir common/15-delegation-and-models.md) :
+# Copie d'un fichier texte en UTF-8 sans BOM, fins de ligne LF : bash refuse les scripts en CRLF.
+function Copy-Lf {
+    param([string]$Src, [string]$DestFile)
+    $text = [System.IO.File]::ReadAllText($Src).Replace("`r`n", "`n")
+    [System.IO.File]::WriteAllText($DestFile, $text, (New-Object System.Text.UTF8Encoding($false)))
+}
+
+# Controles automatiques Claude Code : .claude/hooks/ (voir common/13, 14 et 15). Les scripts
+# fournis sont mis a jour ; la liste d'exceptions du projet n'est jamais ecrasee.
+$hooksDest = Join-Path $Path '.claude\hooks'
+New-Item -ItemType Directory -Force -Path $hooksDest | Out-Null
+$hookFiles = @(Get-ChildItem -LiteralPath $hooksSrc -File -Filter '*.sh')
+foreach ($hookFile in $hookFiles) {
+    Copy-Lf -Src $hookFile.FullName -DestFile (Join-Path $hooksDest $hookFile.Name)
+}
+$exceptionsFile = Join-Path $hooksDest 'finition-exceptions.txt'
+if (-not (Test-Path -LiteralPath $exceptionsFile)) {
+    Copy-Lf -Src (Join-Path $hooksSrc 'finition-exceptions.txt') -DestFile $exceptionsFile
+}
+Write-Host "Controles        : .claude\hooks ($($hookFiles.Count) scripts)" -ForegroundColor Green
+
+# Reglages Claude Code (voir common/15-delegation-and-models.md), copies de
+# hooks/settings.reference.json :
 #   - modele d'un sous-agent lance sans modele explicite ;
-#   - fork et agent de plan integres desactives : ils reprennent toujours le modele de la session.
+#   - fork et agent de plan integres desactives : ils reprennent toujours le modele de la session ;
+#   - controles automatiques : modele des sous-agents, finition, rappel de suivi.
 # Le fichier est cree seulement s'il n'existe pas : un settings.json existant n'est jamais modifie.
 $settingsFile = Join-Path $Path '.claude\settings.json'
 if (-not (Test-Path $settingsFile)) {
-    $settingsJson = @(
-        '{',
-        '  "env": {',
-        '    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"',
-        '  },',
-        '  "permissions": {',
-        '    "deny": [',
-        '      "Agent(fork)",',
-        '      "Agent(Plan)"',
-        '    ]',
-        '  }',
-        '}',
-        ''
-    ) -join "`n"
-    [System.IO.File]::WriteAllText($settingsFile, $settingsJson)
-    Write-Host "Depose           : .claude\settings.json (reglages des sous-agents)" -ForegroundColor Green
+    Copy-Lf -Src $settingsRef -DestFile $settingsFile
+    Write-Host "Depose           : .claude\settings.json (sous-agents et controles)" -ForegroundColor Green
 }
 else {
     $settingsText = [string](Get-Content -LiteralPath $settingsFile -Raw)
@@ -115,6 +127,9 @@ else {
     }
     if (($settingsText -notmatch 'Agent\(fork\)') -or ($settingsText -notmatch 'Agent\(Plan\)')) {
         $missing += '"permissions": { "deny": ["Agent(fork)", "Agent(Plan)"] }'
+    }
+    if (($settingsText -notmatch 'controle-modele\.sh') -or ($settingsText -notmatch 'controle-finition\.sh') -or ($settingsText -notmatch 'rappel-suivi\.sh')) {
+        $missing += ('"hooks": le bloc complet est dans ' + $settingsRef)
     }
     if ($missing.Count -eq 0) {
         Write-Host "Conserve (existe deja) : .claude\settings.json" -ForegroundColor Yellow
@@ -151,3 +166,21 @@ Write-Host "  1. Ouvre le dossier du projet dans Claude Code."
 Write-Host "  2. Remplis INTAKE.md avec ton cahier des charges (et le nom du projet dans CLAUDE.md)."
 Write-Host "  3. Dis a Claude : Lis INTAKE.md et lance le projet selon le skill."
 Write-Host "  4. Suis l'avancement dans PROJECT_STATE.md (etat, diagramme, lots en cours)."
+
+# Sous Windows, Claude Code lance les controles dans Git Bash, fourni avec Git for Windows.
+if (($PSVersionTable.PSVersion.Major -lt 6) -or $IsWindows) {
+    $bashOk = [bool]$env:CLAUDE_CODE_GIT_BASH_PATH
+    $gitCmd = Get-Command git.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ((-not $bashOk) -and $gitCmd) {
+        $dir = Split-Path $gitCmd.Source -Parent
+        for ($i = 0; ($i -lt 3) -and $dir -and (-not $bashOk); $i++) {
+            $bashOk = Test-Path -LiteralPath (Join-Path $dir 'bin\bash.exe')
+            $dir = Split-Path $dir -Parent
+        }
+    }
+    if (-not $bashOk) {
+        Write-Host ""
+        Write-Host "Attention : Git Bash introuvable. Claude Code lance les controles de .claude\hooks dans" -ForegroundColor Yellow
+        Write-Host "  Git Bash ; sans lui, il bloque aussi les sous-agents. Installe Git for Windows." -ForegroundColor Yellow
+    }
+}

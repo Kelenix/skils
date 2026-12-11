@@ -148,18 +148,28 @@ Le modèle que l'utilisateur se réserve n'entre jamais dans la bascule automati
 
 - `.claude/agents/eclaireur.md`, `executant.md`, `verificateur.md` et `expert.md` : les quatre
   fiches, chacune avec son modèle et son effort ;
-- `.claude/settings.json`, s'il n'existe pas, avec deux réglages :
+- `.claude/hooks/` : les contrôles automatiques, dont `controle-modele.sh` (ci-dessous) ;
+- `.claude/settings.json`, s'il n'existe pas, copié de `hooks/settings.reference.json` :
   - `CLAUDE_CODE_SUBAGENT_MODEL` à `sonnet` : modèle d'un sous-agent lancé sans modèle (agent
     généraliste, agent ajouté sans champ `model`). Ce réglage seul ne change pas les agents
     intégrés d'exploration et de plan ;
   - `Agent(fork)` et `Agent(Plan)` dans `permissions.deny` : Claude ne peut plus lancer ces deux
-    agents, qui reprennent toujours le modèle de la session.
+    agents, qui reprennent toujours le modèle de la session ;
+  - les `hooks` qui branchent les contrôles : modèles (ci-dessous), finition
+    (`[[13-anti-ai-slop]]`), suivi (`[[14-live-tracking]]`).
 
-Deux points restent des consignes, sans verrou technique : ne jamais passer Fable en paramètre
-d'un appel, et donner un alias explicite à l'agent d'exploration intégré. Avec un abonnement
-Claude ou un compte Console, cet agent passe de lui-même sur Opus quand la session est en
-Fable ; chez un autre fournisseur (Bedrock, Vertex, Foundry), ajouter `Agent(Explore)` à
-`permissions.deny`.
+`controle-modele.sh` tourne avant chaque lancement de sous-agent et refuse l'appel :
+
+- quand le paramètre `model` n'est pas `haiku`, `sonnet` ou `opus` ;
+- quand ni l'appel ni la fiche de l'agent ne fixent l'un de ces trois modèles : agent
+  d'exploration intégré lancé sans modèle, agent généraliste, fiche à `inherit` ;
+- pour tout fork, qui garde le modèle de la session même avec un paramètre `model`.
+
+Le sous-agent refusé ne démarre pas : Claude reçoit le motif et relance avec un modèle
+autorisé. Le paramètre `model` de l'appel prime sur la fiche : `executant` appelé avec `haiku`
+tourne sur Haiku. Seul l'utilisateur lève un verrou, en retirant son bloc de
+`.claude/settings.json`. Sous Windows, Claude Code lance les contrôles dans Git Bash (installé
+avec Git for Windows) ; sans lui, il bloque les lancements de sous-agents.
 
 Un agent ajouté au projet suit la même règle : un champ `model` explicite, hors Fable.
 
@@ -170,8 +180,15 @@ modèle réservé et l'héritage, la seconde les fiches sans modèle explicite. 
 fichiers tels qu'ils sont sur le disque, même si `.claude/` est ignoré par Git.
 
 ```
-git grep --no-index -nIiE 'fable|^model: *inherit' -- .claude/agents .claude/settings.json
+git grep --no-index -nIiE 'fable|^model: *inherit' -- .claude/agents .claude/settings.json '.claude/hooks/*.sh'
 git grep --no-index -LP '^model: *(haiku|sonnet|opus)\s*$' -- '.claude/agents/*.md'
+```
+
+Le verrou se teste sans lancer de sous-agent, dans bash (Git Bash sous Windows). La commande
+affiche le refus, puis `2` :
+
+```
+printf '{"tool_name":"Agent","tool_input":{"subagent_type":"Explore"}}' | bash .claude/hooks/controle-modele.sh; echo $?
 ```
 
 ## Repères vérifiés le 2026-12-10
@@ -193,3 +210,16 @@ quand l'outil évolue.
   les fichiers `CLAUDE.md` du projet, sauf si sa fiche porte `omitClaudeMd: true` (cas de
   `eclaireur`).
 - Chaque sous-agent envoie ses propres requêtes, en plus de celles de la session principale.
+
+## Repères vérifiés le 2026-12-11 : contrôles automatiques
+
+Source : https://code.claude.com/docs/en/hooks. À relire quand l'outil évolue.
+
+- Un hook `PreToolUse` reçoit en JSON le nom de l'outil et ses paramètres ; pour l'outil de
+  délégation (`Agent`, anciennement `Task`) : `subagent_type`, `model`, `prompt`.
+- Un code de sortie 2 bloque l'appel et transmet la sortie d'erreur à Claude.
+- Un matcher fait seulement de lettres, de chiffres et de `|` est une liste exacte :
+  `Agent|Task` ne vise pas `TaskCreate`.
+- Les hooks des fichiers de réglages tournent aussi dans les sous-agents.
+- `CLAUDE_PROJECT_DIR` donne la racine du projet. Avec `"shell": "bash"`, la commande tourne
+  dans Git Bash sous Windows ; si Git Bash manque, un hook `PreToolUse` bloque l'appel.
