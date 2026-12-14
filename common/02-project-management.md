@@ -31,8 +31,8 @@ sont regroupés dans un même document.
 ## Suivi de l'avancement
 
 - `PROJECT_STATE.md` est le tableau de bord du projet. Il se met à jour à chaque événement (lot
-  démarré, confié, terminé, blocage, décision), pas en bloc à la fin d'une phase : état,
-  diagramme des phases, lots en cours, prochaine action (voir `[[14-live-tracking]]`).
+  démarré, confié, terminé, blocage, décision), pas en bloc à la fin d'une phase : tuiles
+  d'état, diagrammes des phases, des incréments et des lots en cours, prochaine action (voir `[[14-live-tracking]]`).
 - Journaux, rapports et comptes rendus restent courts : ce qui a changé, la preuve, la suite.
 - Chaque lot est confié à la session principale ou à un sous-agent, sur le plus petit modèle
   qui convient, Fable exclu (voir `[[15-delegation-and-models]]`).

@@ -31,7 +31,7 @@ l'utilisateur.
   phase, plus les fichiers `common/` pertinents. Ne charge pas les 18 rôles d'un coup.
 - **Décide seul, documente, avance.** Ne pose une question que sur impact métier / financier /
   fonctionnel / légal / irréversible (`common/09-ai-working-rules.md`).
-- **Suis l'avancement en direct** : `PROJECT_STATE.md` (état, diagramme, lots en cours, prochaine
+- **Suis l'avancement en direct** : `PROJECT_STATE.md` (état, diagrammes, lots en cours, prochaine
   action) se met à jour à chaque lot démarré, terminé ou bloqué ; les décisions structurantes
   vont dans `DECISION_LOG.md` ; journaux et comptes rendus restent courts
   (`../common/14-live-tracking.md`).

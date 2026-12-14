@@ -14,14 +14,14 @@ une session interrompue perd l'état.
 
 | Événement | À mettre à jour tout de suite |
 |---|---|
-| Lot démarré | `PROJECT_STATE.md` : le lot entre dans "Lots en cours", diagramme |
-| Lot confié à un sous-agent, puis rendu | `PROJECT_STATE.md` : colonnes "Confié à", "Modèle" et "État" du lot |
-| Lot terminé et vérifié | `PROJECT_STATE.md` : état et preuve dans le backlog, avancement, diagramme, prochaine action ; `CHANGELOG.md` si le changement se voit ; docs concernées |
-| Décision structurante | `DECISION_LOG.md` : une entrée ; `PROJECT_STATE.md` si le plan change |
-| Blocage apparu ou levé | `PROJECT_STATE.md` : blocages, santé, diagramme |
-| Tâche manuelle apparue ou réalisée | `docs/manual-tasks.md` ; `PROJECT_STATE.md` : tâches en attente |
-| Périmètre modifié | `PROJECT_STATE.md` : backlog et avancement ; `DECISION_LOG.md` |
-| Fin de phase | `PROJECT_STATE.md` : tableau des phases, diagramme, une entrée de journal |
+| Lot démarré | `PROJECT_STATE.md` : le lot entre dans "En cours : qui fait quoi" ; tuiles si la phase ou l'incrément change |
+| Lot confié à un sous-agent, puis rendu | `PROJECT_STATE.md` : agent, modèle et état du lot dans "qui fait quoi" |
+| Lot terminé et vérifié | `PROJECT_STATE.md` : état et preuve dans "Incréments", compteurs des tuiles et des colonnes, détail de la phase, prochaine action ; `CHANGELOG.md` si le changement se voit ; docs concernées |
+| Décision structurante | `DECISION_LOG.md` : une entrée ; `PROJECT_STATE.md` si le plan change, et dans "À toi" si l'utilisateur doit trancher |
+| Blocage apparu ou levé | `PROJECT_STATE.md` : état `bloque` du noeud concerné, colonne "Blocages", tuiles santé et blocages |
+| Tâche manuelle apparue ou réalisée | `docs/manual-tasks.md` ; `PROJECT_STATE.md` : colonne "Tâches manuelles", tuile "À toi" |
+| Périmètre modifié | `PROJECT_STATE.md` : "Incréments" et compteurs ; `DECISION_LOG.md` |
+| Fin de phase | `PROJECT_STATE.md` : diagramme des phases, tuile "Phase", une entrée de journal |
 | Fin de session | `PROJECT_STATE.md` : date, prochaine action, une entrée de journal |
 
 Règles de mise à jour :
@@ -41,49 +41,85 @@ Règles de mise à jour :
 
 ## 2. Le tableau de bord : `PROJECT_STATE.md`
 
-L'ordre est fixe, pour que l'utilisateur trouve toujours la même chose au même endroit :
+Le script d'installation le dépose dès la création du projet, depuis le modèle
+`templates/PROJECT_STATE.md` de la plateforme : phase 0 en cours, code couleur en place. S'il
+manque, Claude le crée depuis ce modèle avant toute autre action ; dans un modèle copié à la
+main, `NOM-DU-PROJET` et `AAAA-MM-JJ` deviennent le nom du projet et la date du jour. L'ordre
+est fixe, pour que l'utilisateur trouve toujours la même chose au même endroit :
 
-1. Snapshot : profil, phase courante, avancement chiffré, date, santé, prochaine action.
-2. Vue d'ensemble : le diagramme des phases.
-3. Avancement par phase : le tableau.
-4. Backlog des incréments, puis lots en cours : qui fait quoi, sur quel modèle, dans quel état.
-5. Décisions ouvertes, blocages, tâches manuelles en attente.
-6. Journal.
+1. **En un coup d'oeil** : cinq tuiles (phase, incréments faits, santé, blocages, à toi) et la
+   légende du code couleur ; dessous, la prochaine action, le profil et la date.
+2. **Phases** : chaque phase avec une ligne de détail (date, chiffre clé, verdict de la porte).
+3. **Incréments** : une colonne par groupe de priorité, dans l'ordre d'exécution ; le titre de
+   chaque colonne compte ses incréments faits (`MVP : 3 sur 8`).
+4. **En cours : qui fait quoi** : l'incrément ou la phase en cours et ses lots, avec l'agent,
+   le modèle et l'état de chacun ; une flèche pointillée `attend` marque une dépendance.
+5. **À toi** : les décisions à prendre, les blocages et les trois tâches manuelles les plus
+   proches ; les autres se comptent dans une case qui renvoie à `docs/manual-tasks.md`.
+6. **Journal**.
 
 - "Prochaine action" est assez précise pour être lancée sans poser de question.
-- "Avancement" se compte sur les incréments du backlog : `7 lots sur 12 (58 %)`. Pas
-  d'estimation au jugé, pas de durée inventée.
-- Le fichier tient en 150 lignes. Au-delà on condense (section 4), on ne laisse pas grossir.
-- Un tableau de bord créé avant cette règle reçoit le diagramme et le tableau des lots en cours
-  à la première session qui le reprend.
+- Les compteurs se font sur le backlog : `7 sur 12`. Pas d'estimation au jugé, pas de durée
+  inventée.
+- Le fichier tient en 160 lignes. Au-delà on condense le journal (section 4), puis les groupes
+  d'incréments terminés.
+- Un tableau de bord à l'ancien format (tableaux des phases, du backlog et des lots) passe à
+  ce format à la première session qui le reprend : les tableaux deviennent les diagrammes, et
+  rien de ce qui est encore ouvert ne se perd.
 
-## 3. Les diagrammes
+## 3. Les diagrammes et le code couleur
 
-Un diagramme Mermaid des phases ouvre le tableau de bord. Il s'affiche sur GitHub et dans les
-aperçus Markdown qui prennent Mermaid en charge ; ailleurs, le tableau placé juste dessous dit
-la même chose.
+Chaque section, journal excepté, est un diagramme Mermaid. Ils s'affichent sur GitHub, et dans
+VS Code avec l'extension "Markdown Preview Mermaid Support". Ailleurs, le texte reste lisible :
+libellés et lignes `class`.
 
-```mermaid
-flowchart LR
-  P0["0 Cadrage"] --> P1["1 Produit"] --> P2["2 Plan"] --> P3["3 Architecture"]
-  P3 --> P4["4 Implémentation"] --> P5["5 Qualité"] --> P6["6 Mise en production"]
-  classDef fait fill:#2e7d32,stroke:#1b5e20,color:#ffffff
-  classDef encours fill:#f9a825,stroke:#f57f17,color:#000000
-  classDef bloque fill:#c62828,stroke:#8e0000,color:#ffffff
-  classDef afaire fill:#eceff1,stroke:#90a4ae,color:#263238
-  class P0,P1 fait
-  class P2 encours
-  class P3,P4,P5,P6 afaire
+Cinq états, le même code partout. Chaque bloc porte ces cinq lignes, recopiées telles quelles
+même quand un état n'y sert pas encore :
+
+```
+  classDef fait fill:#0aac23,stroke:#067a18,color:#ffffff
+  classDef encours fill:#257de0,stroke:#0f4a96,color:#ffffff,stroke-width:3px
+  classDef toi fill:#fbb315,stroke:#8a5a00,color:#0b0b0b,stroke-width:3px
+  classDef bloque fill:#dc3c3d,stroke:#7a1414,color:#ffffff,stroke-width:3px
+  classDef afaire fill:none,stroke:#8c8c8c,stroke-dasharray:5 3
 ```
 
-- Changer un état, c'est déplacer l'identifiant d'une ligne `class` à une autre. Les phases et
-  les liens ne bougent pas. Une ligne `class` sans identifiant se supprime.
-- Quatre états seulement : `fait`, `encours`, `bloque`, `afaire`. Le diagramme et le tableau
-  disent toujours la même chose ; en cas d'écart, corriger les deux dans le même tour.
-- La couleur ne porte jamais seule l'information : le tableau donne l'état en toutes lettres.
-- Quand la phase courante compte plus de trois lots, ajouter sous le premier diagramme celui
-  des lots de cette phase, avec leurs dépendances et les mêmes classes. Il disparaît quand la
-  phase est terminée.
+| État | Classe | Aspect | Sens |
+|---|---|---|---|
+| fait | `fait` | vert plein | terminé et vérifié, preuve à l'appui |
+| en cours | `encours` | bleu plein, bordure épaisse | quelqu'un y travaille maintenant |
+| à toi | `toi` | ambre plein, bordure épaisse | attend une décision, une tâche ou l'attention de l'utilisateur |
+| bloqué | `bloque` | rouge plein, bordure épaisse | ne peut pas avancer |
+| à faire | `afaire` | contour gris pointillé | pas commencé |
+
+Deux classes de mise en page s'y ajoutent : `titre` (`fill:none,stroke:none,font-weight:bold`)
+pour les titres de colonne, `groupe` (`fill:none,stroke:#8c8c8c`) pour les cadres. Les couleurs
+restent lisibles en thème clair comme en thème sombre. La légende "Code couleur" vit dans le
+premier diagramme et ne change pas.
+
+- Changer un état : déplacer l'identifiant d'une ligne `class` à une autre, et corriger dans le
+  même tour la ligne de détail et les compteurs (tuiles, titres de colonne). Une ligne `class`
+  vide se supprime.
+- La couleur ne porte jamais seule l'information : vert et rouge se confondent pour un
+  daltonien. Le plein ou le contour, la bordure épaisse et la ligne de détail la doublent ; un
+  noeud qui demande quelque chose le dit : `bloqué : raison`, `à toi : ce qui est attendu`,
+  `en cours : 3 lots`, `fait : a1b2c3d`.
+- Libellé : identifiant et nom court sur la première ligne, détail sur la deuxième, 24
+  caractères au plus par ligne (au-delà, Mermaid coupe la ligne). `<br/>` entre les lignes,
+  aucune autre balise, ni guillemet double ni `#` dans le texte. Le nom complet reste dans le
+  planning.
+- Identifiants des noeuds : lettres et chiffres ASCII (`P4`, `I12`, `L2`), jamais `end`.
+- Les colonnes ("Incréments", "À toi") sont des chaînes qui partent d'un titre ; elles restent
+  alignées en haut, dans l'ordre d'écriture :
+
+```
+  c2["MVP : 1 sur 3"] ~~~ I5["Inc-5 Partie rapide<br/>fait : a1b2c3d"] --> I6["Inc-6 Vies, pièces<br/>en cours : 2 lots"]
+  I6 --> I7["Inc-7 Hors ligne"]
+```
+
+- Un lot terminé reste vert dans "qui fait quoi" jusqu'à la fin de son incrément ; le
+  diagramme passe ensuite à l'incrément suivant.
+- Plus de 30 incréments : un groupe terminé se résume en une case `fait`.
 - Pas de diagramme de Gantt ni de date prévue : une durée que personne n'a mesurée est une
   fausse information.
 - Les schémas d'architecture et de données restent dans `docs/` (rôles 03 à 05). Ils se
@@ -115,8 +151,8 @@ Condensation continue :
 
 - Le journal garde les 10 dernières entrées. Les plus anciennes se fondent en une ligne par
   phase ou par incrément : `Phase 3 terminée le 2026-12-02 (commits a1b2c3d à e4f5a6b)`.
-- Un lot terminé quitte le tableau des lots en cours ; son état et sa preuve restent dans le
-  backlog.
+- Un incrément terminé quitte "qui fait quoi" ; sa preuve reste dans sa case du diagramme
+  "Incréments".
 - Une tâche manuelle réalisée se réduit à une ligne datée.
 - Projet repris avec un suivi déjà long : le condenser est la première action de la session.
   Rien de ce qui est encore ouvert (décision, blocage, tâche manuelle) ne se perd en condensant.
@@ -125,7 +161,7 @@ Condensation continue :
 
 | Fichier | Ce qu'il contient | Limite |
 |---|---|---|
-| `PROJECT_STATE.md` | l'état : où on en est, ce qui suit | 150 lignes |
+| `PROJECT_STATE.md` | l'état : où on en est, ce qui suit | 160 lignes |
 | `DECISION_LOG.md` | le pourquoi des décisions structurantes | une ligne par champ, deux au plus |
 | `docs/manual-tasks.md` | ce que l'utilisateur doit faire | un bloc par tâche ouverte, une ligne par tâche faite |
 | `CHANGELOG.md` | ce qui change pour l'utilisateur du produit | une ligne par changement |
@@ -144,9 +180,10 @@ Condensation continue :
 
 ## 6. Contrôle avant de rendre la main
 
-- [ ] La date et la "Prochaine action" du snapshot sont à jour.
-- [ ] Le diagramme et le tableau des phases disent la même chose.
-- [ ] Aucun lot n'est "en cours" sans que quelqu'un y travaille réellement.
-- [ ] Chaque lot "fait" a sa preuve.
+- [ ] La date et la "Prochaine action" sont à jour.
+- [ ] Tuiles, diagrammes et compteurs disent la même chose : un incrément fait est vert partout
+      et compté.
+- [ ] Aucun noeud n'est `encours` sans que quelqu'un y travaille réellement.
+- [ ] Chaque incrément `fait` porte sa preuve ; chaque noeud `bloque` ou `toi` dit ce qui manque.
 - [ ] Le journal a son entrée du jour et ne dépasse pas 10 entrées.
-- [ ] `PROJECT_STATE.md` tient en 150 lignes.
+- [ ] `PROJECT_STATE.md` tient en 160 lignes.

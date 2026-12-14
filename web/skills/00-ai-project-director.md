@@ -21,8 +21,9 @@ rôles experts, phase par phase, avec un minimum de questions et un maximum d'au
    il est noté dans `PROJECT_STATE.md`.
 5. **Regrouper les vraies questions** (uniquement impact métier/financier/fonctionnel/légal/
    irréversible) et les poser **en une fois**. Pour le reste : décider, consigner, avancer.
-6. **Initialiser** `PROJECT_STATE.md` et `DECISION_LOG.md` (depuis `templates/`), puis les tenir
-   à jour à chaque événement, sans attendre la fin d'une phase (`../common/14-live-tracking.md`).
+6. **Initialiser le suivi** : `PROJECT_STATE.md` est déposé par le script (le créer depuis
+   `templates/` s'il manque) ; créer `DECISION_LOG.md` depuis `templates/`. Les tenir à jour à
+   chaque événement, sans attendre la fin d'une phase (`../common/14-live-tracking.md`).
 7. **Produire le PLAN DE RÉALISATION** (voir ci-dessous) et le présenter avant de coder, avec
    les tâches manuelles que l'utilisateur peut lancer tout de suite.
 

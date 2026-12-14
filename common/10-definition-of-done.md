@@ -48,7 +48,7 @@ Un incrément est « prêt » uniquement si :
 
 ### Livraison
 - [ ] L'app **démarre et tourne** avec la commande documentée.
-- [ ] `PROJECT_STATE.md` exact : état, diagramme, lots en cours, prochaine action, entrée de
+- [ ] `PROJECT_STATE.md` exact : état, diagrammes, lots en cours, prochaine action, entrée de
       journal courte (voir `[[14-live-tracking]]`).
 - [ ] Lot délégué : rendu relu et commande clé relancée avant de le marquer fait (voir
       `[[15-delegation-and-models]]`).

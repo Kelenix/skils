@@ -9,7 +9,9 @@
     automatiques dans <projet>\.claude\hooks\ et, s'il n'existe pas encore, un
     .claude\settings.json (modele des sous-agents, fork et agent de plan integres desactives,
     controles branches) copie de hooks\settings.reference.json.
-    PROJECT_STATE.md et DECISION_LOG.md ne sont PAS copies : Claude les cree au demarrage.
+    Depose enfin PROJECT_STATE.md, le tableau de bord du projet (phase 0 en cours, code
+    couleur en place), au nom du dossier et a la date du jour, s'il n'existe pas encore.
+    DECISION_LOG.md n'est pas copie : Claude le cree au demarrage.
 
 .PARAMETER Platform
     web | mobile | desktop
@@ -18,7 +20,8 @@
     Dossier du projet cible (cree s'il n'existe pas).
 
 .PARAMETER Force
-    Ecrase CLAUDE.md / INTAKE.md s'ils existent deja dans le projet.
+    Ecrase CLAUDE.md / INTAKE.md s'ils existent deja dans le projet. PROJECT_STATE.md n'est
+    jamais ecrase : il porte l'etat reel du projet.
 
 .EXAMPLE
     .\scripts\new-project.ps1 -Platform web -Path "C:\Users\LionelDJOUAKA\Documents\SVILUPPO\mon-app"
@@ -53,9 +56,10 @@ $settingsRef = Join-Path $hooksSrc 'settings.reference.json'
 $platformSrc = Join-Path $SkilsRoot $Platform
 $claudeSrc   = Join-Path $platformSrc 'templates\CLAUDE.md'
 $intakeSrc   = Join-Path $platformSrc 'templates\INTAKE.md'
+$stateSrc    = Join-Path $platformSrc 'templates\PROJECT_STATE.md'
 
 # Verifications de la source
-foreach ($p in @($commonSrc, $agentsSrc, $hooksSrc, $settingsRef, $platformSrc, $claudeSrc, $intakeSrc)) {
+foreach ($p in @($commonSrc, $agentsSrc, $hooksSrc, $settingsRef, $platformSrc, $claudeSrc, $intakeSrc, $stateSrc)) {
     if (-not (Test-Path $p)) {
         throw "Introuvable dans la source skils : $p"
     }
@@ -157,6 +161,20 @@ function Copy-IfAbsent {
 Copy-IfAbsent -Src $claudeSrc -DestFile (Join-Path $Path 'CLAUDE.md')
 Copy-IfAbsent -Src $intakeSrc -DestFile (Join-Path $Path 'INTAKE.md')
 
+# Tableau de bord : depose une seule fois, au nom du dossier et a la date du jour, en UTF-8
+# sans BOM et fins de ligne LF. Jamais ecrase, meme avec -Force (voir common/14).
+$stateDest = Join-Path $Path 'PROJECT_STATE.md'
+if (Test-Path -LiteralPath $stateDest) {
+    Write-Host "Conserve (existe deja) : PROJECT_STATE.md -- jamais ecrase, il porte l'etat du projet" -ForegroundColor Yellow
+}
+else {
+    $stateText = [System.IO.File]::ReadAllText($stateSrc).Replace("`r`n", "`n")
+    $stateText = $stateText.Replace('NOM-DU-PROJET', (Split-Path $Path -Leaf))
+    $stateText = $stateText.Replace('AAAA-MM-JJ', (Get-Date -Format 'yyyy-MM-dd'))
+    [System.IO.File]::WriteAllText($stateDest, $stateText, (New-Object System.Text.UTF8Encoding($false)))
+    Write-Host "Depose           : PROJECT_STATE.md (tableau de bord, phase 0 en cours)" -ForegroundColor Green
+}
+
 # Recapitulatif + etapes suivantes
 Write-Host ""
 Write-Host "[OK] Projet '$Platform' initialise : $Path" -ForegroundColor Cyan
@@ -165,7 +183,8 @@ Write-Host "Prochaines etapes :" -ForegroundColor Cyan
 Write-Host "  1. Ouvre le dossier du projet dans Claude Code."
 Write-Host "  2. Remplis INTAKE.md avec ton cahier des charges (et le nom du projet dans CLAUDE.md)."
 Write-Host "  3. Dis a Claude : Lis INTAKE.md et lance le projet selon le skill."
-Write-Host "  4. Suis l'avancement dans PROJECT_STATE.md (etat, diagramme, lots en cours)."
+Write-Host "  4. Suis l'avancement dans PROJECT_STATE.md : tuiles d'etat et diagrammes en couleur, legende en tete."
+Write-Host "     Affichage : GitHub, ou VS Code avec l'extension Markdown Preview Mermaid Support."
 
 # Sous Windows, Claude Code lance les controles dans Git Bash, fourni avec Git for Windows.
 if (($PSVersionTable.PSVersion.Major -lt 6) -or $IsWindows) {

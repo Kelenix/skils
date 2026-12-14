@@ -36,7 +36,7 @@ Si tu les places ailleurs, adapte les chemins ci-dessous.
   décoratif, de palette ni de slogan par défaut, dans tout ce que le projet produit (interface,
   contenus, e-mails, textes de référencement ou de store, code, doc)
   (`.claude/skills/common/13-anti-ai-slop.md`).
-- **Suivi en direct** : la session principale met à jour `PROJECT_STATE.md` (état, diagramme,
+- **Suivi en direct** : la session principale met à jour `PROJECT_STATE.md` (état, diagrammes,
   lots en cours, prochaine action) à chaque lot démarré, terminé ou bloqué ; un sous-agent n'y
   touche pas. Journaux et comptes rendus courts, sans récit ni sortie de commande
   (`.claude/skills/common/14-live-tracking.md`).

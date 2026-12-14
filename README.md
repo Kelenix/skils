@@ -19,7 +19,7 @@ skils/
 │   └── templates/           <- MODÈLES à copier dans ton projet :
 │       ├── CLAUDE.md            (config projet -> racine du projet)
 │       ├── INTAKE.md           (cahier des charges -> racine du projet)
-│       ├── PROJECT_STATE.md    (suivi, rempli par Claude)
+│       ├── PROJECT_STATE.md    (tableau de bord -> racine du projet)
 │       └── DECISION_LOG.md     (décisions, rempli par Claude)
 ├── mobile/                  <- Flutter + Riverpod + Supabase
 │   ├── SKILL.md
@@ -46,9 +46,10 @@ skils/
 5. Claude **prend toutes les décisions raisonnables** seul, les **consigne** dans
    `DECISION_LOG.md`, et **ne pose une question** que si l'impact est métier, financier ou
    fonctionnel important (voir `common/09-ai-working-rules.md`).
-6. L'avancement est suivi **en direct** dans `PROJECT_STATE.md` (état, diagramme des phases,
-   lots en cours) : tu vois où en est le projet en ouvrant ce fichier, et le travail est
-   **reprenable** à tout moment, même dans une nouvelle session.
+6. L'avancement est suivi **en direct** dans `PROJECT_STATE.md`, déposé dès la création du
+   projet : tuiles d'état et diagrammes en couleur, avec leur légende. Tu vois où en est le
+   projet en ouvrant ce fichier, et le travail est **reprenable** à tout moment, même dans une
+   nouvelle session.
 7. Les lots indépendants partent vers des **sous-agents**, chacun sur le plus petit modèle qui
    convient. Fable n'est jamais choisi automatiquement : toi seul le sélectionnes.
 8. Des **contrôles automatiques** veillent pendant le travail : finition de chaque fichier
@@ -94,7 +95,7 @@ skils/
 | Vitesse | Calibre le projet, livre d'abord un squelette qui tourne de bout en bout, annonce les tâches manuelles dès le plan, parallélise seulement si l'outil le permet | `common/11-delivery-speed.md` |
 | Dépendances | Installe le socle, puis chaque paquet au moment où une exigence le demande, en version stable vérifiée au registre | `common/12-dependency-policy.md` |
 | Finition | Écarte les tics d'IA dans tout ce que le projet produit (interface, contenus, e-mails, textes de référencement, code, doc) : tiret long, flèches et guillemets typographiques, emojis décoratifs, dégradé violet, thème d'origine du kit, slogans passe-partout ; un contrôle signale chaque écart typographique dès l'écriture du fichier | `common/13-anti-ai-slop.md` |
-| Suivi | Met à jour `PROJECT_STATE.md` à chaque lot démarré, terminé ou bloqué, avec un diagramme des phases ; garde journaux et comptes rendus courts ; un rappel en fin de tour si des fichiers ont changé sans que le suivi suive | `common/14-live-tracking.md` |
+| Suivi | Met à jour `PROJECT_STATE.md` à chaque lot démarré, terminé ou bloqué, avec des diagrammes en couleur (phases, incréments, lots, ce qui t'attend) ; garde journaux et comptes rendus courts ; un rappel en fin de tour si des fichiers ont changé sans que le suivi suive | `common/14-live-tracking.md` |
 | Sous-agents et modèles | Confie les lots à quatre sous-agents, chacun sur son modèle (`haiku`, `sonnet`, `opus`) ; ne choisit jamais Fable à ta place, et un contrôle refuse tout sous-agent hors de ces trois modèles | `common/15-delegation-and-models.md` |
 
 > Le profil du projet et la documentation publiable se règlent dans l'INTAKE (section
@@ -103,13 +104,16 @@ skils/
 
 ## Suivi, sous-agents et modèles
 
-**Suivre le projet.** Ouvre `PROJECT_STATE.md` à la racine du projet : un diagramme des phases
-(vert fait, jaune en cours, rouge bloqué, gris à faire), le tableau des phases, le backlog et
-les lots en cours avec l'agent et le modèle qui les traitent. Claude le met à jour à chaque lot
-démarré, terminé ou bloqué. Le diagramme est en Mermaid : il s'affiche sur GitHub et dans un
-aperçu Markdown qui prend Mermaid en charge ; sinon le tableau placé juste dessous dit la même
-chose. Journaux et comptes rendus tiennent en quelques lignes : ce qui a changé, la preuve, la
-suite (`common/14-live-tracking.md`).
+**Suivre le projet.** Ouvre `PROJECT_STATE.md` à la racine du projet. Il existe dès la
+création : le script le dépose, phase 0 en cours. En haut, cinq tuiles disent l'essentiel
+(phase, incréments faits, santé, blocages, ce qui t'attend) ; dessous, un diagramme par sujet :
+les phases, les incréments groupés par priorité, qui fait quoi en ce moment (agent et modèle),
+et ce qui attend ta décision ou ton action. Le même code couleur partout, rappelé par une
+légende : vert fait, bleu en cours, ambre à toi, rouge bloqué, contour pointillé à faire.
+Claude le met à jour à chaque lot démarré, terminé ou bloqué. Les diagrammes sont en Mermaid :
+ils s'affichent sur GitHub, et dans VS Code avec l'extension "Markdown Preview Mermaid Support".
+Journaux et comptes rendus tiennent en quelques lignes : ce qui a changé, la preuve, la suite
+(`common/14-live-tracking.md`).
 
 **Sous-agents.** Le script installe quatre fiches dans `.claude/agents/` du projet. Claude leur
 confie les lots selon la taille du projet et la difficulté de la tâche
@@ -157,11 +161,11 @@ d'installation t'en avertit.
 
 **Projet déjà créé.** Relance `.\scripts\new-project.ps1` avec la même plateforme et le même
 chemin, sans `-Force` : les skills, les fiches d'agents et les contrôles sont mis à jour ;
-`CLAUDE.md`, `INTAKE.md`, ta liste d'exceptions et un `settings.json` existant sont conservés
+`CLAUDE.md`, `INTAKE.md`, `PROJECT_STATE.md`, ta liste d'exceptions et un `settings.json` existant sont conservés
 (le script affiche alors les réglages à y ajouter, dont le bloc `hooks` à reprendre de
 `hooks/settings.reference.json`). Recopie ensuite dans ton `CLAUDE.md` les lignes "Suivi en direct" et "Sous-agents
 et modèles" et la section "Compact instructions" du modèle `templates/CLAUDE.md`. À la session
-suivante, Claude ajoute le diagramme à ton `PROJECT_STATE.md` et condense son journal.
+suivante, Claude passe ton `PROJECT_STATE.md` au format en diagrammes et condense son journal.
 
 ## Principe directeur
 
@@ -191,8 +195,9 @@ Depuis le dossier `skils`, lance le script avec la plateforme et le dossier cibl
 ```
 
 Le script crée le dossier du projet, copie `common/` + la bonne plateforme (`web`, `mobile` ou
-`desktop`) dans `.claude/skills/`, et dépose `CLAUDE.md` + `INTAKE.md` à la racine. (Option
-`-Force` pour écraser un `CLAUDE.md`/`INTAKE.md` existant.) Il installe aussi les sous-agents
+`desktop`) dans `.claude/skills/`, et dépose `CLAUDE.md`, `INTAKE.md` et `PROJECT_STATE.md` à
+la racine. (Option `-Force` pour écraser un `CLAUDE.md`/`INTAKE.md` existant ; le tableau de
+bord, lui, n'est jamais écrasé.) Il installe aussi les sous-agents
 dans `.claude/agents/`, les contrôles dans `.claude/hooks/`, et crée `.claude/settings.json`
 s'il n'existe pas.
 
@@ -206,6 +211,7 @@ Copy-Item "$skills\common" "$proj\.claude\skills\" -Recurse -Force
 Copy-Item "$skills\web"    "$proj\.claude\skills\" -Recurse -Force   # ou \mobile ou \desktop
 Copy-Item "$skills\web\templates\CLAUDE.md" "$proj\CLAUDE.md" -Force # ou \mobile\ ou \desktop\
 Copy-Item "$skills\web\templates\INTAKE.md" "$proj\INTAKE.md" -Force # ou \mobile\ ou \desktop\
+Copy-Item "$skills\web\templates\PROJECT_STATE.md" "$proj\PROJECT_STATE.md" # idem ; pas s'il existe déjà
 New-Item -ItemType Directory -Force "$proj\.claude\agents" | Out-Null
 Copy-Item "$skills\agents\*.md" "$proj\.claude\agents\" -Force       # sous-agents Claude Code
 New-Item -ItemType Directory -Force "$proj\.claude\hooks" | Out-Null
@@ -229,11 +235,13 @@ mon-projet/
 │   ├── hooks/           <- contrôles automatiques : finition, modèles, suivi
 │   └── settings.json    <- réglages des sous-agents et des contrôles (créé s'il manque)
 ├── CLAUDE.md            <- config projet (lue automatiquement par Claude)
-└── INTAKE.md            <- À REMPLIR avec ton cahier des charges
+├── INTAKE.md            <- À REMPLIR avec ton cahier des charges
+└── PROJECT_STATE.md     <- tableau de bord, tenu à jour par Claude
 ```
 
-> `PROJECT_STATE.md` et `DECISION_LOG.md` ne sont pas copiés : **Claude les crée tout seul**
-> au démarrage.
+> `PROJECT_STATE.md` arrive au nom du dossier et à la date du jour, phase 0 en cours ; une
+> relance du script ne l'écrase jamais, même avec `-Force`. `DECISION_LOG.md` n'est pas
+> copié : **Claude le crée tout seul** au démarrage.
 
 ### Ensuite (les 3 étapes)
 
