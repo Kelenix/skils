@@ -19,6 +19,8 @@ Un incrément est « prêt » uniquement si :
 ### Fonctionnel
 - [ ] Tous les critères d'acceptation passent.
 - [ ] États UI gérés : loading / vide / erreur / succès.
+- [ ] Web ou desktop : chaque espace Admin ou Utilisateur touché s'affiche avec sa barre
+      latérale (voir `[[17-dashboard-sidebar]]`).
 - [ ] Cas limites et erreurs gérés (voir `[[06-error-handling]]`).
 
 ### Qualité du code

@@ -22,7 +22,8 @@ simplicité, fidélité au cahier des charges, et **appliquer** ou exiger les co
    de la source de données ; appels natifs (Win32/FFI) isolés derrière une interface.
 6. **État** : Riverpod bien utilisé, `AsyncValue` complet, pas de fuite (dispose/autoDispose, streams Drift).
 7. **Sécurité** : pas de secret en dur, tokens/données sensibles chiffrés, chemins de fichiers validés.
-8. **UI** : thème/tokens (pas de valeurs en dur), 4 états gérés, `const`/listes lazy.
+8. **UI** : thème/tokens (pas de valeurs en dur), 4 états gérés, `const`/listes lazy ; barre
+   latérale dans chaque espace Admin ou Utilisateur (`../common/17-dashboard-sidebar.md`).
 9. **Types** : pas de `dynamic` non justifié ; modèles immuables (freezed).
 10. **Tests** : présents, pertinents, déterministes.
 11. **Dépendances** : chaque paquet ajouté sert une exigence, est réellement utilisé, en version

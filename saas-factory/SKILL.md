@@ -59,4 +59,5 @@ Ne dire « livré » que si les exigences approuvées sont couvertes, les contr�
 - Produit : `agents/product-analyst.md`, `roles/web/skills/01-product-owner.md`.
 - Architecture : `agents/architect.md`, `roles/web/skills/03-solution-architect.md`, `04-system-design.md`, `05-database-architect.md` si données.
 - UX/frontend/backend/QA/sécurité/DevOps/SEO : fiche `agents/` correspondante et rôle existant `roles/web/skills/` s'il est pertinent.
+- Espaces Admin et Utilisateur (back-office, espace client) : `roles/common/17-dashboard-sidebar.md`, barre latérale systématique.
 - Processus détaillés : le workflow de phase référencé dans `workflows/`.

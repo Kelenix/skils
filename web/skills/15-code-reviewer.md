@@ -28,6 +28,8 @@ sécurité, simplicité, fidélité au cahier des charges, et **appliquer** ou e
     stable ; aucun doublon fonctionnel (`../common/12-dependency-policy.md`).
 12. **Finition** : scan typographique sans ligne non justifiée ; textes, palette et commentaires
     sans tic d'IA (`../common/13-anti-ai-slop.md`).
+13. **Espaces connectés** : chaque espace Admin ou Utilisateur dans son layout à barre latérale,
+    entrées selon le rôle, droits vérifiés côté serveur (`../common/17-dashboard-sidebar.md`).
 
 ## Livrables
 - Revue commentée (points bloquants vs suggestions).

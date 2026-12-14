@@ -19,7 +19,9 @@ tests automatisés, traquer les régressions et les cas limites.
 3. Écrire les **tests d'intégration** (actions/Route Handlers <-> Supabase, autorisation/RLS).
 4. Écrire les **tests E2E** (Playwright) pour les parcours critiques uniquement.
 5. Tester les **cas limites** : entrées vides/null, droits refusés, réseau coupé, doublons.
-6. Vérifier les **états UI** : loading / vide / erreur / succès.
+6. Vérifier les **états UI** : loading / vide / erreur / succès. Dans un espace Admin ou
+   Utilisateur, dérouler le contrôle de `../common/17-dashboard-sidebar.md` (section 7), dont
+   l'ouverture directe d'une page hors du rôle.
 7. **Accessibilité** : vérifs automatisées (axe) + navigation clavier.
 8. Tout bug trouvé -> **test de non-régression** qui le reproduit, puis correction.
 9. **Finition** : lancer les scans de `../common/13-anti-ai-slop.md` et relire les textes des

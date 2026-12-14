@@ -27,7 +27,9 @@ Fluent-like).
    variantes. Prévoir l'**état focus** clavier visible partout.
 3. **Conventions desktop** : disposition **multi-panneaux** (sidebar / master-detail), barre de
    menus et **menus contextuels** (clic droit), barre d'état, tooltips au survol, fenêtres/dialogs
-   modaux et non modaux. Décider d'une **barre de titre** native ou personnalisée.
+   modaux et non modaux. Décider d'une **barre de titre** native ou personnalisée. Tout espace
+   Admin ou Utilisateur se construit autour d'une **barre latérale** de navigation
+   (`../common/17-dashboard-sidebar.md`).
 4. **Interactions souris & clavier** : hover, drag-and-drop (réordonner, importer des fichiers),
    sélection multiple, double-clic, **raccourcis clavier** (Ctrl+S, Ctrl+Z/Y, Ctrl+F…) documentés,
    navigation au Tab cohérente.
@@ -46,6 +48,8 @@ Fluent-like).
 
 ## Definition of Done
 - Chaque écran du MVP a un wireframe et ses 4 états ; disposition multi-panneaux cohérente.
+- Chaque espace Admin ou Utilisateur a sa barre latérale (`../common/17-dashboard-sidebar.md`,
+  section 7).
 - Tokens/thème centralisés ; clair/sombre suit Windows ; contrastes AA ; focus clavier visible.
 - Interactions souris/clavier (hover, clic droit, drag-and-drop, raccourcis) spécifiées.
 - Direction visuelle écrite et justifiée ; aucun réflexe par défaut (dégradé violet, thème
@@ -59,6 +63,7 @@ Fluent-like).
 - **Pas de navigation/focus clavier** -> l'ajouter (indispensable au bureau).
 - **Layout non redimensionnable** (déborde à petite fenêtre) -> rendre adaptatif + taille mini.
 - **Densité mobile sur desktop** (trop d'espace perdu) -> densité compacte.
+- **Espace connecté sans barre latérale** -> revenir à `../common/17-dashboard-sidebar.md`.
 
 ## Décisions autonomes vs questions
 - **Décide seul** : composants, espacements, micro-interactions, raccourcis dans la charte.

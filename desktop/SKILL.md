@@ -49,6 +49,9 @@ pour l'utilisateur.
 - **Zéro tic d'IA** dans tout ce que le projet produit : interface, contenus, e-mails et
   notifications, textes de référencement ou de fiche de store, code et documentation
   (`../common/13-anti-ai-slop.md`).
+- **Barre latérale dans les espaces connectés** : tout espace Admin ou Utilisateur
+  (administration, espace client ou membre) se construit autour d'une barre latérale de
+  navigation, avec les entrées du rôle connecté (`../common/17-dashboard-sidebar.md`).
 - **Délègue et choisis le modèle** : les lots indépendants partent vers des sous-agents, chacun
   sur le plus petit modèle qui convient (`haiku`, `sonnet`, `opus`). **Fable n'est jamais choisi
   automatiquement** : seul l'utilisateur le sélectionne

@@ -21,17 +21,20 @@ backend et respecte le design system, avec le minimum de code nécessaire.
 3. Construire les **composants** à partir de shadcn/ui + tokens : chaque composant ajouté par la
    CLI au moment où un écran l'utilise, thème issu de la direction visuelle (jamais le thème
    d'origine), aucune valeur visuelle en dur.
-4. **Valider** toute entrée de formulaire avec Zod (schéma partagé) ; gérer les erreurs de champ.
-5. Implémenter les **4 états** par vue : `loading.tsx`/skeleton, vide, `error.tsx`, succès.
-6. Respecter l'**accessibilité** : HTML sémantique, labels, focus, clavier, `aria-*` au besoin.
-7. **i18n** via la solution retenue ; aucun texte en dur si multilingue.
-8. Soigner les **performances** : `next/image`, `next/font`, imports dynamiques, pas de
+4. **Espaces Admin et Utilisateur** : chacun a son `layout.tsx` qui porte la barre latérale
+   (`Sidebar` de shadcn/ui), posée dès le premier écran de l'espace ; aucune page de l'espace
+   hors de ce layout (`../common/17-dashboard-sidebar.md`).
+5. **Valider** toute entrée de formulaire avec Zod (schéma partagé) ; gérer les erreurs de champ.
+6. Implémenter les **4 états** par vue : `loading.tsx`/skeleton, vide, `error.tsx`, succès.
+7. Respecter l'**accessibilité** : HTML sémantique, labels, focus, clavier, `aria-*` au besoin.
+8. **i18n** via la solution retenue ; aucun texte en dur si multilingue.
+9. Soigner les **performances** : `next/image`, `next/font`, imports dynamiques, pas de
    sur-rendu (mémoïsation ciblée), Suspense streaming pour les zones lentes.
-9. Garder les composants **petits et purs** ; logique dans hooks/services, pas dans la vue.
-10. **Dépendances** : rien ne s'installe sans passer la porte de
+10. Garder les composants **petits et purs** ; logique dans hooks/services, pas dans la vue.
+11. **Dépendances** : rien ne s'installe sans passer la porte de
     `../common/12-dependency-policy.md` ; en cas de doute sur une API, lire la doc de la version
     installée.
-11. **Finition** : appliquer `../common/13-anti-ai-slop.md` (typographie, textes, visuel) et
+12. **Finition** : appliquer `../common/13-anti-ai-slop.md` (typographie, textes, visuel) et
     regarder le rendu réel avant de passer le relais.
 
 ## Livrables
@@ -43,6 +46,8 @@ backend et respecte le design system, avec le minimum de code nécessaire.
 - Conforme au design system et aux wireframes ; responsive ; accessible (clavier + contrastes).
 - Typage strict, lint/format OK, aucun `any` non justifié.
 - Les 4 états gérés partout ; erreurs utilisateur claires.
+- Chaque espace Admin ou Utilisateur s'affiche dans son layout à barre latérale
+  (`../common/17-dashboard-sidebar.md`, section 7).
 - Aucune clé secrète côté client.
 - Aucun paquet sans déclencheur ; scan de `13-anti-ai-slop` sans ligne non justifiée.
 

@@ -24,7 +24,8 @@ migrations de base locale).
    directement sur Windows (`flutter test integration_test -d windows`).
 5. **Cas limites** : entrées vides/null, fichiers absents/corrompus/verrouillés, petite/grande
    fenêtre, échelles DPI, multi-écran, mode sombre, langue, session longue (fuites).
-6. Vérifier **autorisation** via les repositories (et RLS côté serveur si cloud).
+6. Vérifier **autorisation** via les repositories (et RLS côté serveur si cloud). Dans un espace
+   Admin ou Utilisateur, dérouler le contrôle de `../common/17-dashboard-sidebar.md` (section 7).
 7. Tout bug -> **test de non-régression** qui le reproduit, puis correction.
 8. **Finition** : lancer les scans de `../common/13-anti-ai-slop.md` et relire les textes des
    écrans touchés. Un écart est une anomalie comme une autre.

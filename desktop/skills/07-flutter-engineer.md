@@ -24,7 +24,9 @@ conventions Windows, avec le minimum de code nécessaire.
 4. **Composants** issus du thème/design system ; aucune couleur/taille en dur (`Theme.of(context)`) ;
    densité compacte desktop.
 5. **Navigation** via go_router (routes typées, gardes si auth) + **raccourcis clavier**
-   (`Shortcuts`/`Actions`/`CallbackShortcuts`) : Ctrl+S, Ctrl+Z/Y, Ctrl+F, etc.
+   (`Shortcuts`/`Actions`/`CallbackShortcuts`) : Ctrl+S, Ctrl+Z/Y, Ctrl+F, etc. Chaque espace
+   Admin ou Utilisateur passe par une `ShellRoute` qui porte sa barre latérale
+   (`../common/17-dashboard-sidebar.md`).
 6. **Interactions desktop** : hover (`MouseRegion`/`InkWell`), **menus contextuels** au clic droit,
    **drag-and-drop** de fichiers (`desktop_drop`), sélection de fichiers (`file_picker`),
    barres d'outils/menus, tooltips. Curseurs adaptés (`MouseCursor`).
@@ -55,6 +57,8 @@ conventions Windows, avec le minimum de code nécessaire.
 - Conforme au design system et aux wireframes ; fenêtre redimensionnable ; clair/sombre.
 - `flutter analyze` sans erreur ni warning non justifié ; pas de `dynamic` non motivé.
 - Les états gérés partout ; raccourcis clavier et navigation au focus fonctionnels.
+- Chaque espace Admin ou Utilisateur s'affiche dans sa `ShellRoute` à barre latérale
+  (`../common/17-dashboard-sidebar.md`, section 7).
 - Aucun secret en dur ; aucune logique métier ni appel natif direct dans la vue.
 
 ## Erreurs fréquentes & récupération

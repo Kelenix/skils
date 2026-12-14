@@ -22,7 +22,9 @@ réutilisable et en parcours utilisateurs fluides, base directe de l'implémenta
 2. Définir le **design system** : composants shadcn/ui à utiliser, états (default/hover/focus/
    disabled/error), variantes, et règles de composition.
 3. Concevoir les **parcours** (user flows) des stories critiques ; wireframes en texte/Markdown ou Mermaid.
-4. Définir le **layout responsive** (mobile-first), la navigation, la hiérarchie visuelle.
+4. Définir le **layout responsive** (mobile-first), la navigation, la hiérarchie visuelle. Tout
+   espace Admin ou Utilisateur se construit autour d'une **barre latérale** : entrées selon le
+   rôle, repliable, tiroir sur petit écran (`../common/17-dashboard-sidebar.md`).
 5. Spécifier les **états d'écran** obligatoires : loading (skeleton), vide, erreur, succès.
 6. Garantir l'**accessibilité** : sémantique HTML, labels, focus visible, navigation clavier,
    contrastes, `aria-*` au besoin, respect de `prefers-reduced-motion`.
@@ -36,6 +38,8 @@ réutilisable et en parcours utilisateurs fluides, base directe de l'implémenta
 
 ## Definition of Done
 - Chaque écran du MVP a un wireframe et ses 4 états (loading/vide/erreur/succès).
+- Chaque espace Admin ou Utilisateur a sa barre latérale (`../common/17-dashboard-sidebar.md`,
+  section 7).
 - Tokens centralisés ; contrastes conformes AA minimum.
 - Parcours navigables au clavier et compréhensibles sans couleur seule.
 - Direction visuelle écrite et justifiée ; aucun réflexe par défaut (dégradé violet, thème
@@ -47,6 +51,8 @@ réutilisable et en parcours utilisateurs fluides, base directe de l'implémenta
 - **États oubliés** (pas d'écran vide/erreur) -> les ajouter, ils font partie du design.
 - **Contraste insuffisant** -> ajuster les tokens, vérifier au ratio.
 - **Design non responsive** -> repenser mobile-first.
+- **Espace connecté sans barre latérale** (menu en haut, liens dispersés) -> revenir à
+  `../common/17-dashboard-sidebar.md`.
 - **Incohérence visuelle** -> tout passe par les tokens et le design system, pas de valeurs en dur.
 
 ## Décisions autonomes vs questions
