@@ -1,0 +1,40 @@
+# Tests du kit à chaque push sur main et à chaque pull request : les contrôles automatiques
+# (hooks), la cohérence du kit et, sous Windows, le script d'installation. Voir tests/.
+name: Tests du kit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux (contrôles, cohérence)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Contrôles automatiques
+        run: bash tests/verrous.sh
+      - name: Cohérence du kit
+        run: bash tests/coherence.sh
+
+  windows:
+    name: Windows (contrôles, cohérence, installation)
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Contrôles automatiques (Git Bash, comme Claude Code)
+        shell: bash
+        run: bash tests/verrous.sh
+      - name: Cohérence du kit (Git Bash)
+        shell: bash
+        run: bash tests/coherence.sh
+      - name: Installation (Windows PowerShell 5.1)
+        shell: cmd
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\installation.ps1

@@ -13,6 +13,7 @@ skils/
 ├── agents/                  <- sous-agents Claude Code (eclaireur, executant, verificateur, expert)
 ├── hooks/                   <- contrôles automatiques Claude Code (finition, modèles, suivi)
 ├── scripts/                 <- création de projet et installation
+├── tests/                   <- tests du kit, lancés aussi par GitHub Actions
 ├── web/                     <- Next.js + Supabase + Vercel + GitHub
 │   ├── SKILL.md             <- point d'entrée (skill auto-déclenché)
 │   ├── skills/00..18        <- rôles experts (le « cerveau » du skill)
@@ -264,6 +265,34 @@ Depuis PowerShell, installe-le dans un dépôt SaaS avec :
 ```
 
 Dans Codex, demande ensuite : `$saas-factory Démarre le projet depuis <chemin-vers-le-cahier-des-charges>.` L'installation et les instructions sont décrites dans `saas-factory/README.md`.
+
+## Tests du kit
+
+Le dossier `tests/` vérifie le kit lui-même. GitHub Actions le lance sous Linux et sous Windows
+à chaque push sur `main` et à chaque pull request (`.github/workflows/tests.yml`).
+
+| Test | Ce qu'il vérifie |
+|---|---|
+| `tests/verrous.sh` | Les trois contrôles de `hooks/`, avec des entrées simulées comme celles de Claude Code : modèles acceptés ou refusés, caractères signalés, exceptions, rappel de suivi |
+| `tests/coherence.sh` | Le kit : aucun caractère de la règle 13, aucune référence vers un fichier absent, le même code couleur partout, modèles des trois plateformes alignés, fiches d'agents, fins de ligne et encodage |
+| `tests/installation.ps1` | `scripts/new-project.ps1` et `scripts/install-saas-factory.ps1` dans des dossiers temporaires : ce qui est déposé, ce qui est conservé à la relance, ce qui est refusé |
+
+Pour les lancer sur ton poste après une modification du kit, depuis le dossier skils : les deux
+premiers dans Git Bash (sous Windows, le `bash` de PowerShell peut être celui de WSL),
+
+```bash
+bash tests/verrous.sh
+bash tests/coherence.sh
+```
+
+le troisième dans PowerShell.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\installation.ps1
+```
+
+Chaque test affiche une ligne PASS ou FAIL par contrôle, puis un bilan, et se termine en erreur
+s'il compte au moins un FAIL.
 
 
 DevStation
