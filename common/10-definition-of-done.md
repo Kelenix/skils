@@ -11,7 +11,8 @@ Un incrément est « prêt » uniquement si :
 - [ ] Les critères d'acceptation sont écrits (Given/When/Then).
 - [ ] Les dépendances (données, design, tâches manuelles) sont identifiées et disponibles.
 - [ ] Les décisions structurantes nécessaires sont prises ou la question est posée.
-- [ ] Le périmètre est assez petit pour être livré et testé d'un bloc.
+- [ ] Il respecte les tailles repères de `[[16-work-breakdown]]` (1 à 3 stories, 2 à 6 lots),
+      et chaque lot a son périmètre de fichiers et sa commande de vérification.
 
 ## Definition of Done (DoD) - avant de marquer « terminé »
 

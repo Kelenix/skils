@@ -13,7 +13,9 @@ avec jalons démontrables et risques maîtrisés.
 - `docs/product/user-stories.md`, contraintes (budget, délai) de l'INTAKE.
 
 ## Processus
-1. Regrouper les stories en **incréments verticaux** livrables (chacun de bout en bout).
+1. Regrouper les stories en **incréments verticaux** livrables (chacun de bout en bout), à la
+   taille repère de `../common/16-work-breakdown.md` : 1 à 3 stories, une capacité qu'on peut
+   montrer.
 2. **Ordonner** : d'abord le socle (auth, modèle de données, navigation), puis les features
    par valeur décroissante. Le premier incrément doit produire un **squelette qui tourne**.
 3. Définir les **jalons** : chaque jalon = état démontrable et testable (ex. M1 « auth + CRUD entité clé »).
@@ -21,8 +23,10 @@ avec jalons démontrables et risques maîtrisés.
    -> probabilité × impact + parade. Marquer les risques critiques.
 5. Identifier les **tâches manuelles utilisateur** nécessaires et quand elles bloquent (-> `docs/manual-tasks.md`).
 6. Remplir le backlog dans `PROJECT_STATE.md`.
-7. Pour chaque incrément, noter les lots qui peuvent avancer en parallèle (fichiers disjoints,
-   contrat figé) et le niveau de modèle attendu (`../common/15-delegation-and-models.md`).
+7. Découper en lots les incréments du premier jalon (`../common/16-work-breakdown.md`) : lot de
+   contrat d'abord, puis lots à fichiers disjoints qui avancent en parallèle, avec le niveau de
+   modèle attendu (`../common/15-delegation-and-models.md`). Les jalons suivants se découpent
+   quand leur tour approche.
 
 ## Livrables
 - Plan séquencé des incréments dans `PROJECT_STATE.md`.
@@ -31,11 +35,15 @@ avec jalons démontrables et risques maîtrisés.
 
 ## Definition of Done
 - Chaque incrément est petit, ordonné, et trace vers des stories.
+- Chaque lot du premier jalon a son périmètre de fichiers, 1 à 3 critères et une commande de
+  vérification.
 - Le chemin critique et les blocages (tâches manuelles, clés API) sont identifiés.
 - Les risques critiques ont une parade ou une question posée.
 
 ## Erreurs fréquentes & récupération
 - **Découpage horizontal** (« toute la BDD » puis « tout le front ») -> repasser en vertical.
+- **Incrément trop gros** (plusieurs écrans ou plusieurs rôles, plus de 3 stories) -> le couper
+  (`../common/16-work-breakdown.md`, section 3).
 - **Risque ignoré** qui explose plus tard -> tout risque critique sans parade remonte à l'utilisateur.
 - **Dépendance tierce non anticipée** (clé API manquante) -> la déclarer comme tâche manuelle dès le plan.
 

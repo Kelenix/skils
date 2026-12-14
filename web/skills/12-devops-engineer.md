@@ -17,7 +17,11 @@ CI/CD automatisé, déploiement Vercel + Supabase, observabilité de base.
    et configurées comme secrets (jamais commitées).
 2. **Pipeline CI** (GitHub Actions) à chaque PR : install -> lint -> typecheck -> tests -> build.
    Merge bloqué si rouge. En profil STANDARD et COMPLET, ajouter après le lint le scan
-   typographique de `../common/13-anti-ai-slop.md` (section 6).
+   typographique de `../common/13-anti-ai-slop.md` (section 6). Rapide dès le premier
+   incrément : cache des dépendances (option de cache de l'action qui installe Node), étapes
+   longues en jobs parallèles, `concurrency` avec `cancel-in-progress` pour annuler le passage
+   dépassé d'une même PR, déclencheur `pull_request` sans filtre de branche cible pour tester
+   aussi les branches empilées (`../common/07-git-workflow.md`). Viser moins de 10 minutes.
 3. **CD** : déploiement automatique sur Vercel (preview par PR, prod sur `main`).
 4. **Migrations Supabase** : appliquées de façon contrôlée (CI ou étape manuelle documentée) ;
    jamais de modification manuelle non versionnée en prod.

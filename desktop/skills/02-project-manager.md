@@ -14,7 +14,9 @@ de code, intégration OS, distribution).
 - `docs/product/user-stories.md`, contraintes (budget, délai, plateformes) de l'INTAKE.
 
 ## Processus
-1. Regrouper les stories en **incréments verticaux** livrables (UI + état + données).
+1. Regrouper les stories en **incréments verticaux** livrables (UI + état + données), à la
+   taille repère de `../common/16-work-breakdown.md` : 1 à 3 stories, une capacité qu'on peut
+   montrer.
 2. **Ordonner** : socle d'abord (fenêtre & navigation, thème, base locale Drift/SQLite, auth si
    requise), puis features par valeur. Le 1ᵉʳ incrément = **logiciel qui démarre et navigue**.
 3. Définir les **jalons** (états démontrables : l'exécutable Windows se lance et se pilote).
@@ -25,8 +27,10 @@ de code, intégration OS, distribution).
    compte Partner Center (si Microsoft Store), clés API, chaîne de mise à jour ->
    `docs/manual-tasks.md`, datées.
 6. Remplir le backlog dans `PROJECT_STATE.md`.
-7. Pour chaque incrément, noter les lots qui peuvent avancer en parallèle (fichiers disjoints,
-   contrat figé) et le niveau de modèle attendu (`../common/15-delegation-and-models.md`).
+7. Découper en lots les incréments du premier jalon (`../common/16-work-breakdown.md`) : lot de
+   contrat d'abord, puis lots à fichiers disjoints qui avancent en parallèle, avec le niveau de
+   modèle attendu (`../common/15-delegation-and-models.md`). Les jalons suivants se découpent
+   quand leur tour approche.
 
 ## Livrables
 - Plan séquencé dans `PROJECT_STATE.md`.
@@ -35,11 +39,15 @@ de code, intégration OS, distribution).
 
 ## Definition of Done
 - Incréments petits, ordonnés, tracés vers des stories.
+- Chaque lot du premier jalon a son périmètre de fichiers, 1 à 3 critères et une commande de
+  vérification.
 - Chemin critique et blocages (comptes, signatures) identifiés.
 - Risques critiques couverts ou question posée.
 
 ## Erreurs fréquentes & récupération
 - **Découpage horizontal** -> repasser en vertical.
+- **Incrément trop gros** (plusieurs écrans ou plusieurs rôles, plus de 3 stories) -> le couper
+  (`../common/16-work-breakdown.md`, section 3).
 - **Certificat de signature non prévu** découvert tard -> le déclarer en tâche manuelle dès le plan.
 - **Plugin desktop clé non vérifié** (support Windows) -> valider sa maintenance/compatibilité tôt.
 

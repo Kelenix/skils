@@ -15,6 +15,8 @@ des états asynchrones, stratégies de cache et de résilience.
 ## Processus
 1. Définir les **contrats** des Server Actions / Route Handlers : entrée (schéma Zod), sortie,
    erreurs possibles, code HTTP. Une source de vérité partagée client/serveur pour les types.
+   Ceux du premier jalon ; les suivants se figent dans le lot de contrat de leur incrément
+   (`../common/16-work-breakdown.md`, section 4).
 2. Modéliser les **flux** des parcours critiques (Mermaid sequence) : auth, lecture, mutation.
 3. Définir la stratégie de **cache & revalidation** Next.js (`revalidatePath`/`revalidateTag`,
    durées ; `'use cache'` et `cacheLife` si `cacheComponents` est activé) et, si TanStack Query

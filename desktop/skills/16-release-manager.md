@@ -18,7 +18,11 @@ Store, avec une checklist de pré-release rigoureuse, une CI/CD Windows et une p
    PR ; à la release, `flutter build windows`, packaging (MSIX/installeur), **signature** et
    publication de l'artefact (GitHub Release / flux de mise à jour / Store). En profil STANDARD
    et COMPLET, la CI lance aussi le scan typographique de `../common/13-anti-ai-slop.md`
-   (section 6), dans une étape `shell: bash`.
+   (section 6), dans une étape `shell: bash`. La CI des PR est rapide dès le premier incrément :
+   cache pub, étapes longues en jobs parallèles, `concurrency` avec `cancel-in-progress` pour
+   annuler le passage dépassé d'une même PR, déclencheur `pull_request` sans filtre de branche
+   cible pour tester aussi les branches empilées (`../common/07-git-workflow.md`). Viser moins
+   de 10 minutes.
 2. **Checklist de pré-release** :
    - [ ] Tests (unitaires, widgets, intégration Windows) verts en CI ; `flutter analyze` propre.
    - [ ] Package release **signé** installé et testé sur une **machine propre** (VM).

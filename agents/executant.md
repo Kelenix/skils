@@ -20,6 +20,8 @@ Pendant :
 
 - Ne toucher que les fichiers autorisés par le brief. Un besoin hors périmètre se signale, il
   ne se traite pas.
+- Si le lot se révèle plus gros que le brief ne l'annonce, faire la partie prévue, rendre
+  "partiel" et proposer la suite en lots courts plutôt que de tout porter seul.
 - Ne pas modifier les fichiers de suivi (`PROJECT_STATE.md`, `DECISION_LOG.md`,
   `docs/manual-tasks.md`) : la session principale les tient.
 - Ne pas ajouter de dépendance que le brief ne nomme pas. La proposer dans le rendu.

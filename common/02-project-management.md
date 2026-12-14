@@ -22,6 +22,9 @@ sont regroupés dans un même document.
 
 ## Découpage du travail
 
+- Quatre niveaux, tous petits : jalon (une démonstration), incrément (une capacité de bout en
+  bout, une pull request), lot (un agent, un commit vérifié), étape. Tailles repères et façons
+  de couper : `[[16-work-breakdown]]`.
 - Travailler par **incréments verticaux** livrables (une fonctionnalité de bout en bout)
   plutôt que par couches isolées.
 - Chaque incrément a une **Definition of Ready** (entrée) et une **Definition of Done**

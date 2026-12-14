@@ -6,4 +6,4 @@
 - [ ] Responsable et fichiers attribués ; aucun chevauchement dangereux.
 - [ ] Environnement/données de test et actions manuelles identifiés.
 - [ ] Risques et décisions structurantes résolus ou explicitement non bloquants.
-- [ ] Incrément assez petit pour produire un handoff testable.
+- [ ] Incrément assez petit pour produire un handoff testable (tailles repères : `roles/common/16-work-breakdown.md`).

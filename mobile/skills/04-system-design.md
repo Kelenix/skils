@@ -15,6 +15,8 @@ couches, gestion de l'asynchrone et de l'offline, stratégies de cache et de ré
 ## Processus
 1. Définir les **contrats des repositories** (interfaces du domaine) : signatures, entrées/sorties
    typées (freezed), erreurs possibles (`Failure` typés). Le domaine ne connaît pas Supabase.
+   Ceux du premier jalon ; les suivants se figent dans le lot de contrat de leur incrément
+   (`../common/16-work-breakdown.md`, section 4).
 2. Modéliser les **flux** des parcours critiques (Mermaid sequence) : auth, lecture, mutation, sync.
 3. Définir la gestion de l'**asynchrone** : `AsyncValue` (loading/data/error) partout, pas d'état
    incohérent ; annulation et `dispose` des abonnements (realtime).

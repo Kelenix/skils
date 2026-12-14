@@ -3,7 +3,8 @@
 > Aller plus vite et dépenser moins de tokens : chaque lot part dans un contexte séparé, sur le
 > plus petit modèle qui le fait bien. La session principale garde le plan, les décisions,
 > l'intégration et le suivi. Lu par `00-ai-project-director` au cadrage, puis à chaque lot.
-> Référence : `[[11-delivery-speed]]`, `[[14-live-tracking]]`, `[[09-ai-working-rules]]`.
+> Référence : `[[11-delivery-speed]]`, `[[14-live-tracking]]`, `[[09-ai-working-rules]]`,
+> `[[16-work-breakdown]]`.
 
 ## 1. Fable : choix manuel de l'utilisateur, jamais automatique
 
@@ -63,8 +64,9 @@ Du moins cher au plus cher : `haiku`, `sonnet`, `opus`. On prend le premier qui 
 | `sonnet` | Réaliser un lot bien spécifié, écrire les tests et la documentation, passer les portes | `executant`, `verificateur` |
 | `opus` | Décider sous incertitude : architecture, modèle de données, sécurité, concurrence et synchronisation, performance, cause d'un bug qui résiste | `expert` |
 
-- Montée de niveau : un lot rendu "partiel" ou "bloqué" se relance une fois au même niveau, avec
-  un brief corrigé. S'il échoue encore, il monte d'un niveau. Après `opus`, c'est un blocage à
+- Montée de niveau : un lot rendu "partiel" ou "bloqué" se redécoupe d'abord en lots plus
+  petits, ou se relance une fois au même niveau avec un brief corrigé (`[[16-work-breakdown]]`,
+  section 5). S'il échoue encore, il monte d'un niveau. Après `opus`, c'est un blocage à
   remonter (section 1).
 - Descente de niveau : un lot confié à `opus` qui n'a demandé aucun arbitrage aurait dû partir
   en `sonnet`. En tenir compte pour les lots suivants de même nature.
@@ -93,7 +95,8 @@ Rendu : <format et longueur attendus>
 ```
 
 Un brief qui ne peut pas remplir "Périmètre" et "Critères d'acceptation" signale un lot pas
-encore prêt : le préciser avant de le confier.
+encore prêt : le préciser avant de le confier. Un brief de plus de 30 lignes signale un lot
+trop gros : le couper (`[[16-work-breakdown]]`).
 
 ## 5. Le rendu et l'intégration
 

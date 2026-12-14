@@ -28,8 +28,16 @@ Si tu les places ailleurs, adapte les chemins ci-dessous.
   **métier / financier / fonctionnel majeur / légal / irréversible** (questions regroupées).
 - **Plan d'abord** ; **chargement progressif** (un fichier de rôle par phase).
 - **Rythme** : calibre le projet (EXPRESS, STANDARD ou COMPLET), livre d'abord un squelette qui
-  tourne, annonce les tâches manuelles dès le plan
-  (`.claude/skills/common/11-delivery-speed.md`).
+  tourne, annonce les tâches manuelles dès le plan, et n'attends jamais une CI, une revue ou une
+  fusion sans avancer sur autre chose (`.claude/skills/common/11-delivery-speed.md`).
+- **Découpage** : des incréments courts (une capacité qu'on peut montrer, une pull request)
+  faits de petits lots (un agent, 8 fichiers au plus, une commande de vérification, un commit) ;
+  un lot qui résiste se redécoupe avant de monter de modèle
+  (`.claude/skills/common/16-work-breakdown.md`).
+- **Commits et push** : sur les branches de travail, commite chaque lot vérifié et pousse sans
+  attendre mon feu vert, sauf si `INTAKE.md` dit `MOI` ; pull request en brouillon dès le
+  premier lot ; `main` ne change que par pull request, jamais de force-push
+  (`.claude/skills/common/07-git-workflow.md`).
 - **Dépendances** : n'installe que ce qu'une exigence demande, au moment où elle le demande, en
   version stable vérifiée au registre (`.claude/skills/common/12-dependency-policy.md`).
 - **Zéro tic d'IA** : pas de tiret long, de flèche ni d'apostrophe typographique, d'emoji

@@ -63,6 +63,8 @@
 - Sujets sur lesquels tu veux **absolument** être consulté :
 - **Profil du projet** : EXPRESS / STANDARD / COMPLET (défaut : choisi par Claude selon la taille).
 - **Documentation publiable** (portail, guide illustré) : OUI / NON (défaut : NON).
+- **Commits et push sur les branches de travail** : CLAUDE / MOI (défaut : CLAUDE) ; `main` ne
+  change que par pull request.
 - **Fusion des pull requests dans `main`** : MOI / CLAUDE, une fois la CI verte et la revue
   passée (défaut : MOI).
 

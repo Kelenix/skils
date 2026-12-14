@@ -15,7 +15,8 @@ couches, gestion de l'asynchrone et du local-first, stratégies de cache/synchro
 ## Processus
 1. Définir les **contrats des repositories** (interfaces du domaine) : signatures, entrées/sorties
    typées (freezed), erreurs possibles (`Failure` typés). Le domaine ne connaît pas la source de
-   données (base locale Drift/SQLite, API ou Supabase).
+   données (base locale Drift/SQLite, API ou Supabase). Ceux du premier jalon ; les suivants se
+   figent dans le lot de contrat de leur incrément (`../common/16-work-breakdown.md`, section 4).
 2. Modéliser les **flux** des parcours critiques (Mermaid sequence) : ouverture/lecture, mutation,
    traitement long (isolate), et synchro cloud si requise.
 3. Définir la gestion de l'**asynchrone** : `AsyncValue` (loading/data/error) partout, pas d'état

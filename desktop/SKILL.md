@@ -40,6 +40,10 @@ pour l'utilisateur.
 - **Respecte `common/`** : philosophie, standards, sécurité, tests, erreurs, Git, DoR/DoD.
 - **Calibre avant de planifier** : profil EXPRESS, STANDARD ou COMPLET. La cérémonie suit la
   taille réelle du projet (`../common/11-delivery-speed.md`).
+- **Découpe en petites parties** : un incrément est une capacité qu'on peut montrer, livrée par
+  une pull request ; il se fait en petits lots (un agent, quelques fichiers, une commande de
+  vérification, un commit). Aucune attente sans travail en parallèle
+  (`../common/16-work-breakdown.md`, `../common/11-delivery-speed.md`).
 - **Dépendances utiles seulement** : un socle minimal ; le reste s'installe quand une exigence
   le demande, en version stable vérifiée au registre (`../common/12-dependency-policy.md`).
 - **Zéro tic d'IA** dans tout ce que le projet produit : interface, contenus, e-mails et

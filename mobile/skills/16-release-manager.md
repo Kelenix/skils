@@ -17,7 +17,10 @@ checklist de pré-release rigoureuse, une CI/CD mobile et une procédure de roll
 1. **CI/CD mobile** (GitHub Actions + Fastlane) : build + tests + `flutter analyze` à chaque PR ;
    build release signé et déploiement vers les canaux de test à la release. En profil STANDARD
    et COMPLET, la CI lance aussi le scan typographique de `../common/13-anti-ai-slop.md`
-   (section 6).
+   (section 6). La CI des PR est rapide dès le premier incrément : caches pub et Gradle, étapes
+   longues en jobs parallèles, `concurrency` avec `cancel-in-progress` pour annuler le passage
+   dépassé d'une même PR, déclencheur `pull_request` sans filtre de branche cible pour tester
+   aussi les branches empilées (`../common/07-git-workflow.md`). Viser moins de 10 minutes.
 2. **Checklist de pré-release** :
    - [ ] Tests (unitaires, widgets, intégration) verts en CI ; `flutter analyze` propre.
    - [ ] Builds release signés (.aab + .ipa) installés et testés sur appareil réel.

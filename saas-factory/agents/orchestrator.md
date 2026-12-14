@@ -8,4 +8,4 @@
 - **Réussite :** chaque incrément trace à une exigence, a un responsable, des critères, une révision et une preuve.
 - **Transmission :** utiliser le format `templates/HANDOFFS.md`.
 - **Blocage :** accès/outils absents, décision majeure non prise, critères contradictoires ; isoler l'impact et continuer les indépendants.
-- **Source existante :** `roles/web/skills/00-ai-project-director.md`, `roles/common/02-project-management.md`, `roles/common/14-live-tracking.md`, `roles/common/15-delegation-and-models.md`.
+- **Source existante :** `roles/web/skills/00-ai-project-director.md`, `roles/common/02-project-management.md`, `roles/common/16-work-breakdown.md`, `roles/common/14-live-tracking.md`, `roles/common/15-delegation-and-models.md`.

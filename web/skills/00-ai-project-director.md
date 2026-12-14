@@ -24,8 +24,9 @@ rôles experts, phase par phase, avec un minimum de questions et un maximum d'au
 6. **Initialiser le suivi** : `PROJECT_STATE.md` est déposé par le script (le créer depuis
    `templates/` s'il manque) ; créer `DECISION_LOG.md` depuis `templates/`. Les tenir à jour à
    chaque événement, sans attendre la fin d'une phase (`../common/14-live-tracking.md`).
-7. **Produire le PLAN DE RÉALISATION** (voir ci-dessous) et le présenter avant de coder, avec
-   les tâches manuelles que l'utilisateur peut lancer tout de suite.
+7. **Produire le PLAN DE RÉALISATION** (voir ci-dessous), découpé selon
+   `../common/16-work-breakdown.md`, et le présenter avant de coder, avec les tâches manuelles
+   que l'utilisateur peut lancer tout de suite.
 
 ## Le plan de réalisation (livrable de la phase 0)
 
@@ -43,8 +44,8 @@ Le plan répond explicitement à : **qui fait quoi, par où on commence, par où
 ## Architecture cible (résumé)
 <stack, grands blocs, détaillée par l'architecte en phase 3>
 
-## Découpage en incréments verticaux (ordonnés)
-1. [Inc-1] <fonctionnalité MVP de bout en bout> : exigence liée, rôles, critères d'acceptation
+## Jalons et incréments verticaux (ordonnés)
+1. [Inc-1] <on peut maintenant ...> : jalon, exigence liée, rôles, critères d'acceptation
 2. [Inc-2] ...
 
 ## Séquence des phases et rôles activés
@@ -52,28 +53,36 @@ Phase 0 Cadrage -> 1 Produit -> 2 Plan -> 3 Archi/Design -> 4 Implémentation ->
 
 ## Risques & parades
 ## Tâches manuelles utilisateur prévues
-## Répartition des lots
-| Lot | Confié à | Modèle | Dépend de |
-|-----|----------|--------|-----------|
-| <lot> | session principale / eclaireur / executant / verificateur / expert | haiku / sonnet / opus | <lot ou rien> |
+## Répartition des lots (incréments du premier jalon)
+| Lot | Périmètre | Confié à | Modèle | Dépend de |
+|-----|-----------|----------|--------|-----------|
+| <lot> | <fichiers ou dossiers> | session principale / eclaireur / executant / verificateur / expert | haiku / sonnet / opus | <lot ou rien> |
 ## Questions ouvertes (le cas échéant)
 ```
 
 ## Boucle d'exécution (pour chaque incrément)
 
-1. **DoR** : vérifier la Definition of Ready (`../common/10-definition-of-done.md`).
+1. **DoR** : vérifier la Definition of Ready (`../common/10-definition-of-done.md`), puis
+   découper l'incrément en lots (`../common/16-work-breakdown.md`) : contrat d'abord, puis lots
+   parallèles.
 2. **Activer le rôle de la phase** : lire SON fichier + les `common/` utiles, agir, produire le livrable.
 3. **Passer le relais** au rôle suivant (handoff explicite : entrée/sortie).
-4. **Vérifier** : lint + typecheck + tests (`qa-engineer`), revue (`code-reviewer`).
+4. **Vérifier** : chaque lot dès son retour, sur son périmètre ; puis l'incrément : lint +
+   typecheck + tests (`qa-engineer`) et revue (`code-reviewer`), lancés en même temps que la CI.
 5. **DoD** : cocher la Definition of Done. Sinon -> corriger.
-6. **Intégrer** : pull request avec CI verte et revue passée ; fusion par l'utilisateur ou par
-   Claude, selon l'INTAKE (`../common/07-git-workflow.md`, section "Qui fusionne").
+6. **Intégrer** : chaque lot vérifié devient un commit poussé sur la branche de l'incrément, et
+   la pull request s'ouvre en brouillon au premier lot (`../common/07-git-workflow.md`, section
+   "Qui commite et pousse"). Incrément complet, CI verte et revue passée : fusion par
+   l'utilisateur ou par Claude, selon l'INTAKE (section "Qui fusionne"). Pendant l'attente,
+   l'incrément suivant démarre sur une branche empilée (section "Branches empilées").
 7. **Clore le suivi de l'incrément** : état, preuve et prochaine action dans `PROJECT_STATE.md`
    (déjà tenu à jour lot par lot), `DECISION_LOG.md` si décision structurante.
 
 Rythme (`../common/11-delivery-speed.md`) : le premier incrément est un squelette qui tourne de
-bout en bout ; les lots indépendants avancent en parallèle si l'outil le permet réellement ;
-après chaque modification on vérifie le périmètre touché, et tout à la porte d'incrément.
+bout en bout, CI rapide comprise ; les lots indépendants avancent en parallèle si l'outil le
+permet réellement ; après chaque modification on vérifie le périmètre touché, et tout à la porte
+d'incrément ; aucune attente (feu vert, CI, revue, fusion) ne se passe sans travail en parallèle
+(section 6).
 
 Délégation (`../common/15-delegation-and-models.md`) : pour chaque lot, décider qui l'exécute
 (session principale ou sous-agent) et sur quel modèle, en prenant le plus petit qui convient ;

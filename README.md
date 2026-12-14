@@ -93,15 +93,35 @@ skils/
 
 | Réglage | Ce que fait Claude | Règle |
 |---|---|---|
-| Vitesse | Calibre le projet, livre d'abord un squelette qui tourne de bout en bout, annonce les tâches manuelles dès le plan, parallélise seulement si l'outil le permet | `common/11-delivery-speed.md` |
+| Vitesse | Calibre le projet, livre d'abord un squelette qui tourne de bout en bout, annonce les tâches manuelles dès le plan, n'attend jamais une CI, une revue ou une fusion sans avancer sur autre chose, parallélise seulement si l'outil le permet | `common/11-delivery-speed.md` |
+| Découpage | Coupe le projet en jalons, en incréments courts (une capacité qu'on peut montrer, une pull request) et en petits lots (un agent, 8 fichiers au plus, une commande de vérification, un commit) ; un lot qui résiste se redécoupe avant de monter de modèle | `common/16-work-breakdown.md` |
+| Commits | Commite et pousse chaque lot vérifié sur la branche de l'incrément, sans attendre ton feu vert ; ouvre la pull request en brouillon dès le premier lot ; `main` ne change que par pull request | `common/07-git-workflow.md` |
 | Dépendances | Installe le socle, puis chaque paquet au moment où une exigence le demande, en version stable vérifiée au registre | `common/12-dependency-policy.md` |
 | Finition | Écarte les tics d'IA dans tout ce que le projet produit (interface, contenus, e-mails, textes de référencement, code, doc) : tiret long, flèches et guillemets typographiques, emojis décoratifs, dégradé violet, thème d'origine du kit, slogans passe-partout ; un contrôle signale chaque écart typographique dès l'écriture du fichier | `common/13-anti-ai-slop.md` |
 | Suivi | Met à jour `PROJECT_STATE.md` à chaque lot démarré, terminé ou bloqué, avec des diagrammes en couleur (phases, incréments, lots, ce qui t'attend) ; garde journaux et comptes rendus courts ; un rappel en fin de tour si des fichiers ont changé sans que le suivi suive | `common/14-live-tracking.md` |
 | Sous-agents et modèles | Confie les lots à quatre sous-agents, chacun sur son modèle (`haiku`, `sonnet`, `opus`) ; ne choisit jamais Fable à ta place, et un contrôle refuse tout sous-agent hors de ces trois modèles | `common/15-delegation-and-models.md` |
 
-> Le profil du projet, la documentation publiable et qui fusionne les pull requests (toi par
-> défaut, ou Claude) se règlent dans l'INTAKE (section "Préférences de décision"). Les repères de
-> versions de `common/12-dependency-policy.md` sont datés : à rafraîchir quand l'écosystème bouge.
+> Le profil du projet, la documentation publiable, qui commite et pousse sur les branches de
+> travail (Claude par défaut, ou toi) et qui fusionne les pull requests (toi par défaut, ou
+> Claude) se règlent dans l'INTAKE (section "Préférences de décision"). Les repères de versions
+> de `common/12-dependency-policy.md` sont datés : à rafraîchir quand l'écosystème bouge.
+
+## Aller plus vite
+
+Claude enchaîne les lots sans attendre (`common/11-delivery-speed.md`, section 6). Le reste de
+l'attente dépend de toi :
+
+- **Laisse Claude committer et pousser** sur les branches de travail (le défaut de l'INTAKE)
+  et, si tu veux, fusionner ses pull requests (`CLAUDE` dans l'INTAKE).
+- **Écris AUTONOME** en lançant le projet : Claude enchaîne l'implémentation et ne t'interrompt
+  que sur un impact fort.
+- **Autorise une fois pour toutes** les commandes de vérification du projet, pour que Claude
+  n'attende pas ton accord à chaque test : `/permissions` dans Claude Code, ou la liste
+  `permissions.allow` de `.claude/settings.json`. Par exemple `Bash(npm run *)` sur le web,
+  `Bash(flutter test *)` et `Bash(flutter analyze *)` sur mobile et desktop, et
+  `Bash(git commit *)` si Claude commite.
+- **Repars d'une conversation neuve** après chaque incrément fusionné (`/clear`) :
+  `PROJECT_STATE.md` suffit à reprendre, et une conversation courte répond plus vite.
 
 ## Suivi, sous-agents et modèles
 

@@ -29,6 +29,8 @@ Règles de mise à jour :
 
 - Une mise à jour modifie les lignes concernées, elle ne réécrit pas le fichier. C'est ce qui
   la rend assez légère pour être faite à chaque événement.
+- Les événements d'un même tour (plusieurs lots lancés ensemble, un lot rendu et le suivant
+  confié) se reportent en une seule modification du fichier.
 - Un seul rédacteur : la session principale. Un sous-agent ne touche pas aux fichiers de suivi,
   il rend un compte rendu et la session principale le reporte.
 - Un lot n'est "fait" qu'avec sa preuve : la commande et son résultat, l'identifiant du commit
