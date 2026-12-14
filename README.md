@@ -98,9 +98,9 @@ skils/
 | Suivi | Met à jour `PROJECT_STATE.md` à chaque lot démarré, terminé ou bloqué, avec des diagrammes en couleur (phases, incréments, lots, ce qui t'attend) ; garde journaux et comptes rendus courts ; un rappel en fin de tour si des fichiers ont changé sans que le suivi suive | `common/14-live-tracking.md` |
 | Sous-agents et modèles | Confie les lots à quatre sous-agents, chacun sur son modèle (`haiku`, `sonnet`, `opus`) ; ne choisit jamais Fable à ta place, et un contrôle refuse tout sous-agent hors de ces trois modèles | `common/15-delegation-and-models.md` |
 
-> Le profil du projet et la documentation publiable se règlent dans l'INTAKE (section
-> "Préférences de décision"). Les repères de versions de `common/12-dependency-policy.md` sont
-> datés : à rafraîchir quand l'écosystème bouge.
+> Le profil du projet, la documentation publiable et qui fusionne les pull requests (toi par
+> défaut, ou Claude) se règlent dans l'INTAKE (section "Préférences de décision"). Les repères de
+> versions de `common/12-dependency-policy.md` sont datés : à rafraîchir quand l'écosystème bouge.
 
 ## Suivi, sous-agents et modèles
 

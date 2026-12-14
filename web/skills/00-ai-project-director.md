@@ -66,7 +66,9 @@ Phase 0 Cadrage -> 1 Produit -> 2 Plan -> 3 Archi/Design -> 4 Implémentation ->
 3. **Passer le relais** au rôle suivant (handoff explicite : entrée/sortie).
 4. **Vérifier** : lint + typecheck + tests (`qa-engineer`), revue (`code-reviewer`).
 5. **DoD** : cocher la Definition of Done. Sinon -> corriger.
-6. **Clore le suivi de l'incrément** : état, preuve et prochaine action dans `PROJECT_STATE.md`
+6. **Intégrer** : pull request avec CI verte et revue passée ; fusion par l'utilisateur ou par
+   Claude, selon l'INTAKE (`../common/07-git-workflow.md`, section "Qui fusionne").
+7. **Clore le suivi de l'incrément** : état, preuve et prochaine action dans `PROJECT_STATE.md`
    (déjà tenu à jour lot par lot), `DECISION_LOG.md` si décision structurante.
 
 Rythme (`../common/11-delivery-speed.md`) : le premier incrément est un squelette qui tourne de

@@ -96,21 +96,22 @@ flowchart LR
   class h1,L1 encours
 ```
 
-## À toi : décisions, blocages, tâches manuelles
+## À toi : décisions, blocages, PR à fusionner, tâches manuelles
 
 ```mermaid
 flowchart TB
   c1["Décisions à prendre"] ~~~ d1["aucune pour l'instant"]
   c2["Blocages"] ~~~ b1["aucun"]
-  c3["Tâches manuelles"] ~~~ m1["aucune pour l'instant"]
+  c3["PR à fusionner"] ~~~ p1["aucune pour l'instant"]
+  c4["Tâches manuelles"] ~~~ m1["aucune pour l'instant"]
   classDef fait fill:#0aac23,stroke:#067a18,color:#ffffff
   classDef encours fill:#257de0,stroke:#0f4a96,color:#ffffff,stroke-width:3px
   classDef toi fill:#fbb315,stroke:#8a5a00,color:#0b0b0b,stroke-width:3px
   classDef bloque fill:#dc3c3d,stroke:#7a1414,color:#ffffff,stroke-width:3px
   classDef afaire fill:none,stroke:#8c8c8c,stroke-dasharray:5 3
   classDef titre fill:none,stroke:none,font-weight:bold
-  class c1,c2,c3 titre
-  class d1,b1,m1 fait
+  class c1,c2,c3,c4 titre
+  class d1,b1,p1,m1 fait
 ```
 
 ## Journal (10 entrées au plus, 3 lignes par entrée, la plus récente en haut)

@@ -48,4 +48,5 @@ simplicité, fidélité au cahier des charges, et **appliquer** ou exiger les co
 - **Demande** : si la revue révèle une ambiguïté produit à fort impact (renvoi orchestrateur).
 
 ## Handoff -> merge puis `16-release-manager`
-Incrément approuvé -> intégration et préparation de release.
+Incrément approuvé -> fusion dans `main`, par l'utilisateur ou par Claude selon l'INTAKE
+(`../common/07-git-workflow.md`), puis préparation de release.

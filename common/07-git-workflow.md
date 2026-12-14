@@ -31,6 +31,28 @@ Types : `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`, `bu
 - Au moins une revue (`code-reviewer`) avant merge.
 - Merge en **squash** par défaut pour garder un historique linéaire et lisible.
 
+## Qui fusionne
+
+Claude amène chaque pull request jusqu'au point où elle peut être fusionnée : CI verte, revue
+`code-reviewer` passée, description à jour. Jusque-là, elle reste son travail. Qui la fusionne
+ensuite dans `main` se règle dans l'INTAKE (section "Préférences de décision") ; sans réponse,
+c'est `MOI`.
+
+- `MOI` : Claude ne fusionne pas et n'active pas la fusion automatique. Dans
+  `PROJECT_STATE.md`, la pull request passe à l'état `toi` ("PR 12" puis "à toi : fusionner")
+  et entre dans la colonne "PR à fusionner" du bloc "À toi" ; Claude le dit en une phrase dans
+  son message, puis avance sur ce qui n'en dépend pas.
+- `CLAUDE` : Claude fusionne lui-même, en squash, dès que la CI et la revue sont vertes. La
+  fusion revient quand même à l'utilisateur, à l'état `toi`, dans trois cas : la pull request
+  touche les paiements, l'authentification ou les droits ; elle contient une migration qui
+  supprime des données ; elle met en production des changements que des utilisateurs réels
+  verront. Quand `main` se déploie tout seul (Vercel sur le web), ce dernier cas vaut pour
+  chaque fusion, une fois le produit lancé.
+- Après la fusion, l'incrément passe à `fait`, avec la pull request comme preuve
+  ("fait : PR 12 fusionnée"). Une fusion que GitHub refuse (protection de branche, revue
+  humaine exigée) ne se contourne pas : la pull request passe à `toi`, avec ce qui manque.
+- Sans dépôt distant, la fusion se fait en local (`git merge --squash`) et suit le même choix.
+
 ## Fichiers de gouvernance versionnés
 
 - `.gitignore` adapté (web / Flutter).

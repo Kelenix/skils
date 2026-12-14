@@ -4,7 +4,7 @@
 > fichier, et que le travail reprenne sans relire la conversation. Ce qui ne sert ni l'un ni
 > l'autre n'y entre pas. Rôle pilote : `00-ai-project-director`.
 > Référence : `[[02-project-management]]`, `[[03-documentation-rules]]`,
-> `[[15-delegation-and-models]]`.
+> `[[07-git-workflow]]`, `[[15-delegation-and-models]]`.
 
 ## 1. Mettre à jour à chaque événement
 
@@ -17,6 +17,7 @@ une session interrompue perd l'état.
 | Lot démarré | `PROJECT_STATE.md` : le lot entre dans "En cours : qui fait quoi" ; tuiles si la phase ou l'incrément change |
 | Lot confié à un sous-agent, puis rendu | `PROJECT_STATE.md` : agent, modèle et état du lot dans "qui fait quoi" |
 | Lot terminé et vérifié | `PROJECT_STATE.md` : état et preuve dans "Incréments", compteurs des tuiles et des colonnes, détail de la phase, prochaine action ; `CHANGELOG.md` si le changement se voit ; docs concernées |
+| Pull request prête, puis fusionnée | `PROJECT_STATE.md` : état de la pull request dans "qui fait quoi" (`toi` quand l'utilisateur fusionne, voir `[[07-git-workflow]]`), colonne "PR à fusionner" et tuile "À toi" ; après la fusion, incrément `fait` avec sa preuve |
 | Décision structurante | `DECISION_LOG.md` : une entrée ; `PROJECT_STATE.md` si le plan change, et dans "À toi" si l'utilisateur doit trancher |
 | Blocage apparu ou levé | `PROJECT_STATE.md` : état `bloque` du noeud concerné, colonne "Blocages", tuiles santé et blocages |
 | Tâche manuelle apparue ou réalisée | `docs/manual-tasks.md` ; `PROJECT_STATE.md` : colonne "Tâches manuelles", tuile "À toi" |
@@ -30,7 +31,8 @@ Règles de mise à jour :
   la rend assez légère pour être faite à chaque événement.
 - Un seul rédacteur : la session principale. Un sous-agent ne touche pas aux fichiers de suivi,
   il rend un compte rendu et la session principale le reporte.
-- Un lot n'est "fait" qu'avec sa preuve : la commande et son résultat, ou l'identifiant du commit.
+- Un lot n'est "fait" qu'avec sa preuve : la commande et son résultat, l'identifiant du commit
+  ou la pull request fusionnée.
 - Si l'outil affiche sa propre liste de tâches, la tenir à jour aussi : elle montre l'instant,
   `PROJECT_STATE.md` garde l'état d'une session à l'autre.
 - Dans Claude Code, `.claude/hooks/rappel-suivi.sh` relance Claude une fois en fin de tour
@@ -54,8 +56,9 @@ est fixe, pour que l'utilisateur trouve toujours la même chose au même endroit
    chaque colonne compte ses incréments faits (`MVP : 3 sur 8`).
 4. **En cours : qui fait quoi** : l'incrément ou la phase en cours et ses lots, avec l'agent,
    le modèle et l'état de chacun ; une flèche pointillée `attend` marque une dépendance.
-5. **À toi** : les décisions à prendre, les blocages et les trois tâches manuelles les plus
-   proches ; les autres se comptent dans une case qui renvoie à `docs/manual-tasks.md`.
+5. **À toi** : les décisions à prendre, les blocages, les pull requests à fusionner et les trois
+   tâches manuelles les plus proches ; les autres se comptent dans une case qui renvoie à
+   `docs/manual-tasks.md`.
 6. **Journal**.
 
 - "Prochaine action" est assez précise pour être lancée sans poser de question.
